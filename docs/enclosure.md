@@ -8,9 +8,10 @@ Design it **after** the board and battery are in hand: measure with calipers and
 2. **Front bezel**: holds the glass by its edge. Optional: rotating ring with a magnet for the AS5600.
 3. **Magnetic back**: 8×3 mm N52 magnets (6 per device; or 4 × 10×3) in pockets, plus the device half of the pogo connector. See [Magnets](#magnets).
 4. **Bases** (swappable, all accept the magnetic back):
+   - **Cabinet plate** (planned main spot: side of a kitchen cabinet): thin printed plate with its own magnets, attached with **3M VHB / Command strips** (no holes) or 2–3 small wood screws. Optional 15–30° wedge so the screen faces where you stand. Pogo half + USB-C breakout; cable runs down the cabinet edge to a socket. Mount at ~150–160 cm, away from kettle/oven/dishwasher steam.
    - **Wall plate**: keyhole slots for a screw, a channel for the USB cable leaving from the bottom, pogo half + USB-C breakout.
    - **Table stand**: 15–20° tilt, weighted foot (a few large washers inside), USB-C at the back, pogo half.
-   - **Fridge**: no base, the magnets hold directly. No charging.
+   - **Fridge / any steel surface**: no base, the magnets hold directly. No charging.
 
 ## Rules for a kitchen
 

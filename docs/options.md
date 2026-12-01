@@ -56,7 +56,7 @@ Recommendation: **touch + auto-rotate** first (no extra parts), add the **bezel*
 
 **Magnetic back + swappable printed bases ⭐**: wall plate (keyhole slots, hidden cable), table stand (15–20° tilt, weighted), fridge (magnets only). The pogo contacts sit in the wall plate and the table stand. See [enclosure.md](enclosure.md).
 
-**Decided:** _
+**Decided:** leaning towards the **side of a kitchen cabinet**: a printed cabinet plate with magnets (VHB tape or small screws), plus the table stand. Not final.
 
 ## 6. The second unit
 
