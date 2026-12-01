@@ -17,7 +17,7 @@ Prices are rough, from November 2026. AliExpress search terms are given rather t
 | 1 | **Heat-shrink tube** assortment | `heat shrink tube kit` | €3 | Insulate the soldered battery wires. Skip it if you already have some. |
 | 1 spool | **PETG filament** (or ASA) | — | €20 | For the case. PLA softens at 55–60 °C, too low for a kitchen. |
 | 1 kit | **M2 heat-set inserts + M2 screws** | `M2 heat set insert brass kit` + `M2 screw kit` | €6 | Screws you can open and close many times |
-| 1 pack (20+) | **Neodymium magnets 10×3 mm** | `neodymium magnet 10x3mm` | €4 | Magnetic back that snaps onto the mounts / fridge |
+| 1 pack (30+) | **Neodymium magnets 8×3 mm, N52** (10×3 also fine) | `neodymium magnet 8x3mm N52` | €4 | Magnetic back that snaps onto the mounts / fridge. Use 6 per device with 8×3, 4 with 10×3. |
 | 4 pairs | **Magnetic pogo connector, 2 pin** | `magnetic pogo pin connector 2P` | €2/pair | Charging contacts between the device and its mount (2 devices + 2 mounts) |
 | 4 | **USB-C female breakout, power only (2-pin)** | `USB type-C female 2pin power breakout` | €1 each | Power input for each printed mount. The 2-pin ones already have the 5.1 kΩ resistors, so any USB-C charger gives 5 V. |
 
