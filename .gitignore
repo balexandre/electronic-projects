@@ -1,0 +1,21 @@
+# Secrets
+secrets.h
+**/secrets.h
+*.env
+
+# PlatformIO / build
+.pio/
+.vscode/.browse*
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+build/
+
+# Slicer / CAD temp files
+*.gcode
+*.bgcode
+*.3mf.bak
+*~
+
+# OS
+.DS_Store
+Thumbs.db
