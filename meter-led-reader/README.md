@@ -4,7 +4,7 @@ A battery-powered Zigbee sensor that sits on the pulse LED of the main electrici
 
 The meter is an Echelon 83331-3IAAD, 3-phase, from 2009. It has no P1/HAN port, but it has a red **1000 imp/kWh** LED (1 flash = 1 Wh). The meter is sealed and belongs to the grid company, so the sensor only sticks onto the front.
 
-📄 **Full design:** [led-reader.html](led-reader.html) has the circuit diagram, mounting drawing, parts list, firmware outline, Zigbee clusters, power budget and sources. GitHub shows HTML as source code, so open it [rendered via htmlpreview](https://htmlpreview.github.io/?https://github.com/balexandre/waveshare-esp32-s3/blob/main/meter-led-reader/led-reader.html), or download it and open it in a browser.
+📄 **Full design:** [led-reader.html](led-reader.html) has the circuit diagram, mounting drawing, parts list, firmware outline, Zigbee clusters, power budget and sources. GitHub shows HTML as source code, so open it [rendered via htmlpreview](https://htmlpreview.github.io/?https://github.com/balexandre/electronic-projects/blob/main/meter-led-reader/led-reader.html), or download it and open it in a browser.
 
 ## Status
 
