@@ -22,6 +22,8 @@ Each project folder follows the same pattern:
 
 To add a project, create a folder with a `README.md`, then add a row to the table above.
 
+Shared stock (boards, sensors, connectors) and what each part is for is listed in [parts.md](parts.md).
+
 ## Related
 
 - [hourly-electricity-price](https://github.com/balexandre/hourly-electricity-price) publishes the price and wind data that the kitchen display reads.

@@ -8,7 +8,7 @@ Each section lists the options and a recommendation (⭐). When you decide, writ
 |---|---|---|---|
 | A. USB cable only | Board's USB-C to a charger | — | None |
 | **B. Charging dock ⭐** | Magnetic pogo pins in the wall/table mount; the battery takes over when you lift it off | ~8–12 h screen on; it's back on the dock most of the time | Medium |
-| C. Battery + presence wake | LD2410C wakes the screen only when someone is in the kitchen; screen off at night | ~3–7 days | Medium (works together with B) |
+| C. Battery + presence wake | A PIR (AM312, tens of µA) wakes the screen only when someone is in the kitchen; screen off at night. Not the LD2410C: at about 80 mA it alone would empty a 2000 mAh cell in about a day, so it only makes sense on the dock. | ~3–7 days (to confirm by measuring) | Medium (works together with B) |
 | D. Qi wireless | Qi coil in the back, Qi pad in the mount | Same as B | Medium; warmer and less efficient than pogo |
 
 Recommendation: **B**, and add **C** later if you want it off the dock for days.

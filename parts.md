@@ -1,0 +1,26 @@
+# Parts on hand
+
+Shared stock for all projects: what's bought, what it's for, and what to check when it arrives. Each project's own shopping list says what that project still needs.
+
+## Ordered December 2026 (Amazon.de)
+
+| Item | Qty | For | Notes |
+|---|---|---|---|
+| frient Electricity Meter Interface 2 LED (EMIZB-141) | 1 | [meter-led-reader](meter-led-reader/) | Replaces the DIY build. Put 2× lithium AA (Energizer L91) in it, not alkaline. |
+| Waveshare ESP32-C6 dev board (ESP32-C6-WROOM-1-N8), 2-pack | as ordered | spare / Zigbee experiments | Has Wi-Fi 6 and a Zigbee/Thread radio, and a PCB antenna. A USB-powered C6 can act as a Zigbee router. |
+| ESP32-C3 Super Mini | 6 | small Wi-Fi sensors (ESPHome) | Wi-Fi/BLE only, no Zigbee. Many batches have a weak antenna: set `output_power: 8.5dB` in ESPHome if Wi-Fi drops. |
+| MX1.25 2-pin plug + socket, 150 mm wires | 20 sets | [kitchen-display](kitchen-display/) battery, spares | Solder by the `+` on the board, not by wire colour. |
+| LiPo 103450 "3000 mAh", PCM, 1.25 mm plug | 2 | kitchen-display (alternative cells) | Probably about 2000 mAh in practice. Check the plug polarity before connecting. |
+| USB-C female, 2-pin, 3 A, snap-groove | 12 | kitchen-display dock, spares | Check that a C-to-C charger gives 5 V (CC resistors present). |
+| N52 magnets 8 × 3 mm | 80 | kitchen-display case and mounts | — |
+| ruthex M2 heat-set inserts RX-M2x4 | 70 | all printed cases | Needs M2 screws (not on the order). |
+| BH1750 (GY-302) light sensor | 6 | kitchen-display (2), spares | I2C, 0x23 or 0x5C. |
+| LD2410C 24 GHz presence sensor | as ordered | kitchen-display (on the dock), room presence | Needs 5 V and draws about 80 mA, so mains/USB only. |
+
+## Already had
+
+| Item | Qty | For |
+|---|---|---|
+| Waveshare ESP32-S3-Touch-LCD-2.1 | 2 | kitchen-display (+1 spare) |
+| Li-pol 103450 2000 mAh (ledproff.dk 32947-0) | 2 | kitchen-display |
+| TSL2561 light sensor | 1 | spare |

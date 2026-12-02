@@ -13,7 +13,7 @@ The meter is an Echelon 83331-3IAAD, 3-phase, from 2009. It has no P1/HAN port, 
 | Design (sensor, MCU, firmware route, power, parts) | ✅ Done, Dec 2026 |
 | Check: socket in or near the meter cabinet? Metal cabinet? | ⬜ |
 | Range test: SNZB-02D inside the closed cabinet, check RSSI/LQI in ZHA | ⬜ |
-| Decide: DIY or frient EMI 2 LED (EMIZB-141) | ⬜ |
+| Decide: DIY or frient EMI 2 LED (EMIZB-141) | ✅ **Buying the frient** (Amazon.de, 312 DKK, Dec 2026). ZHA supports it with a built-in quirk, and its default of 1000 imp/kWh matches the meter. The DIY steps below are only needed if the frient can't read this meter. |
 | Buy parts | ⬜ See the parts list in the design |
 | Breadboard the optical front-end, check pulse width and brightness | ⬜ |
 | Firmware: Zigbee sleepy end device with the Metering cluster | ⬜ |
