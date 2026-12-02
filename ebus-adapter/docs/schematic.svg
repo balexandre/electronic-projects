@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 760" width="1420" height="760">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#222"/></marker></defs>
+<rect width="1420" height="760" fill="#fff"/>
+<text x="24" y="30" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="start">eBUS front-end for an ESP32-C6 dev board (fail-safe TX)</text>
+<text x="24" y="50" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555" text-anchor="start">Circuit: xyzroe eBus-TTL adapter (CC BY-NC-SA 4.0), with the v2 changes by r00tat/homeassistant-vaillant-ebus: re-dimensioned values and comparator 1 inputs swapped, so the bus stays free when the ESP is off or booting.</text>
+<path d="M860 70 V740" stroke="#c33" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="850" y="84" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#a33" text-anchor="end">eBUS side · GNDB · powered from the bus</text>
+<text x="870" y="84" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#2b6" text-anchor="start">ESP side · GND · 3.3 V from the C6 board</text>
+<text x="860" y="754" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#a33" text-anchor="middle">isolation: only U1 and U2 cross this line; keep ≥ 3 mm between the two sides</text>
+<text x="24" y="110" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#555" text-anchor="start">1  Bus input + comparator supply</text>
+<rect x="30" y="140" width="26" height="60" rx="3" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="43" y="132" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="middle">X1</text>
+<text x="43" y="222" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="middle">eBUS</text>
+<text x="43" y="236" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#666" text-anchor="middle">any polarity</text>
+<path d="M56 155 L90 155" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M56 185 L90 185" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="90" y="135" width="60" height="70" rx="4" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="120" y="128" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="middle">D1</text>
+<text x="120" y="220" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#222" text-anchor="middle">DB107 / W04M</text>
+<text x="98" y="159" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#222" text-anchor="start">~</text>
+<text x="98" y="189" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#222" text-anchor="start">~</text>
+<text x="140" y="152" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">+</text>
+<text x="140" y="200" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">−</text>
+<path d="M150 145 L420 145" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="145" r="4" fill="#1f4e79"/>
+<circle cx="270" cy="145" r="4" fill="#1f4e79"/>
+<circle cx="388" cy="145" r="4" fill="#1f4e79"/>
+<polygon points="420,145 428,136 483.2,136 483.2,154 428,154" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="432" y="149" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="start">VBUS_E</text>
+<path d="M150 195 L165 195 L165 300" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M165 300 V310 M155 310 H175 M159 315 H171 M163 320 H167" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M200 145 L200 213.5" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 231.5 L200 300" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M191 231.5 L209 231.5 L200 213.5 Z" stroke="#222" stroke-width="2" fill="#fff"/>
+<path d="M188 209.5 L191 213.5 H209 L212 217.5" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="216" y="220.5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">VD1</text>
+<text x="216" y="234.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">27 V</text>
+<path d="M200 300 V310 M190 310 H210 M194 315 H206 M198 320 H202" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="214" y="318" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#a33" text-anchor="start">GNDB</text>
+<path d="M270 145 L270 165.0" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 205.0 L270 225" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="263" y="165.0" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="258" y="183.0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="end">R2</text>
+<text x="258" y="197.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="end">4.7 kΩ</text>
+<circle cx="270" cy="225" r="4" fill="#1f4e79"/>
+<path d="M270 225 L270 253.5" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M270 271.5 L270 300" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M261 271.5 L279 271.5 L270 253.5 Z" stroke="#222" stroke-width="2" fill="#fff"/>
+<path d="M258 249.5 L261 253.5 H279 L282 257.5" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="254" y="260.5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="end">VD3</text>
+<text x="254" y="274.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="end">7.5 V 2 %</text>
+<path d="M270 300 V310 M260 310 H280 M264 315 H276 M268 320 H272" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M270 225 L350 225" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="310" cy="225" r="4" fill="#1f4e79"/>
+<path d="M310 225 L310 258.5" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310 266.5 L310 300" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M299 258.5 H321 M299 266.5 H321" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="324" y="260.5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">C1</text>
+<text x="324" y="274.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">470 nF</text>
+<path d="M310 300 V310 M300 310 H320 M304 315 H316 M308 320 H312" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="324" y="318" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#a33" text-anchor="start">GNDB</text>
+<circle cx="380" cy="225" r="20" stroke="#222" stroke-width="2" fill="#fff"/>
+<path d="M372 214 V236" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M372 220 L388 209 V195" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M372 230 L388 241 V255" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M388 241 l-7 -1 l3 -6 Z" fill="#222"/>
+<path d="M372 225 H350" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="406" y="223" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">Q2</text>
+<text x="406" y="237" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">BC337</text>
+<path d="M388 195 L388 145" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M388 255 L388 280 L420 280" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="420,280 428,271 476.0,271 476.0,289 428,289" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="432" y="284" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="start">VCC_E</text>
+<text x="24" y="345" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555" text-anchor="start">VD1 clamps overvoltage. R2, VD3 and Q2 make</text>
+<text x="24" y="360" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555" text-anchor="start">the ≈ 6.8 V supply (VCC_E) for the LM393.</text>
+<text x="24" y="405" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#555" text-anchor="start">2  Reference divider (shared)</text>
+<path d="M80 440 V430" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="56.0,430 104.0,430 104.0,412 56.0,412" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="80" y="425" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="middle">VCC_E</text>
+<path d="M80 440 L80 460.0" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 500.0 L80 520" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="73" y="460.0" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="92" y="478.0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">R8</text>
+<text x="92" y="492.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">100 kΩ</text>
+<circle cx="80" cy="520" r="4" fill="#1f4e79"/>
+<path d="M80 520 L80 540.0" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 580.0 L80 600" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="73" y="540.0" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="92" y="558.0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">R5</text>
+<text x="92" y="572.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">51 kΩ</text>
+<circle cx="80" cy="600" r="4" fill="#1f4e79"/>
+<path d="M80 600 L80 620.0" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 660.0 L80 680" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="73" y="620.0" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="92" y="638.0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">R3</text>
+<text x="92" y="652.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">51 kΩ</text>
+<path d="M80 680 V690 M70 690 H90 M74 695 H86 M78 700 H82" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="94" y="698" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#a33" text-anchor="start">GNDB</text>
+<path d="M80 520 L240 520" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="190" cy="520" r="4" fill="#1f4e79"/>
+<polygon points="240,520 248,511 432.8,511 432.8,529 248,529" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="252" y="524" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="start">REF  0.505·VCC_E ≈ 3.5 V</text>
+<path d="M190 520 L190 541.0" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 549.0 L190 570" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M179 541.0 H201 M179 549.0 H201" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="204" y="543.0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">C2</text>
+<text x="204" y="557.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">100 nF</text>
+<path d="M190 570 V580 M180 580 H200 M184 585 H196 M188 590 H192" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="204" y="588" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#a33" text-anchor="start">GNDB</text>
+<path d="M80 600 L240 600" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="240,600 248,591 353.6,591 353.6,609 248,609" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="252" y="604" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="start">QREF  ≈ 1.7 V</text>
+<text x="330" y="735" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555" text-anchor="start">Y1 = LM393: pin 8 VCC_E, pin 4 GNDB</text>
+<path d="M300 660 L300 676.0" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 684.0 L300 700" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M289 676.0 H311 M289 684.0 H311" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="314" y="678.0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">C9</text>
+<text x="314" y="692.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">100 nF at Y1</text>
+<path d="M300 640 L300 660" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 640 V630" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="276.0,630 324.0,630 324.0,612 276.0,612" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="300" y="625" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="middle">VCC_E</text>
+<path d="M300 700 V710 M290 710 H310 M294 715 H306 M298 720 H302" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="314" y="718" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#a33" text-anchor="start">GNDB</text>
+<text x="470" y="110" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#555" text-anchor="start">3  Transmit: ESP TX → U1 → Y1A → Q1 pulls the bus to ≈ 10 V</text>
+<rect x="810" y="150" width="100" height="110" rx="6" stroke="#222" stroke-width="2" fill="#fff"/>
+<path d="M885 165 V196 M885 214 V245" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M876 196 L894 196 L885 214 Z" stroke="#222" stroke-width="2" fill="#fff"/>
+<path d="M876 214 H894" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M871 199 l-14 0 M871 209 l-14 0" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M841 191 V219" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M841 199 L835 178 V165 M841 211 L835 232 V245" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M835 232 l-2 -8 l-6 3 Z" fill="#222"/>
+<text x="860" y="142" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="middle">U1</text>
+<text x="860" y="278" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="middle">PC817C</text>
+<path d="M885 165 L910 165" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M885 245 L910 245" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M835 165 L810 165" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M835 245 L810 245" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M910 165 L960 165" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M960 165 L990.0 165" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1030.0 165 L1060 165" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="990.0" y="158" width="40" height="14" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="1010.0" y="153" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="middle">R12 270 Ω</text>
+<path d="M1060 165 L1230 165" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1100" cy="165" r="4" fill="#1f4e79"/>
+<circle cx="1170" cy="165" r="4" fill="#1f4e79"/>
+<polygon points="1230,165 1238,156 1394.0,156 1394.0,174 1238,174" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="1242" y="169" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="start">GPIO2  TX (inverted)</text>
+<path d="M910 245 L960 245 L960 270" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M960 270 V280 M950 280 H970 M954 285 H966 M958 290 H962" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="974" y="288" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#2b6" text-anchor="start">GND</text>
+<path d="M1100 165 L1100 180.0" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1100 220.0 L1100 235" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1093" y="180.0" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="1112" y="198.0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">R13</text>
+<text x="1112" y="212.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">1 kΩ</text>
+<path d="M1100 235 L1100 253.5" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1100 271.5 L1100 290" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1091 253.5 L1109 253.5 L1100 271.5 Z" stroke="#222" stroke-width="2" fill="#fff"/>
+<path d="M1091 271.5 H1109" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M1112 258.5 l8 -8 M1112 266.5 l8 -8" stroke="#222" stroke-width="1.5"/>
+<text x="1124" y="260.5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">LED</text>
+<text x="1124" y="274.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">TX red</text>
+<path d="M1100 290 V300 M1090 300 H1110 M1094 305 H1106 M1098 310 H1102" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="1114" y="308" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#2b6" text-anchor="start">GND</text>
+<path d="M1170 165 L1170 207.5" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1170 247.5 L1170 290" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1163" y="207.5" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="1182" y="225.5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">R23</text>
+<text x="1182" y="239.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">10 kΩ</text>
+<path d="M1170 290 V300 M1160 300 H1180 M1164 305 H1176 M1168 310 H1172" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="1184" y="308" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#2b6" text-anchor="start">GND</text>
+<path d="M810 165 L790 165" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="790,165 782,156 734.0,156 734.0,174 782,174" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="778" y="169" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="end">VCC_E</text>
+<path d="M700 185 L620 225 L700 265 Z" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="690" y="209" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">−</text>
+<text x="690" y="251" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">+</text>
+<text x="670" y="229" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#222" text-anchor="middle">Y1A</text>
+<text x="704" y="201" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#666" text-anchor="start">2</text>
+<text x="704" y="241" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#666" text-anchor="start">3</text>
+<text x="616" y="219" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#666" text-anchor="end">1</text>
+<path d="M810 245 L700 245" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="760" cy="245" r="4" fill="#1f4e79"/>
+<path d="M760 245 L760 252.5" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M760 292.5 L760 300" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="753" y="252.5" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="772" y="270.5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">R1</text>
+<text x="772" y="284.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">4.7 kΩ</text>
+<path d="M760 300 V310 M750 310 H770 M754 315 H766 M758 320 H762" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="774" y="318" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#a33" text-anchor="start">GNDB</text>
+<path d="M700 205 L730 205" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="730,205 738,196 778.8,196 778.8,214 738,214" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="742" y="209" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="start">QREF</text>
+<path d="M620 225 L580 225" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="580" cy="225" r="4" fill="#1f4e79"/>
+<path d="M580 150 L580 167.5" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M580 207.5 L580 225" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="573" y="167.5" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="592" y="185.5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">R4</text>
+<text x="592" y="199.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">2.2 kΩ</text>
+<path d="M580 150 V140" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="556.0,140 604.0,140 604.0,122 556.0,122" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="580" y="135" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="middle">VCC_E</text>
+<circle cx="520" cy="225" r="20" stroke="#222" stroke-width="2" fill="#fff"/>
+<path d="M528 214 V236" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M528 220 L512 209 V195" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M528 230 L512 241 V255" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M512 241 l7 -1 l-3 -6 Z" fill="#222"/>
+<path d="M528 225 H550" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="494" y="223" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="end">Q1</text>
+<text x="494" y="237" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="end">BC337</text>
+<path d="M550 225 L580 225" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M512 255 L512 300" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M512 300 V310 M502 310 H522 M506 315 H518 M510 320 H514" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="526" y="318" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#a33" text-anchor="start">GNDB</text>
+<path d="M512 150 L512 163.5" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M512 181.5 L512 195" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M503 181.5 L521 181.5 L512 163.5 Z" stroke="#222" stroke-width="2" fill="#fff"/>
+<path d="M500 159.5 L503 163.5 H521 L524 167.5" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="496" y="170.5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="end">VD2</text>
+<text x="496" y="184.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="end">8.2 V 1 W</text>
+<path d="M512 150 V140" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="484.4,140 539.6,140 539.6,122 484.4,122" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="512" y="135" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="middle">VBUS_E</text>
+<text x="470" y="345" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555" text-anchor="start">TX idle → GPIO2 low (inverted UART) → U1 off → Y1A out low → Q1 off → bus free. R23 keeps it so while the ESP is off or booting.</text>
+<text x="470" y="360" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555" text-anchor="start">Sending a 0 → GPIO2 high → U1 on → Y1A out high → Q1 on → bus held at VD2 + Vce + 2·Vf ≈ 10 V.</text>
+<text x="470" y="405" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#555" text-anchor="start">4  Receive: bus level → Y1B (threshold ≈ 12.5 V) → U2 → ESP RX</text>
+<path d="M480 440 V430" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="452.4,430 507.6,430 507.6,412 452.4,412" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="480" y="425" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="middle">VBUS_E</text>
+<path d="M480 440 L480 465.0" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 505.0 L480 530" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="473" y="465.0" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="468" y="483.0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="end">R6</text>
+<text x="468" y="497.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="end">220 kΩ</text>
+<circle cx="480" cy="530" r="4" fill="#1f4e79"/>
+<path d="M480 530 L480 555.0" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 595.0 L480 620" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="473" y="555.0" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="468" y="573.0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="end">R7</text>
+<text x="468" y="587.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="end">100 kΩ</text>
+<path d="M480 620 V630 M470 630 H490 M474 635 H486 M478 640 H482" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="494" y="638" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#a33" text-anchor="start">GNDB</text>
+<path d="M600 510 L680 550 L600 590 Z" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="610" y="534" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">+</text>
+<text x="610" y="576" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">−</text>
+<text x="630" y="554" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#222" text-anchor="middle">Y1B</text>
+<text x="596" y="526" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#666" text-anchor="end">5</text>
+<text x="596" y="566" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#666" text-anchor="end">6</text>
+<text x="684" y="544" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#666" text-anchor="start">7</text>
+<path d="M480 530 L600 530" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="540" cy="530" r="4" fill="#1f4e79"/>
+<path d="M540 530 L540 470" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M540 470 L600.0 470" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640.0 470 L700 470" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="600.0" y="463" width="40" height="14" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="620.0" y="458" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="middle">R9 2 MΩ (hysteresis)</text>
+<path d="M700 470 L700 550" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="700" cy="550" r="4" fill="#1f4e79"/>
+<path d="M600 570 L580 570 L580 640" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="580,640 588,631 621.6,631 621.6,649 588,649" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="592" y="644" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="start">REF</text>
+<path d="M680 550 L790 550 L790 575 L810 575" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="810" y="480" width="100" height="110" rx="6" stroke="#222" stroke-width="2" fill="#fff"/>
+<path d="M835 495 V526 M835 544 V575" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M826 526 L844 526 L835 544 Z" stroke="#222" stroke-width="2" fill="#fff"/>
+<path d="M826 544 H844" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M849 529 l14 0 M849 539 l14 0" stroke="#222" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M879 521 V549" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M879 529 L885 508 V495 M879 541 L885 562 V575" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M885 562 l2 -8 l6 3 Z" fill="#222"/>
+<text x="860" y="472" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="middle">U2</text>
+<text x="860" y="608" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="middle">PC817C</text>
+<path d="M835 495 L810 495" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M835 575 L810 575" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M885 495 L910 495" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M885 575 L910 575" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M800 495 L810 495" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770 440 L770 447.5" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770 487.5 L770 495" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="763" y="447.5" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="758" y="465.5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="end">R10</text>
+<text x="758" y="479.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="end">1.5 kΩ</text>
+<path d="M770 495 L800 495" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770 440 V430" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="746.0,430 794.0,430 794.0,412 746.0,412" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="770" y="425" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="middle">VCC_E</text>
+<path d="M910 495 L1040 495" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1040" cy="495" r="4" fill="#1f4e79"/>
+<circle cx="1120" cy="495" r="4" fill="#1f4e79"/>
+<path d="M1040 495 L1230 495" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1230,495 1238,486 1314.8,486 1314.8,504 1238,504" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+<text x="1242" y="499" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="start">GPIO3  RX</text>
+<path d="M1040 430 L1040 442.5" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1040 482.5 L1040 495" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1033" y="442.5" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="1028" y="460.5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="end">R11</text>
+<text x="1028" y="474.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="end">10 kΩ</text>
+<path d="M1040 430 V420" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1023.2,420 1056.8,420 1056.8,402 1023.2,402" fill="#eef3f8" stroke="#2b6" stroke-width="1.5"/>
+<text x="1040" y="415" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#2b6" text-anchor="middle">3V3</text>
+<path d="M1120 420 L1120 417.5" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1120 457.5 L1120 455" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1113" y="417.5" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="1132" y="435.5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">R14</text>
+<text x="1132" y="449.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">1 kΩ</text>
+<path d="M1120 420 V410" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1103.2,410 1136.8,410 1136.8,392 1103.2,392" fill="#eef3f8" stroke="#2b6" stroke-width="1.5"/>
+<text x="1120" y="405" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#2b6" text-anchor="middle">3V3</text>
+<path d="M1120 455 L1120 466.0" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1120 484.0 L1120 495" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1111 466.0 L1129 466.0 L1120 484.0 Z" stroke="#222" stroke-width="2" fill="#fff"/>
+<path d="M1111 484.0 H1129" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M1132 471.0 l8 -8 M1132 479.0 l8 -8" stroke="#222" stroke-width="1.5"/>
+<text x="1144" y="473.0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">LED</text>
+<text x="1144" y="487.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">RX yellow</text>
+<path d="M910 575 L960 575 L960 600" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M960 600 V610 M950 610 H970 M954 615 H966 M958 620 H962" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="974" y="618" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#2b6" text-anchor="start">GND</text>
+<text x="470" y="690" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555" text-anchor="start">Bus high (logic 1, 15–24 V): Y1B out off → U2 off → RX high.  Bus low (logic 0, 9–12 V): Y1B out low → U2 on → RX low.</text>
+<text x="470" y="705" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555" text-anchor="start">RX is not inverted. The UART is 2400 baud 8N1.</text>
+</svg>
