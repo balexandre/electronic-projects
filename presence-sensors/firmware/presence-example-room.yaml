@@ -1,0 +1,7 @@
+# One file per room. Copy it to presence-<room>.yaml, change the two values, and flash.
+substitutions:
+  room: living-room          # device name: lowercase, dashes
+  room_name: Living room     # shown in Home Assistant
+
+packages:
+  base: !include presence-sensor.yaml
