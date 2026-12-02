@@ -5,7 +5,7 @@ All of my DIY electronics projects, one folder each. Most of them are about elec
 | Project | What it is | Hardware | Status |
 |---|---|---|---|
 | [kitchen-display](kitchen-display/) | Round kitchen display with the electricity price now, the coming hours, tomorrow and the wind forecast | Waveshare ESP32-S3-Touch-LCD-2.1, Li-pol battery | Planning, parts partly bought |
-| [meter-led-reader](meter-led-reader/) | Battery Zigbee sensor on the main meter's 1000 imp/kWh LED, giving live W and kWh in Home Assistant (ZHA) | frient EMI 2 LED (bought); DIY design on XIAO nRF52840 kept as fallback | Buying the frient |
+| [meter-led-reader](meter-led-reader/) | Battery Zigbee sensor on the main meter's 1000 imp/kWh LED, giving live W and kWh in Home Assistant (ZHA) | frient EMI 2 LED; DIY design on XIAO nRF52840 kept as fallback | Buying the frient |
 | [presence-sensors](presence-sensors/) | Room presence (mmWave, sees people sitting still) and light level, to switch lights from Home Assistant | ESP32-C3 Super Mini, LD2410C, BH1750, ESPHome | Design + ESPHome config done, parts ordered |
 
 ## Layout
