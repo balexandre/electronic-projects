@@ -169,7 +169,7 @@ out.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width
 out.append('<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#222"/></marker></defs>')
 out.append(f'<rect width="{W}" height="{H}" fill="#fff"/>')
 t(24, 30, "eBUS front-end for an ESP32-C6 dev board (fail-safe TX)", 18, weight="bold")
-t(24, 50, "Circuit: xyzroe eBus-TTL adapter (CC BY-NC-SA 4.0), with the v2 changes by r00tat/homeassistant-vaillant-ebus: re-dimensioned values and comparator 1 inputs swapped, so the bus stays free when the ESP is off or booting.", 11, color="#555")
+t(24, 50, "Circuit: xyzroe eBus-TTL adapter (CC BY-NC-SA 4.0), with the v2 changes by r00tat/homeassistant-vaillant-ebus: comparator 1 inputs swapped (bus free when the ESP is off). R1, R6, R12 tuned by simulation (sim/).", 11, color="#555")
 
 # isolation barrier
 out.append(f'<path d="M860 70 V740" stroke="#c33" stroke-width="2" stroke-dasharray="8 6"/>')
@@ -227,7 +227,7 @@ t(470, 110, "3  Transmit: ESP TX → U1 → Y1A → Q1 pulls the bus to ≈ 10 V
 u1 = opto(810, 150, "U1", led_side="right")
 # ESP side of U1
 w(u1["a"], (960, 165))
-res_h(960, 1060, 165, "R12", "270 Ω")
+res_h(960, 1060, 165, "R12", "560 Ω")
 w((1060, 165), (1230, 165)); dot(1100, 165); dot(1170, 165)
 flag(1230, 165, "GPIO2  TX (inverted)", side="right")
 w(u1["k"], (960, 245), (960, 270)); gnd(960, 270, bus=False)
@@ -241,7 +241,7 @@ w(u1["c"], (790, 165))
 flag(790, 165, "VCC_E", side="left")
 y1a = comparator(700, 225, "Y1A", ("3", "2", "1"), apex_side="left", minus_top=True)
 w(u1["e"], y1a["+"]); dot(760, 245)
-res_v(760, 245, 300, "R1", "4.7 kΩ", lab="right"); gnd(760, 300)
+res_v(760, 245, 300, "R1", "2.2 kΩ", lab="right"); gnd(760, 300)
 w(y1a["-"], (730, 205))
 flag(730, 205, "QREF", side="right")
 # output -> Q1
@@ -258,9 +258,9 @@ t(470, 345, "TX idle → GPIO2 low (inverted UART) → U1 off → Y1A out low �
 t(470, 360, "Sending a 0 → GPIO2 high → U1 on → Y1A out high → Q1 on → bus held at VD2 + Vce + 2·Vf ≈ 10 V.", 11, color="#555")
 
 # ---------------------------------------------------------------- 4. RX path (bottom right), flows left -> right
-t(470, 405, "4  Receive: bus level → Y1B (threshold ≈ 12.5 V) → U2 → ESP RX", 13, weight="bold", color="#555")
+t(470, 405, "4  Receive: bus level → Y1B (threshold ≈ 13 V) → U2 → ESP RX", 13, weight="bold", color="#555")
 flag(480, 440, "VBUS_E", side="up")
-res_v(480, 440, 530, "R6", "220 kΩ", lab="left")
+res_v(480, 440, 530, "R6", "240 kΩ", lab="left")
 dot(480, 530)
 res_v(480, 530, 620, "R7", "100 kΩ", lab="left"); gnd(480, 620)
 y1b = comparator(600, 550, "Y1B", ("5", "6", "7"), apex_side="right")

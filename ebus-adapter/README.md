@@ -12,6 +12,8 @@ This is **not a copy of the ebusd adapter**. That one is closed hardware and its
 |---|---|
 | Research and circuit | ✅ Done, Dec 2026 |
 | Schematic ([docs/schematic.svg](docs/schematic.svg)) and ESPHome config | ✅ Done, not tested on hardware |
+| Simulation ([sim/](sim/)): 31/31 checks pass with the tuned values | ✅ Done, Dec 2026 |
+| PCB | ⬜ Deciding: own shield for the dev board, or r00tat's v2.2 board |
 | Buy the parts (list below) | ⬜ |
 | Check which controller is installed and where the eBUS terminals are | ⬜ |
 | Build on perfboard, bench test without the bus (fail-safe check) | ⬜ |
@@ -34,7 +36,7 @@ eBUS is a two-wire bus at 2400 baud. The bus idles at 15–24 V (logic 1). A dev
 1. **Input and supply.** A bridge rectifier (D1) makes the polarity irrelevant. VD1 clamps spikes. R2, VD3 and Q2 make a steady ≈ 6.8 V (VCC_E) from the bus for the comparator.
 2. **Reference.** A divider makes REF ≈ 3.5 V and QREF ≈ 1.7 V, both following VCC_E.
 3. **Transmit.** The ESP drives optocoupler U1. When U1 is on, comparator Y1A turns Q1 on, which pulls the bus down to about 10 V through VD2 (a 0 bit).
-4. **Receive.** Y1B compares the bus voltage with a ≈ 12.5 V threshold (with a little hysteresis) and drives optocoupler U2, which pulls the ESP's RX low on a 0 bit.
+4. **Receive.** Y1B compares the bus voltage with a ≈ 13 V threshold (with a little hysteresis) and drives optocoupler U2, which pulls the ESP's RX low on a 0 bit.
 
 Only the two optocouplers cross between the bus side (left) and the ESP side (right). The ESP is powered by USB, never from the bus.
 
@@ -58,15 +60,16 @@ The cost is that the ESP's TX pin must be set `inverted: true` (it is, in the co
 | Q1, Q2 | BC337 (NPN) | 2 | |
 | Y1 | LM393N (DIP-8) + socket | 1 | |
 | U1, U2 | PC817C optocoupler (DIP-4) | 2 | "C" = CTR 200–400 % |
-| R1, R2 | 4.7 kΩ | 2 | All resistors ¼ W, 1 % metal film |
+| R1 | 2.2 kΩ | 1 | All resistors ¼ W, 1 % metal film. R1, R6 and R12 differ from r00tat's v2, see [Simulation](#simulation) |
+| R2 | 4.7 kΩ | 1 | |
 | R3, R5 | 51 kΩ | 2 | |
 | R4 | 2.2 kΩ | 1 | |
-| R6 | 220 kΩ | 1 | |
+| R6 | 240 kΩ | 1 | |
 | R7, R8 | 100 kΩ | 2 | |
 | R9 | 2 MΩ | 1 | Hysteresis |
 | R10 | 1.5 kΩ | 1 | |
 | R11, R23 | 10 kΩ | 2 | |
-| R12 | 270 Ω | 1 | |
+| R12 | 560 Ω | 1 | |
 | R13, R14 | 1 kΩ | 2 | |
 | C1 | 470 nF film/ceramic | 1 | |
 | C2, C9 | 100 nF ceramic | 2 | C9 close to Y1 pins 8 and 4 |
@@ -91,10 +94,32 @@ Front-end (ESP side)        Waveshare ESP32-C6-DEV-KIT-N8
 
 GPIO2 and GPIO3 are not boot strapping pins on the C6. Avoid GPIO8 (RGB LED), GPIO9 (BOOT) and GPIO15, and leave GPIO12/13 alone (native USB). Logs come over the board's native USB-C port.
 
+## Simulation
+
+The circuit was simulated in ngspice before building anything ([sim/](sim/), 31 checks). It models the bus supply with a current limit, other devices sending, the ESP pin, and optocouplers from weak to strong and slow. Results with the values in this README:
+
+| Check | Result |
+|---|---|
+| Bus free with the ESP off or booting (fail-safe) | ✅ bus untouched at 15, 20 and 24 V |
+| VCC_E over a 15–24 V bus | 6.76–6.81 V (target 6.65–7.05) |
+| Sending a 0 | bus at 9.8–9.9 V (target 9–12) |
+| 0 bit stretched by optocoupler turn-off | +14 µs typical, +61 µs with a slow optocoupler (a bit is 417 µs) |
+| RX threshold incl. 2 % zener / 1 % resistors | 12.2–13.8 V, 0.6 V hysteresis (between the 0 band ≤ 12 V and the 1 band ≥ 15 V) |
+| RX delay on the rising edge | +19 µs typical, +82 µs slow optocoupler |
+| VD2 if TX ever gets stuck on | 0.4 W (50 mA supply), 0.8 W (100 mA), within its 1 W |
+| Idle current from the bus | about 6 mA (mostly R4 and VD3), the same as the original xyzroe adapter |
+
+Three values were changed from r00tat's v2 because of it:
+
+- **R6 220k → 240k.** With 220k the RX threshold can drop to 11.5 V with normal part tolerances, which is inside the 0 band, so a weak 0 from another device could be missed. 240k centres it at about 13 V.
+- **R1 4.7k → 2.2k and R12 270 → 560 Ω.** U1 was driven much harder than needed, so it switched off late and stretched every sent 0 by about 28 µs (117 µs with a slow part). Now 14 µs (61 µs). The weakest case (CTR 70 %) still switches with about 3× margin, and the current from the ESP pin drops from about 10 to 5.5 mA.
+
+![simulated waveforms](docs/waveforms.svg)
+
 ## Build notes
 
 - Keep **≥ 3 mm** of bare board between the bus side and the ESP side. Cut the perfboard strips (or don't bridge them) under the optocouplers.
-- If building from r00tat's v1 perfboard layout, these are the changes: swap the wires to Y1 pins 2 and 3; R1 20k → 4.7k; R2 1k → 4.7k; R6 360k → 220k; R9 1.5M → 2M; R10 2.2k → 1.5k; VD1 24 V → 27 V; VD2 7.5 V → 8.2 V 1 W; VD3 7.5 V 2 %; add R23 (10k TX to GND) and C9; R13/R14 1k. The schematic above already has all of these.
+- If building from r00tat's v1 perfboard layout, these are the changes: swap the wires to Y1 pins 2 and 3; R1 20k → 2.2k; R2 1k → 4.7k; R6 360k → 240k; R12 → 560 Ω; R9 1.5M → 2M; R10 2.2k → 1.5k; VD1 24 V → 27 V; VD2 7.5 V → 8.2 V 1 W; VD3 7.5 V 2 %; add R23 (10k TX to GND) and C9; R13/R14 1k. The schematic above already has all of these.
 - Use a socket for the LM393 so it can be swapped.
 
 ## Bring-up

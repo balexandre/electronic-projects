@@ -1,0 +1,47 @@
+* Component models for the eBUS front-end simulation (ngspice).
+* Generic, datasheet-fitted models. Good for DC levels and thresholds; switching times are approximate.
+
+* --- Diodes ---------------------------------------------------------------
+* Bridge rectifier diode (DB107 / W04M / MB10S class, 1N4007-like)
+.model DBR D(IS=2n N=1.8 RS=0.04 BV=1000 IBV=5u CJO=15p)
+* VD1 1N4750A, 27 V 1 W clamp (Vz 27 V @ 9.5 mA, Zzt 35 ohm)
+.model DZ27 D(IS=1p N=1.2 RS=3 BV=26.6 IBV=1m CJO=60p)
+* VD2 1N4738A, 8.2 V 1 W (Vz 8.2 V @ 31 mA, Zzt 4.5 ohm)
+.model DZ82 D(IS=1p N=1.2 RS=1 BV=8.0 IBV=1m CJO=150p)
+* VD3 BZX79-B7V5, 7.5 V 2 % (Vz 7.5 V @ 5 mA, Zzt 15 ohm)
+.model DZ75 D(IS=1p N=1.2 RS=10 BV=7.38 IBV=1m CJO=100p)
+* Indicator LEDs (red / yellow, Vf about 1.9 V at 2 mA)
+.model DLED D(IS=1e-20 N=1.8 RS=5 CJO=20p)
+
+* --- Transistors ----------------------------------------------------------
+* BC337-25 (Philips/NXP model)
+.model BC337 NPN(IS=4.13E-14 NF=0.9822 ISE=3.534E-15 NE=1.35 BF=292.4 IKF=0.9 VAF=145.7
++ NR=0.982 ISC=1.957E-13 NC=1.3 BR=23.68 IKR=0.1 VAR=20 RB=60 IRB=0.0002 RBM=8 RE=0.0812
++ RC=0.1 EG=1.11 XTI=3 CJE=5.443E-11 VJE=0.7 MJE=0.3554 TF=1.11E-9 XTF=3 VTF=0.5 ITF=1.5
++ CJC=1.468E-11 VJC=0.6 MJC=0.3416 XCJC=0.5 TR=1E-7 FC=0.5)
+
+* --- PC817 optocoupler ----------------------------------------------------
+* a k = LED, c e = phototransistor. ctr = current transfer ratio (PC817C: 2..4).
+* The photocurrent is injected collector->base of a large, slow phototransistor.
+* CJC/TR are fitted to the datasheet test (Vce 2 V, Ic 2 mA, RL 100 ohm: tr 4 us, tf 3 us typ).
+.subckt PC817 a k c e params: ctr=3 cscale=1 cjcv=10p trv=5u tfv=4n cjev=10p
+Vs a a1 0
+D1 a1 k DIRLED
+F1 c b Vs {ctr/300}
+Q1 c b e QPT
+.model DIRLED D(IS=1e-17 N=1.4 RS=1.5 CJO=30p)
+.model QPT NPN(IS=5e-14 BF=300 VAF=80 CJE={cjev*cscale} CJC={cjcv*cscale} MJC=0.33 VJC=0.6
++ TF={tfv*cscale} TR={trv*cscale})
+.ends
+
+* --- LM393 (one half), behavioural -----------------------------------------
+* Open-collector output, sinks up to ~16 mA, ~0.3 us response, ~0.4 mA supply per half.
+* Does not model the input common-mode limit (0 .. Vcc-1.5 V); see the README for that check.
+.subckt LM393H inp inm vcc gnd out
+Bc c0 gnd V = 0.5*(1+tanh(1000*(V(inp)-V(inm))))
+Rd c0 c1 1k
+Cd c1 gnd 0.3n
+Bo out gnd I = 0.016*(1-V(c1))*tanh(V(out,gnd)/0.12)*0.5*(1+tanh(5*(V(vcc,gnd)-2)))
+Cout out gnd 3p
+Rq vcc gnd 17k
+.ends
