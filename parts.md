@@ -7,7 +7,7 @@ Shared stock for all projects: what's bought, what it's for, and what to check w
 | Item | Qty | For | Notes |
 |---|---|---|---|
 | frient Electricity Meter Interface 2 LED (EMIZB-141) | 1 | [meter-led-reader](meter-led-reader/) | Replaces the DIY build. Put 2× lithium AA (Energizer L91) in it, not alkaline. |
-| Waveshare ESP32-C6 dev board (ESP32-C6-WROOM-1-N8), 2-pack | as ordered | [ebus-adapter](ebus-adapter/) (one board), spare / Zigbee experiments | Has Wi-Fi 6 and a Zigbee/Thread radio, and a PCB antenna. A USB-powered C6 can act as a Zigbee router. |
+| Waveshare ESP32-C6 dev board (ESP32-C6-WROOM-1-N8), 2-pack | as ordered | spare / Zigbee experiments; [ebus-adapter](ebus-adapter/) only for the perfboard alternative | Has Wi-Fi 6 and a Zigbee/Thread radio, and a PCB antenna. A USB-powered C6 can act as a Zigbee router. |
 | ESP32-C3 Super Mini | 6 | [presence-sensors](presence-sensors/) (one per room) | Wi-Fi/BLE only, no Zigbee. Many batches have a weak antenna: set `output_power: 8.5dB` in ESPHome if Wi-Fi drops. |
 | MX1.25 2-pin plug + socket, 150 mm wires | 20 sets | [kitchen-display](kitchen-display/) battery, spares | Solder by the `+` on the board, not by wire colour. |
 | LiPo 103450 "3000 mAh", PCM, 1.25 mm plug | 2 | kitchen-display (alternative cells) | Probably about 2000 mAh in practice. Check the plug polarity before connecting. |
@@ -29,5 +29,6 @@ Shared stock for all projects: what's bought, what it's for, and what to check w
 
 | Item | For | Notes |
 |---|---|---|
-| eBUS front-end parts: bridge rectifier, 3 zeners, 2× BC337, LM393N, 2× PC817C, resistors, capacitors, 2 LEDs, screw terminal, perfboard | [ebus-adapter](ebus-adapter/) | Full list in [ebus-adapter/README.md](ebus-adapter/README.md#parts-through-hole-for-perfboard). About €10. |
+| eBUS-C6 v2.2 board, JLCPCB, 5 PCBs / 2–5 assembled | [ebus-adapter](ebus-adapter/) | Files and settings in [ebus-adapter/pcb/](ebus-adapter/pcb/README.md). Plus a 2-pole 5.08 mm screw terminal. |
+| M3 heat-set inserts + screws | ebus-adapter case | The board has M3 holes. |
 | M2 screws | all printed cases | For the ruthex inserts. |

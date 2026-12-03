@@ -4,7 +4,8 @@
 Runs ngspice in a container (image "ngspice-local", built from the Dockerfile here) and prints a
 pass/fail table. --plots out writes waveform data to sim/out/ (git-ignored) for plot.py.
 --original runs the r00tat v2 values (R1 4.7k, R6 220k, R12 270) for comparison.
-Usage: python3 sim.py [--plots out] [--original]
+--board v22 uses the MMBT2222A transistors of the r00tat v2.2 SMD board instead of BC337.
+Usage: python3 sim.py [--plots out] [--original] [--board v22]
 """
 import os
 import re
@@ -13,6 +14,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BIT = 1 / 2400  # 416.67 us
+QMODEL = "BC337"   # --board v22: MMBT2222A (SMD board)
 
 # Component values (THT build). Change here to try variants.
 VALUES = dict(
@@ -39,7 +41,7 @@ DVD1 0 vb DZ27
 R2 vb nb {R2}
 DVD3 0 nb {dz75}
 C1 nb 0 {C1}
-Q2 vb nb vcc BC337
+Q2 vb nb vcc {qm}
 C9 vcc 0 {C9}
 * ---- reference ----
 R8 vcc ref {R8}
@@ -51,7 +53,7 @@ XU1 a1 gnde vcc ntxe PC817 ctr={ctr1} cscale={cs}
 R1 ntxe 0 {R1}
 XY1A ntxe qref vcc 0 o1 LM393H
 R4 vcc o1 {R4}
-Q1 q1c o1 0 BC337
+Q1 q1c o1 0 {qm}
 DVD2 q1c vb DZ82
 * ---- RX: Y1B -> U2 ----
 R6 vb nrx {R6}
@@ -146,7 +148,7 @@ def run(netlist, name):
 
 def build(params, analysis, gpio="off", extra_load=""):
     p = dict(VALUES)
-    p.update(dict(vsup="DC 20", ilim="50m", ctr1=3, ctr2=3, cs=1, dz75="DZ75"))
+    p.update(dict(vsup="DC 20", ilim="50m", ctr1=3, ctr2=3, cs=1, dz75="DZ75", qm=QMODEL))
     p.update(params)
     if analysis.startswith("tran"):
         first, rest = analysis.split("\n", 1)
@@ -168,6 +170,10 @@ def check(name, ok, detail):
 
 
 def main():
+    global QMODEL
+    if "--board" in sys.argv and sys.argv[sys.argv.index("--board") + 1] == "v22":
+        QMODEL = "MMBT2222A"
+        print("Transistors: MMBT2222A (r00tat v2.2 board)")
     if "--original" in sys.argv:   # the r00tat v2 values, for comparison
         VALUES.update(R1="4.7k", R6="220k", R12="270")
     plots = None
@@ -191,6 +197,14 @@ def main():
             if gp == "off":
                 check(f"VCC_E in 6.65..7.05 V at {vbus} V bus", 6.65 <= v["vcc_"] <= 7.05, f"{v['vcc_']:.2f} V")
                 check(f"RX idle high at {vbus} V bus", v["rx_"] > 3.0, f"{v['rx_']:.2f} V")
+
+    # 1b. Q2 and R2 dissipation at 24 V, U2 LED on (worst case: Y1B output low)
+    an = ("save all @q2[ic]\nop\nlet pq2 = (v(vb)-v(vcc))*@q2[ic]\nlet pr2 = (v(vb)-v(nb))^2/" +
+          VALUES["R2"].replace("k", "e3") + "\nprint pq2 pr2")
+    v, _ = run(build(dict(vsup="DC 24", R6="1Meg"), an), "pq2")   # R6 1Meg forces Y1B low (RX LED on)
+    print(f"  24 V bus, RX LED on: Q2 {v['pq2']*1000:.0f} mW, R2 {v['pr2']*1000:.0f} mW")
+    check("Q2 under 150 mW (SOT-23 300 mW)", v["pq2"] < 0.15, f"{v['pq2']*1000:.0f} mW")
+    check("R2 under 100 mW (0805 125 mW)", v["pr2"] < 0.1, f"{v['pr2']*1000:.0f} mW")
 
     # 2. RX threshold and hysteresis: slow ramp up/down of the bus --------------------------
     print("== 2. RX threshold (slow bus ramp 20 -> 8 -> 20 V) ==")

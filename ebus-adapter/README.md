@@ -1,8 +1,10 @@
 # eBUS Adapter (DIY)
 
-A home-made eBUS stick for the Vaillant aroTHERM plus heat pump: a small opto-isolated board plus one of the ESP32-C6 dev boards, running ESPHome. Home Assistant gets flow/return and outdoor temperatures, energy used and heat produced (for COP), and later the setpoints, all locally without the Vaillant cloud.
+A home-made eBUS stick for the Vaillant aroTHERM plus heat pump, running ESPHome. Home Assistant gets flow/return and outdoor temperatures, energy used and heat produced (for COP), and later the setpoints, all locally without the Vaillant cloud.
 
-It replaces the ready-made [ebusd adapter v5-c6](https://adapter.ebusd.eu/v5-c6/stick.en.html) (about €70 + shipping). Parts cost about €10, plus a C6 board already in stock.
+The hardware is r00tat's **eBUS-C6 v2.2** board (front-end plus ESP32-C6 on one 32 × 80.8 mm PCB), ordered fully assembled from JLCPCB with three resistor values changed after [simulating](#simulation) the circuit. Ordering: [pcb/README.md](pcb/README.md). A perfboard build with a C6 dev board is described further down as an [alternative](#alternative-perfboard-build).
+
+It replaces the ready-made [ebusd adapter v5-c6](https://adapter.ebusd.eu/v5-c6/stick.en.html) (about €70 + shipping). JLCPCB's minimum is 5 boards, so there are spares.
 
 This is **not a copy of the ebusd adapter**. That one is closed hardware and its terms forbid copying it. This build uses the open [xyzroe eBus-TTL adapter](https://github.com/xyzroe/eBus-TTL-adapter) circuit, with the "v2" changes from [r00tat/homeassistant-vaillant-ebus](https://github.com/r00tat/homeassistant-vaillant-ebus). See [License](#license).
 
@@ -12,11 +14,11 @@ This is **not a copy of the ebusd adapter**. That one is closed hardware and its
 |---|---|
 | Research and circuit | ✅ Done, Dec 2026 |
 | Schematic ([docs/schematic.svg](docs/schematic.svg)) and ESPHome config | ✅ Done, not tested on hardware |
-| Simulation ([sim/](sim/)): 31/31 checks pass with the tuned values | ✅ Done, Dec 2026 |
-| PCB | ⬜ Deciding: own shield for the dev board, or r00tat's v2.2 board |
-| Buy the parts (list below) | ⬜ |
+| Simulation ([sim/](sim/)): 33/33 checks pass with the tuned values | ✅ Done, Dec 2026 |
+| PCB: r00tat v2.2 board, tuned BOM checked against JLCPCB stock ([pcb/](pcb/)) | ✅ Ready to order |
+| Order at JLCPCB (5 boards, 2–5 assembled) | ⬜ |
 | Check which controller is installed and where the eBUS terminals are | ⬜ |
-| Build on perfboard, bench test without the bus (fail-safe check) | ⬜ |
+| Bench test over USB without the bus (fail-safe check) | ⬜ |
 | Listen-only on the bus, check the participant list in the log | ⬜ |
 | Sensors in HA, energy dashboard / COP | ⬜ |
 | Printed case | ⬜ |
@@ -40,6 +42,8 @@ eBUS is a two-wire bus at 2400 baud. The bus idles at 15–24 V (logic 1). A dev
 
 Only the two optocouplers cross between the bus side (left) and the ESP side (right). The ESP is powered by USB, never from the bus.
 
+The schematic uses through-hole part names (BC337, PC817C). The v2.2 board has the SMD equivalents: MMBT2222A transistors, ICPL-356 optocouplers (CTR ≥ 200 %, 3 µs) and an MB10S rectifier. Designators and values are the same.
+
 ### The important part: fail-safe transmit
 
 In the original xyzroe circuit, the bus is pulled low whenever the ESP is off, booting or unplugged. That blocks all communication between the heat pump and the controller. Here, comparator Y1A's inputs are swapped and TX is inverted in software, so:
@@ -49,7 +53,26 @@ In the original xyzroe circuit, the bus is pulled low whenever the ESP is off, b
 
 The cost is that the ESP's TX pin must be set `inverted: true` (it is, in the config). This "v2" variant is a paper design: r00tat built and tested v1, but v2 has not been tested on hardware by them either. So the bench test below matters.
 
-## Parts (through-hole, for perfboard)
+## The board
+
+| | |
+|---|---|
+| Size | 32 × 80.8 mm, 4 × M3 holes in the corners (Ø 3.2 mm, no copper within Ø 7 mm) |
+| Top edge | USB-C: power, flashing and logs |
+| Bottom edge | X1: two solder holes, 5.08 mm pitch, for the bus wires (any polarity) or a screw terminal |
+| Right edge | ESP32-C6 module antenna, flush with the edge |
+| LEDs | LED1 status (GPIO10), LED2 RX (yellow), LED3 TX (red) |
+| Buttons | RESET, BOOT |
+| Test pads | TP1 VBUS_E, TP2 VCC_E, TP3 REF, TP4 RX comparator input, TP9 GNDB (bus side); TP5 RX, TP6 TX, TP7 3V3, TP8 GND (ESP side) |
+| Header J2 | 3V3, GND, SDA (GPIO6), SCL (GPIO7), not fitted, for an extra I²C sensor |
+
+Renders of the board are in [r00tat's v2 README](https://github.com/r00tat/homeassistant-vaillant-ebus/tree/5ecbac44e57415bf01627582eb8aec317aed041f/hardware/v2).
+
+## Alternative: perfboard build
+
+Only if the JLCPCB order isn't wanted. The same circuit in through-hole parts on a perfboard, wired to a Waveshare ESP32-C6 dev board (about €10 of parts).
+
+### Parts (through-hole)
 
 | Ref | Part | Qty | Notes |
 |---|---|---|---|
@@ -82,7 +105,7 @@ The cost is that the ESP's TX pin must be set `inverted: true` (it is, in the co
 
 All from Reichelt, Conrad, AliExpress, or a Danish shop like Let Elektronik. Resistor and zener assortments are cheaper if more projects need them.
 
-## Wiring to the C6 board
+### Wiring to the C6 dev board
 
 ```
 Front-end (ESP side)        Waveshare ESP32-C6-DEV-KIT-N8
@@ -94,9 +117,15 @@ Front-end (ESP side)        Waveshare ESP32-C6-DEV-KIT-N8
 
 GPIO2 and GPIO3 are not boot strapping pins on the C6. Avoid GPIO8 (RGB LED), GPIO9 (BOOT) and GPIO15, and leave GPIO12/13 alone (native USB). Logs come over the board's native USB-C port.
 
+### Build notes
+
+- Keep **≥ 3 mm** of bare board between the bus side and the ESP side. Cut the perfboard strips (or don't bridge them) under the optocouplers.
+- If building from r00tat's v1 perfboard layout, these are the changes: swap the wires to Y1 pins 2 and 3; R1 20k → 2.2k; R2 1k → 4.7k; R6 360k → 240k; R12 → 560 Ω; R9 1.5M → 2M; R10 2.2k → 1.5k; VD1 24 V → 27 V; VD2 7.5 V → 8.2 V 1 W; VD3 7.5 V 2 %; add R23 (10k TX to GND) and C9; R13/R14 1k. The schematic above already has all of these.
+- Use a socket for the LM393 so it can be swapped.
+
 ## Simulation
 
-The circuit was simulated in ngspice before building anything ([sim/](sim/), 31 checks). It models the bus supply with a current limit, other devices sending, the ESP pin, and optocouplers from weak to strong and slow. Results with the values in this README:
+The circuit was simulated in ngspice before ordering anything ([sim/](sim/), 33 checks, run with both the through-hole BC337 and the board's MMBT2222A transistors). It models the bus supply with a current limit, other devices sending, the ESP pin, and optocouplers from weak to strong and slow. Results with the values in this README:
 
 | Check | Result |
 |---|---|
@@ -108,6 +137,7 @@ The circuit was simulated in ngspice before building anything ([sim/](sim/), 31 
 | RX delay on the rising edge | +19 µs typical, +82 µs slow optocoupler |
 | VD2 if TX ever gets stuck on | 0.4 W (50 mA supply), 0.8 W (100 mA), within its 1 W |
 | Idle current from the bus | about 6 mA (mostly R4 and VD3), the same as the original xyzroe adapter |
+| Heat at a 24 V bus | Q2 about 120 mW (SOT-23, rated 300 mW), R2 about 50 mW (0805, rated 125 mW) |
 
 Three values were changed from r00tat's v2 because of it:
 
@@ -116,34 +146,30 @@ Three values were changed from r00tat's v2 because of it:
 
 ![simulated waveforms](docs/waveforms.svg)
 
-## Build notes
-
-- Keep **≥ 3 mm** of bare board between the bus side and the ESP side. Cut the perfboard strips (or don't bridge them) under the optocouplers.
-- If building from r00tat's v1 perfboard layout, these are the changes: swap the wires to Y1 pins 2 and 3; R1 20k → 2.2k; R2 1k → 4.7k; R6 360k → 240k; R12 → 560 Ω; R9 1.5M → 2M; R10 2.2k → 1.5k; VD1 24 V → 27 V; VD2 7.5 V → 8.2 V 1 W; VD3 7.5 V 2 %; add R23 (10k TX to GND) and C9; R13/R14 1k. The schematic above already has all of these.
-- Use a socket for the LM393 so it can be swapped.
-
 ## Bring-up
 
 **Bench, no bus connected:**
 
-1. Flash the ESPHome config over USB, with `listen_only: true` (the default here).
-2. **Fail-safe check:** measure the TX pin. It must be **0 V**, and the red TX LED off: while running, while holding the RESET button, and with USB unplugged. If the TX LED is on or the pin is high while idle, stop and check the `inverted: true` setting and R23.
-3. Optional, with a 24 V bench supply through a 1 kΩ resistor on X1 (any polarity): VCC_E (Y1 pin 8 to pin 4) should read 6.65–7.05 V, REF (Y1 pin 6) ≈ 3.5 V, and the bus terminals stay near 24 V while the ESP is off or rebooting.
+1. Look the board over: solder bridges on the USB-C and the module, LED orientation.
+2. USB-C only: TP7 (3V3) to TP8 (GND) should read 3.2–3.4 V. Flash the ESPHome config over USB, with `listen_only: true` (the default here). If the chip isn't detected, hold BOOT, tap RESET, let go of BOOT.
+3. **Fail-safe check:** TP6 (TX) must read **0 V** and the red TX LED must be off: while running, and while holding RESET. If the TX LED is on or TP6 is high while idle, stop and check the `inverted: true` setting and R23.
+4. Optional, with a 24 V bench supply through a 1 kΩ resistor on X1 (any polarity), measured against TP9 (GNDB): TP2 (VCC_E) 6.65–7.05 V, TP3 (REF) ≈ 3.5 V, and X1 stays near 24 V while the ESP is off or rebooting.
 
 **On the bus:**
 
-4. **Switch off the heat pump and controller at the fuse first.** The eBUS itself is low voltage, but the terminal boxes it lives in often also carry 230 V.
-5. Connect X1 to the BUS terminals of the controller (the wall base of a sensoCOMFORT VRC 720, or the BUS terminals in the indoor unit). Either way round is fine. If unsure where they are, ask the installer: this is a 5-minute job for them.
-6. Power the ESP by USB, then switch the heat pump back on.
-7. With a multimeter on the bus: about 15–24 V with small dips. If it sits around 10 V all the time, the adapter is holding the bus: disconnect it.
-8. In the ESPHome log, watch for bus participants. Values should appear in HA within a minute or two.
-9. Only once reading has run stable for some days: choose a free initiator address (0x31 is usually free) and consider `listen_only: false`.
+5. **Switch off the heat pump and controller at the fuse first.** The eBUS itself is low voltage, but the terminal boxes it lives in often also carry 230 V.
+6. Connect X1 to the BUS terminals of the controller (the wall base of a sensoCOMFORT VRC 720, or the BUS terminals in the indoor unit). Either way round is fine. If unsure where they are, ask the installer: this is a 5-minute job for them.
+7. Power the ESP by USB, then switch the heat pump back on.
+8. With a multimeter on the bus: about 15–24 V with small dips. If it sits around 10 V all the time, the adapter is holding the bus: disconnect it.
+9. In the ESPHome log, watch for bus participants. Values should appear in HA within a minute or two.
+10. Only once reading has run stable for some days: choose a free initiator address (0x31 is usually free) and consider `listen_only: false`.
+11. Then, with a scope on TP1 against TP9 while the board sends: a 0 bit should be about 417 µs wide (the simulation expects about +15 µs) and about 10 V low.
 
 Don't power the ESP from the bus terminals or a power supply connected to them. Use a separate USB charger.
 
 ## Firmware
 
-[firmware/ebus.yaml](firmware/ebus.yaml) uses [CommunityFirmware/esphome-ebus](https://github.com/CommunityFirmware/esphome-ebus) (needs ESPHome 2026.10 or newer). The ESP decodes the bus itself, so there is no ebusd to run. It is set up for a **sensoCOMFORT VRC 720** controller (bus address 0x15) and was tested by its author on that controller. With another controller (VRC 700, multiMATIC) the sensor list will need changes.
+[firmware/ebus.yaml](firmware/ebus.yaml) is written for the v2.2 board (TX GPIO2 inverted, RX GPIO3, status LED GPIO10) and works unchanged on the perfboard build. It uses [CommunityFirmware/esphome-ebus](https://github.com/CommunityFirmware/esphome-ebus) (needs ESPHome 2026.10 or newer). The ESP decodes the bus itself, so there is no ebusd to run. It is set up for a **sensoCOMFORT VRC 720** controller (bus address 0x15) and was tested by its author on that controller. With another controller (VRC 700, multiMATIC) the sensor list will need changes.
 
 Secrets go in `secrets.yaml` (git-ignored). [firmware/secrets.example.yaml](firmware/secrets.example.yaml) lists the keys.
 
@@ -151,15 +177,15 @@ Secrets go in `secrets.yaml` (git-ignored). [firmware/secrets.example.yaml](firm
 
 ## Enclosure
 
-To print later, in `enclosure/`. Things to keep in mind:
+To print later, in `enclosure/`, once the board is here to measure. Things to keep in mind:
 
-- PETG or ASA if it sits near the warm indoor unit, PLA is fine elsewhere.
-- A slot for the USB-C cable, two holes or a gland for the bus wires, and a window or light pipes for the TX/RX LEDs.
-- An inner wall between the bus side and the ESP side, and a few vent slots.
-- M2 heat-set inserts (in stock) for the lid, and magnets or screw tabs for mounting.
+- The board is 32 × 80.8 mm with four M3 holes in the corners. Use M3 heat-set inserts in the case (the M2 inserts in stock are too small for the holes, or use M2 screws with washers).
+- USB-C opening on the short top edge, bus wires out at the bottom edge, and holes or light pipes for the three LEDs. A pin hole for RESET helps.
+- Plastic only around the antenna on the right edge: no magnets, screws or metal there.
+- PETG or ASA if it sits near the warm indoor unit, PLA is fine elsewhere. A few vent slots.
 
 ## License
 
-The circuit is derived from the [xyzroe eBus-TTL adapter](https://github.com/xyzroe/eBus-TTL-adapter) (© xyzroe) with changes from [r00tat/homeassistant-vaillant-ebus](https://github.com/r00tat/homeassistant-vaillant-ebus). Both are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), and so are the schematic and hardware notes in this folder: personal, non-commercial use, same license for derivatives. Building one for your own heat pump is fine; selling them is not.
+The circuit is derived from the [xyzroe eBus-TTL adapter](https://github.com/xyzroe/eBus-TTL-adapter) (© xyzroe) with changes from [r00tat/homeassistant-vaillant-ebus](https://github.com/r00tat/homeassistant-vaillant-ebus), whose eBUS-C6 v2.2 board design (© r00tat) is the PCB used here. Both are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), and so are the schematic, the tuned BOM and the hardware notes in this folder: personal, non-commercial use, same license for derivatives. Building one for your own heat pump is fine; selling them is not.
 
 Use at your own risk. A faulty adapter can disturb the communication between the heat pump and its controller.

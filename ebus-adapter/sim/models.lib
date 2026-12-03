@@ -20,6 +20,11 @@
 + RC=0.1 EG=1.11 XTI=3 CJE=5.443E-11 VJE=0.7 MJE=0.3554 TF=1.11E-9 XTF=3 VTF=0.5 ITF=1.5
 + CJC=1.468E-11 VJC=0.6 MJC=0.3416 XCJC=0.5 TR=1E-7 FC=0.5)
 
+* MMBT2222A / 2N2222A (common PSpice model), used on the r00tat v2.2 SMD board
+.model MMBT2222A NPN(IS=14.34f XTI=3 EG=1.11 VAF=74.03 BF=255.9 NE=1.307 ISE=14.34f IKF=.2847
++ XTB=1.5 BR=6.092 NC=2 ISC=0 IKR=0 RC=1 CJC=7.306p MJC=.3416 VJC=.75 FC=.5 CJE=22.01p MJE=.377
++ VJE=.75 TR=46.91n TF=411.1p ITF=.6 VTF=1.7 XTF=3 RB=10)
+
 * --- PC817 optocoupler ----------------------------------------------------
 * a k = LED, c e = phototransistor. ctr = current transfer ratio (PC817C: 2..4).
 * The photocurrent is injected collector->base of a large, slow phototransistor.

@@ -5,7 +5,8 @@ ngspice simulation of the front-end in [../docs/schematic.svg](../docs/schematic
 ```bash
 cd ebus-adapter/sim
 docker build -t ngspice-local .          # once: Alpine + ngspice
-python3 sim.py                           # 31 checks, prints PASS/FAIL
+python3 sim.py                           # 33 checks, prints PASS/FAIL
+python3 sim.py --board v22               # same with the v2.2 board's MMBT2222A transistors
 python3 sim.py --original                # same checks with r00tat's v2 values
 python3 sim.py --plots out && python3 plot.py out ../docs/waveforms.svg
 python3 sweep.py tx                      # resistor sweeps: tx, rx, thr
@@ -13,7 +14,7 @@ python3 sweep.py tx                      # resistor sweeps: tx, rx, thr
 
 | File | What |
 |---|---|
-| `models.lib` | Diode, zener, BC337, PC817 (fitted to the datasheet's 4 µs / 3 µs switching test) and a behavioural LM393 half |
+| `models.lib` | Diode, zener, BC337, MMBT2222A, PC817 (fitted to the datasheet's 4 µs / 3 µs switching test) and a behavioural LM393 half |
 | `sim.py` | The circuit (values in `VALUES` at the top) and the test cases |
 | `sweep.py` | The sweeps used to choose R1, R12 and R6 |
 | `plot.py` | Draws `../docs/waveforms.svg` |
