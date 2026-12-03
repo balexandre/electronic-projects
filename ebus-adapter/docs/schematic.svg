@@ -2,7 +2,7 @@
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#222"/></marker></defs>
 <rect width="1420" height="760" fill="#fff"/>
 <text x="24" y="30" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="bold" fill="#222" text-anchor="start">eBUS front-end for an ESP32-C6 dev board (fail-safe TX)</text>
-<text x="24" y="50" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555" text-anchor="start">Circuit: xyzroe eBus-TTL adapter (CC BY-NC-SA 4.0), with the v2 changes by r00tat/homeassistant-vaillant-ebus: re-dimensioned values and comparator 1 inputs swapped, so the bus stays free when the ESP is off or booting.</text>
+<text x="24" y="50" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555" text-anchor="start">Circuit: xyzroe eBus-TTL adapter (CC BY-NC-SA 4.0), with the v2 changes by r00tat/homeassistant-vaillant-ebus: comparator 1 inputs swapped (bus free when the ESP is off). R1, R6, R12 tuned by simulation (sim/).</text>
 <path d="M860 70 V740" stroke="#c33" stroke-width="2" stroke-dasharray="8 6"/>
 <text x="850" y="84" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#a33" text-anchor="end">eBUS side · GNDB · powered from the bus</text>
 <text x="870" y="84" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#2b6" text-anchor="start">ESP side · GND · 3.3 V from the C6 board</text>
@@ -141,7 +141,7 @@
 <path d="M960 165 L990.0 165" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M1030.0 165 L1060 165" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="990.0" y="158" width="40" height="14" stroke="#222" stroke-width="2" fill="#fff"/>
-<text x="1010.0" y="153" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="middle">R12 270 Ω</text>
+<text x="1010.0" y="153" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="middle">R12 560 Ω</text>
 <path d="M1060 165 L1230 165" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="1100" cy="165" r="4" fill="#1f4e79"/>
 <circle cx="1170" cy="165" r="4" fill="#1f4e79"/>
@@ -187,7 +187,7 @@
 <path d="M760 292.5 L760 300" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="753" y="252.5" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
 <text x="772" y="270.5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="start">R1</text>
-<text x="772" y="284.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">4.7 kΩ</text>
+<text x="772" y="284.5" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="start">2.2 kΩ</text>
 <path d="M760 300 V310 M750 310 H770 M754 315 H766 M758 320 H762" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
 <text x="774" y="318" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" fill="#a33" text-anchor="start">GNDB</text>
 <path d="M700 205 L730 205" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -226,7 +226,7 @@
 <text x="512" y="135" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="middle">VBUS_E</text>
 <text x="470" y="345" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555" text-anchor="start">TX idle → GPIO2 low (inverted UART) → U1 off → Y1A out low → Q1 off → bus free. R23 keeps it so while the ESP is off or booting.</text>
 <text x="470" y="360" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#555" text-anchor="start">Sending a 0 → GPIO2 high → U1 on → Y1A out high → Q1 on → bus held at VD2 + Vce + 2·Vf ≈ 10 V.</text>
-<text x="470" y="405" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#555" text-anchor="start">4  Receive: bus level → Y1B (threshold ≈ 12.5 V) → U2 → ESP RX</text>
+<text x="470" y="405" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#555" text-anchor="start">4  Receive: bus level → Y1B (threshold ≈ 13 V) → U2 → ESP RX</text>
 <path d="M480 440 V430" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="452.4,430 507.6,430 507.6,412 452.4,412" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
 <text x="480" y="425" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#1f4e79" text-anchor="middle">VBUS_E</text>
@@ -234,7 +234,7 @@
 <path d="M480 505.0 L480 530" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="473" y="465.0" width="14" height="40" stroke="#222" stroke-width="2" fill="#fff"/>
 <text x="468" y="483.0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#222" text-anchor="end">R6</text>
-<text x="468" y="497.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="end">220 kΩ</text>
+<text x="468" y="497.0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" fill="#222" text-anchor="end">240 kΩ</text>
 <circle cx="480" cy="530" r="4" fill="#1f4e79"/>
 <path d="M480 530 L480 555.0" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M480 595.0 L480 620" stroke="#1f4e79" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>

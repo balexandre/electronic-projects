@@ -1,4 +1,5 @@
-# eBUS adapter: DIY front-end (docs/schematic.svg) + Waveshare ESP32-C6-DEV-KIT-N8.
+# eBUS adapter: r00tat eBUS-C6 v2.2 board (ESP32-C6-WROOM-1-N8 on board, see pcb/README.md).
+# The same config works for the perfboard build on a Waveshare ESP32-C6-DEV-KIT-N8 (same pins).
 # The ESP decodes the eBUS itself with CommunityFirmware/esphome-ebus (ESPHome 2026.10+), no ebusd needed.
 # Adapted from r00tat/homeassistant-vaillant-ebus (esphome/ebus-v2.yaml).
 #
@@ -6,7 +7,8 @@
 #   GPIO2 = eBUS TX -> optocoupler U1. INVERTED: the front-end is fail-safe,
 #           TX pin low = bus free (R23 holds it low while booting or unpowered).
 #   GPIO3 = eBUS RX <- optocoupler U2, not inverted.
-#   Logs and flashing over the native USB-C port.
+#   GPIO10 = status LED (LED1 on the v2.2 board; not connected on the dev kit, harmless).
+#   Logs and flashing over the native USB-C port. If the chip isn't detected: hold BOOT, tap RESET.
 #
 # First flash over USB with the bus NOT connected and check that the TX pin is 0 V
 # (see the README bring-up). Then connect the bus with listen_only: true.
@@ -17,7 +19,7 @@ substitutions:
 esphome:
   name: ${name}
   friendly_name: eBUS Vaillant
-  comment: DIY eBUS front-end on ESP32-C6
+  comment: eBUS-C6 v2.2 board (r00tat), tuned R1/R6/R12
 
 esp32:
   board: esp32-c6-devkitc-1
@@ -48,6 +50,9 @@ wifi:
     password: !secret fallback_ap_password
 
 captive_portal:
+
+status_led:
+  pin: GPIO10
 
 uart:
   - id: ebus_uart

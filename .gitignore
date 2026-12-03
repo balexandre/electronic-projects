@@ -23,3 +23,7 @@ Thumbs.db
 # ESPHome
 secrets.yaml
 .esphome/
+
+# ebus-adapter simulation output
+ebus-adapter/sim/out/
+ebus-adapter/sim/_*.cir
