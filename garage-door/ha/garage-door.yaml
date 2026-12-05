@@ -1,0 +1,73 @@
+# Garage door package for Home Assistant.
+# Copy to /config/packages/garage-door.yaml and make sure configuration.yaml has:
+#   homeassistant:
+#     packages: !include_dir_named packages
+#
+# Change these two entity IDs to match your devices:
+#   switch.garage_door_relay           Shelly Plus 1 relay (auto off 0.5 s, power-on default OFF)
+#   binary_sensor.garage_door_opening  Aqara door sensor in ZHA (on = open)
+
+template:
+  - cover:
+      - name: Garage door
+        unique_id: garage_door
+        device_class: garage
+        state: >
+          {{ 'open' if is_state('binary_sensor.garage_door_opening', 'on') else 'closed' }}
+        availability: >
+          {{ has_value('binary_sensor.garage_door_opening')
+             and has_value('switch.garage_door_relay') }}
+        open_cover:
+          # Only pulse when closed, so "open" never sends a moving/open door down.
+          - condition: state
+            entity_id: binary_sensor.garage_door_opening
+            state: "off"
+          - action: switch.turn_on
+            target:
+              entity_id: switch.garage_door_relay
+        close_cover:
+          - condition: state
+            entity_id: binary_sensor.garage_door_opening
+            state: "on"
+          - action: switch.turn_on
+            target:
+              entity_id: switch.garage_door_relay
+        stop_cover:
+          # Single-button logic: a pulse while moving stops the door.
+          - action: switch.turn_on
+            target:
+              entity_id: switch.garage_door_relay
+
+automation:
+  - alias: Garage door left open
+    id: garage_door_left_open
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: cover.garage_door
+        to: open
+        for:
+          minutes: 15
+    actions:
+      # Change to your phone's notify action (Settings > Devices > Mobile App).
+      - action: notify.notify
+        data:
+          title: Garage
+          message: The garage door has been open for 15 minutes.
+          data:
+            actions:
+              - action: GARAGE_CLOSE
+                title: Close it
+
+  - alias: Garage door close from notification
+    id: garage_door_close_from_notification
+    mode: single
+    triggers:
+      - trigger: event
+        event_type: mobile_app_notification_action
+        event_data:
+          action: GARAGE_CLOSE
+    actions:
+      - action: cover.close_cover
+        target:
+          entity_id: cover.garage_door
