@@ -1,6 +1,6 @@
 # Kitchen iPad holder
 
-A 3D-printed wall holder that keeps a first-generation iPad Air (A1474) in landscape on the side of a kitchen cabinet, charging and showing a Home Assistant dashboard. It has a ledge along the bottom and a dock block on the right with a Lightning plug fixed inside it. The iPad slides in from the left and seats on the plug. The cable runs hidden between the holder and the cabinet and comes out of the bottom of the right block.
+A 3D-printed wall holder that keeps a first-generation iPad Air (A1474) in landscape on the side of a kitchen cabinet, charging and showing a Home Assistant dashboard. It has a ledge along the bottom and a dock block on the right with a Lightning plug fixed inside it. The iPad slides in from the left and seats on the plug. The cable runs hidden between the holder and the cabinet and leaves the right block downward, upward or straight out to the right, whichever you choose.
 
 ![front view with a stand-in iPad](docs/preview-front.png)
 
@@ -42,8 +42,22 @@ The pocket, key and cable channel all open toward the wall. Once the holder is m
 |---|---|
 | **Pushing the iPad onto the plug** (plug pushed right) | The pocket is 8.0 mm wide for the 7.7 mm plug body, then narrows to a 5 mm slot for the cable sleeve. The back of the plug body bears on that step. |
 | **Plug falling back out of the pocket** | The cabinet wall closes the pocket. The key fills the space between the wall and the plug, so the plug sits exactly at port height, 3.75 mm off the wall. |
-| **Pulling the iPad out** (plug pulled left) | Four 0.3 mm crush ribs grip the sides of the plug body, at 0.15 mm interference per side. The cable is gripped by two rib pairs in its channel and by the 90° bend. If the plug still follows the iPad out, add a dab of hot glue on the plug body. |
-| **Cable tugged from below** | The two rib pairs pinch the 3.1 mm cable to 2.5 mm, and the bend takes the rest. The plug doesn't feel the pull. |
+| **Pulling the iPad out** (plug pulled left) | Four 0.3 mm crush ribs grip the sides of the plug body, at 0.15 mm interference per side. The cable is also held by the bumps in its channel and, on the up and down routes, by the 90° bend. If the plug still follows the iPad out, add a dab of hot glue on the plug body. |
+| **Cable tugged from outside** | The bumps grip the cable along the channel, so the plug doesn't feel the pull. |
+
+## Cable routes
+
+![back of the holder: down, up and side cable routes](docs/preview-cable-routes.png)
+
+After the plug and its sleeve, the cable enters a 12 mm bend chamber. From there it can leave three ways, and you pick one when you fit it:
+
+| Route | Where it comes out |
+|---|---|
+| **Down** | A channel to the bottom of the right block, toward a socket below. |
+| **Up** | A channel to the top of the right block, for example into the cabinet above. |
+| **Side** | Straight through to the right-hand face of the block, along the cabinet side. There's no bend on this route. |
+
+All three channels are 3.4 mm wide for the 3.1 mm cable and have small bumps that stick out 0.3 mm (`bump`) from each wall. That narrows the gap to 2.8 mm. There's a pair every 12 mm on the up and down routes and one pair on the side exit. Press the cable in past the bumps and it stays in place on its own while you mount the holder. After that, the cabinet wall closes the channel. The two channels you don't use stay empty.
 
 ## Home button
 
@@ -58,7 +72,7 @@ Confirmed:
 - **Port position:** centred on the edge, 84.75 mm from either side (`pz`), and 3.75 mm from the front and back faces (`port_y`, which is mid-thickness).
 - **Plug body (genuine Apple):** `boot_w` 7.7 mm, `boot_l` 12 mm, `boot_t` 4.8 mm (the top of the 4.5–4.8 mm range).
 - **Pocket and key:** the pocket is 8.0 x 6.15 mm. The key comes out 1.25 mm thick.
-- **Cable (genuine Apple):** `cable_d` 3.1 mm. The channel is 3.4 mm and the ribs pinch it to 2.5 mm. Apple doesn't publish the cable diameter, so if the cable is loose or won't go in, change `cable_d`.
+- **Cable (genuine Apple):** `cable_d` 3.1 mm. The channel is 3.4 mm and the bumps narrow it to 2.8 mm. Apple doesn't publish the cable diameter. If the cable slides, raise `bump`. If it won't go in, lower `bump` or change `cable_d`.
 
 Other settings:
 
@@ -70,7 +84,7 @@ Other settings:
 ## Quick test
 
 1. Print `quick-test-plug.stl` face-down (see Printing). It takes about half an hour.
-2. Push the plug into its pocket from the back, with its face flush with the inner end wall. Lay the sleeve in its slot, bend the cable down and press it past the rib pair. Put the key in behind the plug.
+2. Push the plug into its pocket from the back, with its face flush with the inner end wall. Lay the sleeve in its slot, then press the cable into the route you want to test (down, up or side) past its bumps. The test piece includes the start of all three routes, each with bumps. Put the key in behind the plug.
 3. Lay the test piece back-down on a table. The table stands in for the cabinet wall. Lay the iPad screen-up on the same table and slide its right edge under the lip onto the plug.
 4. Check these:
    - The plug enters the port without forcing, and the iPad edge ends flush against the block.
