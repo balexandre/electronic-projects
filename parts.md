@@ -24,6 +24,9 @@ Shared stock for all projects: what's bought, what it's for, and what to check w
 | Waveshare ESP32-S3-Touch-LCD-2.1 | 2 | kitchen-display (+1 spare) |
 | Li-pol 103450 2000 mAh (ledproff.dk 32947-0) | 2 | kitchen-display |
 | TSL2561 light sensor | 1 | spare |
+| Shelly 1 | 1 | [garage-door](garage-door/) (dry-contact relay) |
+| Shelly 1PM Gen3 | 1 | spare (output is mains-fed, not for the garage door) |
+| Aqara door/window sensor MCCGQ11LM | 1 | [garage-door](garage-door/) |
 
 ## Still to buy
 
