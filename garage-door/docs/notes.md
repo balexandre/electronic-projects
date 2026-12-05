@@ -25,14 +25,14 @@ No manual text could be read so far (the PDFs below are scanned images).
 
 | Option | Verdict |
 |---|---|
-| **Shelly 1 on the push-button input + Zigbee door sensor** | ✅ Chosen. No changes to the opener, the remotes keep working, everything is local, and both parts are already in the house. |
-| Shelly 1PM Gen3 straight on the push-button input | ❌ Its output is mains-fed, not a dry contact: it would put 230 V on the opener's board. Only usable through an extra 230 V-coil relay. |
+| **Shelly Plus 1 on the push-button input + Zigbee door sensor** | ✅ Chosen. No changes to the opener, the remotes keep working, everything is local, and both parts are already in the house (Shelly Plus 1, Aqara sensor). |
+| Shelly 1PM straight on the push-button input | ❌ Its output is mains-fed, not a dry contact: it would put 230 V on the opener's board. Only usable through an extra 230 V-coil relay. |
 | ESP32 + relay/optocoupler + reed switches (ESPHome) | Fine and cheap (~€15), but more to build. Fallback if the Shelly doesn't fit, or if we want two reed switches (fully open + closed) wired in. |
-| ratgdo / Konnected garage boards | ratgdo is made for Chamberlain/LiftMaster's protocol. Its dry-contact mode would work, but it's no better here than a Shelly 1. |
+| ratgdo / Konnected garage boards | ratgdo is made for Chamberlain/LiftMaster's protocol. Its dry-contact mode would work, but it's no better here than a Shelly Plus 1. |
 | Copy the remote's 433 MHz signal (RF bridge, SDR) | ❌ Rolling code (most likely) can't be replayed. Pairing a new remote with the learn button is possible, but HA still needs the relay. |
 | Smart plug on the 230 V cable | Can't trigger the door. Only useful as a "disable the opener" switch. |
 | Reed switch on the Shelly's SW input | ❌ SW is at mains potential when the Shelly runs on 230 V, so the wires out to the door would be live. |
-| Shelly BLU Door/Window (BLE, Gen3 as gateway) | Would work. Not needed, since an Aqara Zigbee sensor is already on hand and ZHA already runs one. |
+| Shelly BLU Door/Window (BLE, Plus 1 as gateway) | Would work. Not needed, since an Aqara Zigbee sensor is already on hand and ZHA already runs one. |
 
 ## Codepad
 
@@ -41,7 +41,7 @@ Once HA controls the door, the codepad isn't needed. If we want it back: re-pair
 ## Still unknown
 
 - [ ] Terminal labels: push-button/START, photocells, accessory output and its voltage
-- [ ] Shelly 1 model (Gen1 / Plus / Gen3), so we know which DC voltages it accepts
+- [x] Relay: Shelly Plus 1 (12 V DC, 24–48 V DC or 110–240 V AC). A Shelly 1PM is also on hand, not for this.
 - [ ] Whether the Aqara sensor stays connected from the garage over Zigbee
 - [ ] Whether photocells are fitted (or bridged)
 - [ ] Learn button and radio type, for the codepad / new remote

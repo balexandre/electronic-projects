@@ -2,7 +2,7 @@
 
 Open, close and see the state of the garage door from Home Assistant. The opener is a **Valport TS 100** ceiling operator; it looks like a rebadged **SEIP TS 100**. It came with the house: a 433 MHz remote and a codepad whose code nobody knows. The only cable you can see is the 230 V plug.
 
-The plan doesn't touch the opener's electronics. A **Shelly 1** relay "presses" the opener's wall push-button input, and a **Zigbee door sensor** on the door reports open or closed. Home Assistant combines the two into one `cover` entity (device class `garage`). The remotes keep working as before.
+The plan doesn't touch the opener's electronics. A **Shelly Plus 1** relay "presses" the opener's wall push-button input, and a **Zigbee door sensor** on the door reports open or closed. Home Assistant combines the two into one `cover` entity (device class `garage`). The remotes keep working as before.
 
 ## Status
 
@@ -10,9 +10,9 @@ The plan doesn't touch the opener's electronics. A **Shelly 1** relay "presses" 
 |---|---|
 | Idea and approach | ✅ Done, Dec 2026 |
 | Photo of the opener's terminal block (cover off, **unplugged**) | ⬜ Find the push-button/START terminals and any 12/24 V accessory output |
-| Confirm the Shelly 1 model (Gen1 / Plus / Gen3) | ⬜ |
+| Pick the relay | ✅ Shelly Plus 1 (a Shelly 1PM is also on hand, but its output isn't a dry contact) |
 | Pair the Aqara door sensor, test Zigbee reach from the garage for a day | ⬜ |
-| Wire the Shelly 1 to the push-button terminals, set it up (below) | ⬜ |
+| Wire the Shelly Plus 1 to the push-button terminals, set it up (below) | ⬜ |
 | HA package: [ha/garage-door.yaml](ha/garage-door.yaml) | 🟡 Written, entity IDs to fill in |
 | Dashboard tile + "left open" notification | ⬜ |
 | Optional: re-pair the codepad or a new remote via the board's learn button | ⬜ |
@@ -26,7 +26,7 @@ The plan doesn't touch the opener's electronics. A **Shelly 1** relay "presses" 
 
 | Part | Why |
 |---|---|
-| Shelly 1 (already have) | Its relay is a **dry contact** (potential-free), so it can short the push-button terminals like a wall button does. |
+| Shelly Plus 1 (already have) | Its relay is a **dry contact** (potential-free), so it can short the push-button terminals like a wall button does. |
 | Aqara door/window sensor MCCGQ11LM (already have) | Closed / not closed, over Zigbee (ZHA). Battery, no wires to the door. |
 | 2-core bell wire, Wago connectors, small box | Shelly to opener, a tidy mount on the ceiling. |
 
@@ -37,12 +37,12 @@ The plan doesn't touch the opener's electronics. A **Shelly 1** relay "presses" 
 ## Wiring (to confirm against the board photo)
 
 ```
-Shelly 1                         Valport / SEIP TS 100 control board
+Shelly Plus 1                    Valport / SEIP TS 100 control board
   I  (relay in)  ───────────────  PUSH-BUTTON / START terminal A
   O  (relay out) ───────────────  PUSH-BUTTON / START terminal B (common / GND)
-  L, N  ── 230 V AC supply        (or 12 / 24 V DC from the board's accessory
-                                   output, if it has one and the Shelly model
-                                   supports that voltage: check the label)
+  L, N  ── 230 V AC supply        (or from the board's accessory output, if it
+                                   has one: the Plus 1 also runs on 12 V DC
+                                   or 24–48 V DC)
   SW  not connected
 ```
 

@@ -4,7 +4,7 @@
 #     packages: !include_dir_named packages
 #
 # Change these two entity IDs to match your devices:
-#   switch.garage_door_relay           Shelly 1 relay (auto off 0.5 s, power-on default OFF)
+#   switch.garage_door_relay           Shelly Plus 1 relay (auto off 0.5 s, power-on default OFF)
 #   binary_sensor.garage_door_opening  Aqara door sensor in ZHA (on = open)
 
 template:
