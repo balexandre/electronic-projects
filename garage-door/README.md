@@ -17,6 +17,11 @@ The plan doesn't touch the opener's electronics. A **Shelly 1** relay "presses" 
 | Dashboard tile + "left open" notification | ⬜ |
 | Optional: re-pair the codepad or a new remote via the board's learn button | ⬜ |
 
+## Where things are
+
+- [docs/notes.md](docs/notes.md): the opener, options considered, what's still unknown, manual links
+- [ha/garage-door.yaml](ha/garage-door.yaml): Home Assistant package (cover + "left open" notification)
+
 ## Parts
 
 | Part | Why |
