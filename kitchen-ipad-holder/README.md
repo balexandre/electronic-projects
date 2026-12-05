@@ -1,0 +1,99 @@
+# Kitchen iPad holder
+
+A 3D-printed wall holder that keeps a first-generation iPad Air (A1474) in landscape on the side of a kitchen cabinet, charging and showing a Home Assistant dashboard. It has a ledge along the bottom and a dock block on the right with a Lightning plug fixed inside it. The iPad slides in from the left and seats on the plug. The cable runs hidden between the holder and the cabinet and comes out of the bottom of the right block.
+
+![front view with a stand-in iPad](docs/preview-front.png)
+
+## Status
+
+| Step | State |
+|---|---|
+| Design, parametric (SolidCraft) | ✅ Done, Dec 2026 |
+| Port position and Apple plug sizes in the model | ✅ Confirmed |
+| Print `quick-test-plug.stl`: plug, key, lip, friction | ⬜ |
+| Print `fit-test-right-end.stl` if the quick test needs changes | ⬜ Optional |
+| Print `holder.stl` + `plug-key.stl`, mount on the cabinet | ⬜ |
+| Smart plug to cycle charging (battery care) | ⬜ |
+
+## Where things are
+
+| File | What |
+|---|---|
+| [enclosure/quick-test-plug.stl](enclosure/quick-test-plug.stl) | **Print this first.** A 38 x 65 mm slice of the dock block around the plug, about 12 g. |
+| [enclosure/fit-test-right-end.stl](enclosure/fit-test-right-end.stl) | The full-height right 64 mm, if you want to check the plug against the ledge too. |
+| [enclosure/holder.stl](enclosure/holder.stl) | The full holder: 248 x 184.5 x 10.5 mm, about 115 g solid. |
+| [enclosure/plug-key.stl](enclosure/plug-key.stl) | A 1.25 mm filler that goes behind the plug in its pocket. |
+| [enclosure/ipad-air-holder.step](enclosure/ipad-air-holder.step) | Holder and key, for Fusion, FreeCAD and other CAD tools. |
+| [enclosure/ipad-air-holder.solidcraft](enclosure/ipad-air-holder.solidcraft) | The parametric source (parameters below). Use the bodies `Holder` and `PlugKey`. The `*_unmirrored` bodies are the source the final bodies are mirrored from. |
+
+## How it holds the iPad
+
+- **Weight.** The iPad weighs 469 g (4.6 N). The bottom ledge carries all of it, and the plug carries none.
+- **Tipping forward.** A 5 mm lip along the ledge and a 4 mm lip on the right block cover the front border, not the screen. Once the iPad sits behind both lips, it can't rotate away from the wall. Without them, any tilt would lever the iPad on its Lightning port, which is how ports get damaged.
+- **Sliding left.** This is the only way the iPad can move. The plug's own retention holds it, plus a little friction in the 8.1 mm slot (0.6 mm of play for a 7.5 mm iPad). Taps and swipes push into the wall, not sideways.
+
+## How the plug is held
+
+![back of the quick test: plug pocket, key and cable path](docs/preview-quick-test-back.png)
+
+The pocket, key and cable channel all open toward the wall. Once the holder is mounted, the cabinet side closes them.
+
+| Load | What stops it |
+|---|---|
+| **Pushing the iPad onto the plug** (plug pushed right) | The pocket is 8.0 mm wide for the 7.7 mm plug body, then narrows to a 5 mm slot for the cable sleeve. The back of the plug body bears on that step. |
+| **Plug falling back out of the pocket** | The cabinet wall closes the pocket. The key fills the space between the wall and the plug, so the plug sits exactly at port height, 3.75 mm off the wall. |
+| **Pulling the iPad out** (plug pulled left) | Four 0.3 mm crush ribs grip the sides of the plug body, at 0.15 mm interference per side. The cable is gripped by two rib pairs in its channel and by the 90° bend. If the plug still follows the iPad out, add a dab of hot glue on the plug body. |
+| **Cable tugged from below** | The two rib pairs pinch the 3.1 mm cable to 2.5 mm, and the bend takes the rest. The plug doesn't feel the pull. |
+
+## Home button
+
+![home button close-up](docs/preview-home-button.png)
+
+In landscape, the home button sits in the middle of the right border, about 5–16 mm in from the edge. The right lip only covers the outer 4 mm, and it has a 26 mm notch around the button so your thumb has room.
+
+## Parameters
+
+Confirmed:
+
+- **Port position:** centred on the edge, 84.75 mm from either side (`pz`), and 3.75 mm from the front and back faces (`port_y`, which is mid-thickness).
+- **Plug body (genuine Apple):** `boot_w` 7.7 mm, `boot_l` 12 mm, `boot_t` 4.8 mm (the top of the 4.5–4.8 mm range).
+- **Pocket and key:** the pocket is 8.0 x 6.15 mm. The key comes out 1.25 mm thick.
+- **Cable (genuine Apple):** `cable_d` 3.1 mm. The channel is 3.4 mm and the ribs pinch it to 2.5 mm. Apple doesn't publish the cable diameter, so if the cable is loose or won't go in, change `cable_d`.
+
+Other settings:
+
+- **`crush`, 0.3 mm:** the height of the plug-body crush ribs. Raise it if the plug is loose, lower it if the plug won't go in.
+- **`clr`, 0.6 mm:** the play between the iPad and the lip. Raise it if the iPad is tight in the slot.
+- **`relief_w`, 5 mm:** the cable sleeve slot. Apple's sleeve is narrower, so 5 mm leaves room.
+- **Speaker windows:** these sit on each side of the plug, 12 to 60 mm from the port centre. They're estimated. A 1.5 mm bridge keeps the lip attached to the block in front of them.
+
+## Quick test
+
+1. Print `quick-test-plug.stl` face-down (see Printing). It takes about half an hour.
+2. Push the plug into its pocket from the back, with its face flush with the inner end wall. Lay the sleeve in its slot, bend the cable down and press it past the rib pair. Put the key in behind the plug.
+3. Lay the test piece back-down on a table. The table stands in for the cabinet wall. Lay the iPad screen-up on the same table and slide its right edge under the lip onto the plug.
+4. Check these:
+   - The plug enters the port without forcing, and the iPad edge ends flush against the block.
+   - The iPad slides with light friction, not loose and not stuck.
+   - The plug stays in the pocket when you pull the iPad off.
+   - The home button is free.
+
+The test can't check the plug height above the ledge. That comes from the iPad's 169.5 mm height, and `fit-test-right-end.stl` checks it if you want to be sure.
+
+## Printing (Bambu X2D)
+
+- **Orientation:** front face down. Use "Lay on face" and pick the face with the countersinks. That way there are no overhangs, the pocket and channels are open on top, and the visible face gets the plate texture.
+- **No supports.**
+- **Single nozzle:** the full holder is 248 mm long, which fits the 256 mm single-nozzle bed but not the 235.5 mm dual-nozzle width.
+- **Material:** PETG or ASA. PLA works away from the oven, but a charging iPad gets warm.
+- **Settings:** 0.2 mm layers, 4 walls, 20-25 % gyroid infill. Print the key flat.
+
+## Install
+
+1. Fit the plug, cable and key as in the quick test.
+2. Use a level, then mount the holder with five 3.5 mm countersunk wood screws, about 20 mm long. Check the panel thickness first so the screws don't come out inside the cabinet. Or use foam mounting tape, keeping it off the pocket and channel.
+3. Rest the iPad on the ledge behind the lip, toward the left, and slide it right onto the plug.
+
+## Battery care
+
+A 2013 battery held at 100 % all day for years tends to swell. Put the charger on a smart plug and let Home Assistant cycle it, for example on for 2 hours and off for 4. That keeps the battery mid-range. If it swells, the lips will be the first thing it presses against.
