@@ -10,7 +10,7 @@ A 3D-printed wall holder that keeps a first-generation iPad Air (A1474) in lands
 |---|---|
 | Design, parametric (SolidCraft) | ✅ Done, Dec 2026 |
 | Port position and Apple plug sizes in the model | ✅ Confirmed |
-| Print `quick-test-plug.stl` + `plug-key.stl`: plug, clip, lip, friction | ⬜ |
+| Print `quick-test-plug.stl` + `plug-key.stl`: plug, clip, lip, friction | 🟡 First print: the clip prongs snapped and the plug rotated, both fixed in the design. Reprint to check |
 | Print `fit-test-right-end.stl` if the quick test needs changes | ⬜ Optional |
 | Print `holder.stl` + `plug-key.stl`, mount on the cabinet | ⬜ |
 | Smart plug to cycle charging (battery care) | ⬜ |
@@ -22,7 +22,7 @@ A 3D-printed wall holder that keeps a first-generation iPad Air (A1474) in lands
 | [enclosure/quick-test-plug.stl](enclosure/quick-test-plug.stl) | **Print this first.** A 38 x 65 mm slice of the dock block around the plug, about 12 g. |
 | [enclosure/fit-test-right-end.stl](enclosure/fit-test-right-end.stl) | The full-height right 64 mm, if you want to check the plug against the ledge too. |
 | [enclosure/holder.stl](enclosure/holder.stl) | The full holder: 248 x 184.5 x 10.5 mm, about 115 g solid. |
-| [enclosure/plug-key.stl](enclosure/plug-key.stl) | The plug clip: a 1.25 mm plate behind the plug, with two prongs that snap onto the cable. |
+| [enclosure/plug-key.stl](enclosure/plug-key.stl) | The plug clip: a rounded plate behind the plug and a keyhole fork that grips the cable. |
 | [enclosure/ipad-air-holder.step](enclosure/ipad-air-holder.step) | Holder and plug clip, for Fusion, FreeCAD and other CAD tools. |
 | [enclosure/ipad-air-holder.solidcraft](enclosure/ipad-air-holder.solidcraft) | The parametric source (parameters below). Use the bodies `Holder` and `PlugKey`. The `*_unmirrored` bodies are the source the final bodies are mirrored from. |
 
@@ -42,19 +42,26 @@ The pocket, the plug clip and the cable channel all open toward the wall. Once t
 
 ![plug clip on a stand-in plug and cable](docs/preview-plug-clip.png)
 
-The clip (`plug-key.stl`) holds the plug at the right height and keeps itself in place by gripping the cable, so it can't fall out:
+The clip (`plug-key.stl`) holds the plug at the right height, stops it rotating, and keeps itself in place by gripping the cable:
 
-- **Plate:** 11.8 x 7.7 x 1.25 mm. It drops loosely into the pocket behind the plug, with about 0.1 mm of play, so it isn't a tight fit. It fills the space between the wall and the plug, so the plug sits at port height, 3.75 mm off the wall.
+- **Plate:** 11.8 x 9.8 x 3.7 mm. Its front face has a rounded hollow that matches the back half of the plug body. The holder's pocket is rounded the same way for the front half. Together they wrap the plug's whole rounded outline with 0.15 mm of clearance (`pclr`), so the plug can't rotate but isn't a tight fit either. The plate is wider than the plug, and its edges sit on a step in the pocket, so it locates exactly.
 - **Arm:** 4 mm wide. It runs along the wall side under the cable sleeve, through the sleeve slot.
-- **Fork:** just past the sleeve, two 1.2 mm prongs straddle the bare cable. The gap between them is 2.4 mm for the 2.7 mm cable, so they pinch it. Small 0.2 mm nubs at the prong tips narrow the opening to 2.0 mm, so the cable snaps in past them and the clip can't slide back off.
+- **Fork:** just past the sleeve, a solid 7.1 mm-wide block with a keyhole cut into it: a chamfered 2.3 mm mouth (`prong_gap`) leading into a 2.6 mm round seat (`seat_d`). The 2.7 mm cable squeezes through the mouth and springs back in the seat. The soft cable jacket gives, not the plastic. The fork can't slide toward the iPad, because it's wider than the sleeve slot.
 
-To fit it, put the plug in its pocket, then press the clip in from the back: plate behind the plug, fork over the cable. It clicks onto the cable.
+![fork keyhole, seen end-on](docs/preview-fork-keyhole.png)
+
+The first test print had two thin 1.2 mm prongs with nubs at their tips. They snapped after three fittings, because they printed flat and had to flex across the layer lines to let the cable past. The solid keyhole fork doesn't need to flex.
+
+To fit it, put the plug in its pocket, then press the clip in from the back: plate behind the plug, keyhole over the cable. Push until the cable pops into the seat.
+
+![plug wrapped by the rounded pocket and clip, seen from the iPad side](docs/preview-plug-fit-end.png)
 
 | Load | What stops it |
 |---|---|
-| **Pushing the iPad onto the plug** (plug pushed right) | The pocket is 8.0 mm wide for the 7.7 mm plug body, then narrows to a 5 mm slot for the cable sleeve. The back of the plug body bears on that step. |
+| **Pushing the iPad onto the plug** (plug pushed right) | The rounded pocket narrows to a 5 mm slot for the cable sleeve. The back of the plug body bears on that step. |
+| **Plug rotating** | The holder's rounded pocket and the clip's rounded plate match the plug's outline. |
 | **Plug falling back out of the pocket** | The clip plate sits behind the plug, and the clip is held on by the cable. Once the holder is mounted, the cabinet wall closes the pocket too. |
-| **Pulling the iPad out** (plug pulled left) | Four 0.3 mm crush ribs grip the sides of the plug body, at 0.15 mm interference per side. The cable is also held by the bumps in its channel and, on the up and down routes, by the 90° bend. If the plug still follows the iPad out, add a dab of hot glue on the plug body. |
+| **Pulling the iPad out** (plug pulled left) | The cable is held in the fork's keyhole, and the fork bears against the end of the sleeve slot, so the cable and plug can't follow the iPad out. The bumps in the cable channel and, on the up and down routes, the 90° bend add to that. |
 | **Cable tugged from outside** | The bumps grip the cable along the channel, so the plug doesn't feel the pull. |
 
 ## Cable routes
@@ -83,13 +90,13 @@ Confirmed:
 
 - **Port position:** centred on the edge, 84.75 mm from either side (`pz`), and 3.75 mm from the front and back faces (`port_y`, which is mid-thickness).
 - **Plug body (genuine Apple):** `boot_w` 7.7 mm, `boot_l` 12 mm, `boot_t` 4.8 mm (the top of the 4.5–4.8 mm range).
-- **Pocket and clip plate:** the pocket is 8.0 x 6.15 mm. The clip plate comes out 1.25 mm thick.
+- **Pocket and clip plate:** the plug sits in a rounded 8.0 x 5.1 mm slot, half in the holder and half in the clip plate. The plate sits in a 10 mm-wide recess behind it.
 - **Cable (genuine Apple):** `cable_d` 2.7 mm. The channels are 3.0 mm, and the bumps narrow them to 2.4 mm. If the cable slides, raise `bump`. If it won't go in, lower `bump`.
 
 Other settings:
 
-- **`crush`, 0.3 mm:** the height of the plug-body crush ribs. Raise it if the plug is loose, lower it if the plug won't go in.
-- **`prong_gap`, `cable_d` - 0.3 mm (2.4 mm), and `nub`, 0.2 mm:** how hard the clip's fork grips the cable.
+- **`pclr`, 0.15 mm:** the clearance around the plug in the rounded slot. Lower it if the plug still wobbles, raise it if the plug won't go in.
+- **`prong_gap`, `cable_d` - 0.4 mm (2.3 mm), and `seat_d`, `cable_d` - 0.1 mm (2.6 mm):** the fork's mouth and seat. Widen the mouth if the cable is too hard to push in.
 - **`clr`, 0.6 mm:** the play between the iPad and the lip. Raise it if the iPad is tight in the slot.
 - **`relief_w`, 5 mm:** the cable sleeve slot. Apple's sleeve is narrower, so 5 mm leaves room.
 - **Speaker windows:** these sit on each side of the plug, 12 to 60 mm from the port centre. They're estimated. A 1.5 mm bridge keeps the lip attached to the block in front of them.
@@ -97,13 +104,14 @@ Other settings:
 ## Quick test
 
 1. Print `quick-test-plug.stl` face-down and `plug-key.stl` flat (see Printing). It takes about half an hour.
-2. Push the plug into its pocket from the back, with its face flush with the inner end wall. Lay the sleeve in its slot, then press the cable into the route you want to test (down, up or side) past its bumps. The test piece includes the start of all three routes, each with bumps. Press the clip in behind the plug until the fork clicks onto the cable.
+2. Push the plug into its pocket from the back, with its face flush with the inner end wall. Lay the sleeve in its slot, then press the cable into the route you want to test (down, up or side) past its bumps. The test piece includes the start of all three routes, each with bumps. Press the clip in behind the plug until the cable pops into the fork's seat.
 3. Lay the test piece back-down on a table. The table stands in for the cabinet wall. Lay the iPad screen-up on the same table and slide its right edge under the lip onto the plug.
 4. Check these:
    - The plug enters the port without forcing, and the iPad edge ends flush against the block.
    - The iPad slides with light friction, not loose and not stuck.
+   - The plug sits still: no rotation, and its face flush with the end wall.
    - The plug stays in the pocket when you pull the iPad off.
-   - The clip stays on when you turn the piece over.
+   - The clip stays on when you turn the piece over, and comes off and goes back on again without breaking.
    - The home button is free.
 
 The test can't check the plug height above the ledge. That comes from the iPad's 169.5 mm height, and `fit-test-right-end.stl` checks it if you want to be sure.
@@ -116,8 +124,8 @@ The test can't check the plug height above the ledge. That comes from the iPad's
 - **Material:** PETG or ASA. PLA works away from the oven, but a charging iPad gets warm.
 - **Settings:** 0.2 mm layers and 3–4 walls.
   - **Infill:** 15 % gyroid for the holder. Its load is small: 4.6 N on the ledge. For the test prints, 10 % is plenty.
-  - **Why infill doesn't matter for fit:** the pocket, ribs, bumps and lips are all thin features that the slicer prints as walls, so infill doesn't change them.
-  - **Plug clip:** print it flat, with the plate on the bed and the prongs pointing up. It prints solid anyway.
+  - **Why infill doesn't matter for fit:** the pocket, bumps and lips are all thin features that the slicer prints as walls, so infill doesn't change them.
+  - **Plug clip:** print it flat, with its back (the side that faces the wall) on the bed, and the rounded hollow and keyhole facing up. It needs no supports and prints solid anyway.
 
 ## Install
 
