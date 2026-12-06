@@ -29,6 +29,7 @@ It mounts without visible screws: a thin L-shaped plate is screwed to the cabine
 | [enclosure/holder.stl](enclosure/holder.stl) | The full holder: 248 x 184.5 x 10.5 mm, about 105 g solid. |
 | [enclosure/mount-plate.stl](enclosure/mount-plate.stl) | The hidden mounting plate: 222.6 x 80.6 x 3 mm, about 11 g, five countersunk screw holes. |
 | [enclosure/plug-key.stl](enclosure/plug-key.stl) | The plug clip: a rounded plate behind the plug and a keyhole fork that grips the cable. |
+| [enclosure/mount-plate-complete.3mf](enclosure/mount-plate-complete.3mf) | Bambu Studio project (X2D, textured PEI plate) with the holder, mounting plate and plug clip laid out on one plate. |
 | [enclosure/ipad-air-holder.step](enclosure/ipad-air-holder.step) | Holder, plug clip and mounting plate, for Fusion, FreeCAD and other CAD tools. |
 | [enclosure/ipad-air-holder.solidcraft](enclosure/ipad-air-holder.solidcraft) | The parametric source (parameters below). Use the bodies `Holder`, `PlugKey` and `MountPlate`. The `*_unmirrored` bodies are the source the final bodies are mirrored from. |
 | [enclosure/v1-screws/](enclosure/v1-screws/) | Version 1, screwed through the front, with speaker windows. Kept for reference. |
