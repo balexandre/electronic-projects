@@ -11,10 +11,10 @@ The plan doesn't touch the opener's electronics. A **Shelly Plus 1** inside the 
 | Idea and approach | ✅ Done, Dec 2026 |
 | Photo of the opener's terminal block | ✅ Push button on A+B, 24 V DC (200 mA) on G+H, no photocells ([notes](docs/notes.md#control-board-from-the-label-inside-the-cover)) |
 | Pick the relay | ✅ Shelly Plus 1 (a Shelly 1PM is also on hand, but its output isn't a dry contact) |
-| Pair the Aqara door sensor, test Zigbee reach from the garage for a day | ⬜ |
-| Wire the Shelly Plus 1 (A+B, G+H), check its Wi-Fi inside the housing, set it up (below) | ⬜ |
-| HA package: [ha/garage-door.yaml](ha/garage-door.yaml) | 🟡 Written, entity IDs to fill in |
-| Dashboard tile + "left open" notification | ⬜ |
+| Pair the Aqara door sensor | ✅ Paired in ZHA, works from the garage |
+| Wire the Shelly Plus 1 (A+B, G+H), set it up (below) | ✅ Wi-Fi −53 dBm inside the housing |
+| HA package: [ha/garage-door.yaml](ha/garage-door.yaml) | ✅ Running, Dec 2026 |
+| Floor-plan icon + "left open" notification | ✅ Door icon and door line turn amber while open; push after 15 min with a Close button |
 | Optional: re-pair the codepad or a new remote via the board's learn button | ⬜ |
 
 ## Where things are
@@ -59,23 +59,25 @@ The opener's single-button logic steps on every pulse: open → stop → close �
 
 ## Shelly setup (Shelly app or its web page)
 
-- **Auto off: 0.5 s**, so turning the relay on gives one pulse.
+- **Auto off: 1 s**, so turning the relay on gives one pulse. Without it, the relay stays on and the next press only switches it off.
 - **Power-on default: OFF**, so a power cut never moves the door.
 - **Input mode: detached** (nothing on SW).
-- Add it to HA with the Shelly integration: it shows up as a switch, e.g. `switch.garage_door_relay`.
+- Add it to HA with the Shelly integration. Named "Garage door" in the Garage area, it shows up as `switch.garage_garage_door`.
+- These can also be set over its local API: `POST /rpc` with `Switch.SetConfig`, `{"id":0,"config":{"auto_off":true,"auto_off_delay":1,"initial_state":"off","in_mode":"detached"}}`.
 
 ## Door sensor
 
 - Body on the frame or rail, magnet on the top door panel, so it reads **closed** only when the door is fully down.
-- In ZHA it shows up as `binary_sensor.<name>_opening` (`on` = open).
+- In ZHA, named "Garage door sensor", it shows up as `binary_sensor.garage_garage_door_position` (`on` = open).
+- In practice: the sensor reads open about 1 s after the pulse, a full close takes about 13 s, and the contact bounces once at the bottom (harmless).
 - Aqara sensors stay connected only through some Zigbee routers. If it drops off in the garage, add a mains-powered Zigbee plug on the way.
 
 ## Home Assistant
 
-[ha/garage-door.yaml](ha/garage-door.yaml) is a package: drop it in `/config/packages/` and put the two entity IDs in. It adds:
+[ha/garage-door.yaml](ha/garage-door.yaml) is the package running at home: drop it in `/config/packages/` and change `notify.mobile_app_your_phone` to your phone. It adds:
 
 - `cover.garage_door`: open / close / stop buttons and the state. Open only pulses if the door is closed, and close only if it's open, so a button press never sends the door the wrong way.
-- An automation that notifies when the door has been open for 15 minutes.
+- A push when the door has been open for 15 minutes, with a **Close it** button. The push disappears once the door closes.
 
 ## Safety
 
