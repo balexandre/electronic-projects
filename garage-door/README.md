@@ -1,25 +1,26 @@
 # Garage Door
 
-Open, close and see the state of the garage door from Home Assistant. The opener is a **Valport TS 100** ceiling operator; it looks like a rebadged **SEIP TS 100**. It came with the house: a 433 MHz remote and a codepad whose code nobody knows. The only cable you can see is the 230 V plug.
+Open, close and see the state of the garage door from Home Assistant. The opener is a **Valport TS 100** ceiling operator; inside, it's a **SEIP TS 100** (control board M0920-V2). It came with the house: a 433 MHz remote and a radio codepad whose code nobody knows.
 
-The plan doesn't touch the opener's electronics. A **Shelly Plus 1** relay "presses" the opener's wall push-button input, and a **Zigbee door sensor** on the door reports open or closed. Home Assistant combines the two into one `cover` entity (device class `garage`). The remotes keep working as before.
+The plan doesn't touch the opener's electronics. A **Shelly Plus 1** inside the opener runs off the opener's own 24 V output and "presses" its push-button input. Meanwhile a **Zigbee door sensor** on the door reports open or closed. Home Assistant combines the two into one `cover` entity (device class `garage`). The remotes keep working as before.
 
 ## Status
 
 | Step | State |
 |---|---|
 | Idea and approach | ✅ Done, Dec 2026 |
-| Photo of the opener's terminal block (cover off, **unplugged**) | ⬜ Find the push-button/START terminals and any 12/24 V accessory output |
+| Photo of the opener's terminal block | ✅ Push button on A+B, 24 V DC (200 mA) on G+H, no photocells ([notes](docs/notes.md#control-board-from-the-label-inside-the-cover)) |
 | Pick the relay | ✅ Shelly Plus 1 (a Shelly 1PM is also on hand, but its output isn't a dry contact) |
 | Pair the Aqara door sensor, test Zigbee reach from the garage for a day | ⬜ |
-| Wire the Shelly Plus 1 to the push-button terminals, set it up (below) | ⬜ |
+| Wire the Shelly Plus 1 (A+B, G+H), check its Wi-Fi inside the housing, set it up (below) | ⬜ |
 | HA package: [ha/garage-door.yaml](ha/garage-door.yaml) | 🟡 Written, entity IDs to fill in |
 | Dashboard tile + "left open" notification | ⬜ |
 | Optional: re-pair the codepad or a new remote via the board's learn button | ⬜ |
 
 ## Where things are
 
-- [docs/notes.md](docs/notes.md): the opener, options considered, what's still unknown, manual links
+- [docs/notes.md](docs/notes.md): the opener, all its terminals and DIP switches, options considered, what's still unknown, manual links
+- [docs/photos/](docs/photos/): the wiring label, the control board, the opener with the cover off
 - [ha/garage-door.yaml](ha/garage-door.yaml): Home Assistant package (cover + "left open" notification)
 
 ## Parts
@@ -28,23 +29,31 @@ The plan doesn't touch the opener's electronics. A **Shelly Plus 1** relay "pres
 |---|---|
 | Shelly Plus 1 (already have) | Its relay is a **dry contact** (potential-free), so it can short the push-button terminals like a wall button does. |
 | Aqara door/window sensor MCCGQ11LM (already have) | Closed / not closed, over Zigbee (ZHA). Battery, no wires to the door. |
-| 2-core bell wire, Wago connectors, small box | Shelly to opener, a tidy mount on the ceiling. |
+| 4 short wires (0.5 mm², e.g. bell wire) | Shelly to terminals A, B, G, H. |
 
 **Not the Shelly 1PM.** Its output O is fed from mains L inside the Shelly (it's not a dry contact). Wired to the push-button terminals, it would put 230 V on the opener's low-voltage board. It would only work through an extra relay with a 230 V coil.
 
-**No reed switch on the Shelly's SW input.** When the Shelly runs on 230 V, SW sits at mains potential, so the wires out to the door would be live. That's why the door state comes from the Zigbee sensor.
+**Door state comes from the Zigbee sensor**, not the Shelly's SW input: on DC, SW triggers when it's connected to +, so it can't read a switch to Gnd.
 
-## Wiring (to confirm against the board photo)
+## Wiring
+
+![Wiring label](docs/photos/board-label.webp)
+
+**Unplug the opener first.** Everything below is on the green terminal block on the left of the board, all 24 V or less. Nothing connects to the 230 V side.
 
 ```
-Shelly Plus 1                    Valport / SEIP TS 100 control board
-  I  (relay in)  ───────────────  PUSH-BUTTON / START terminal A
-  O  (relay out) ───────────────  PUSH-BUTTON / START terminal B (common / GND)
-  L, N  ── 230 V AC supply        (or from the board's accessory output, if it
-                                   has one: the Plus 1 also runs on 12 V DC
-                                   or 24–48 V DC)
-  SW  not connected
+Shelly Plus 1                     SEIP TS 100 board (M0920-V2), left terminal block
+  L   (+ supply)  ──────────────  G   Uext +24 Vdc   (max 200 mA; the Shelly uses ~50 mA)
+  N   (− supply)  ──────────────  H   Gnd
+  I   (relay)     ──────────────  A   BT  (push button)
+  O   (relay)     ──────────────  B   Gnd
+  SW              not connected
 ```
+
+- The Shelly Plus 1 runs on 24–48 V DC with **+ on L and − on N**.
+- Its relay (I–O) is a dry contact: closing it shorts A to B, exactly like a wall button.
+- Leave C–F as they are: the 8k2 resistors on them tell the board that the safety inputs are fine.
+- Put the Shelly inside the housing if there's room, or in a small box beside it with the four wires through one of the grommets. The board sits on a steel plate, so **check the Shelly's Wi-Fi signal** (RSSI in its web page) before closing the cover. If it's below about −80 dBm, move it outside the housing.
 
 The opener's single-button logic steps on every pulse: open → stop → close → stop → open. The Shelly only gives it a short pulse, just like pressing the wall button.
 
@@ -70,6 +79,7 @@ The opener's single-button logic steps on every pulse: open → stop → close �
 
 ## Safety
 
-- Keep the opener's photocells and its auto-reverse working. The Shelly only replaces a button press.
+- **No photocells are fitted** (C+D are bridged with an 8k2 resistor). When closing, the only protection is the opener's force detection, with DIP 1 (automatic force measurement) and DIP 4 (full reversal) ON. So close from HA only when you know nothing is under the door. A SEIP-compatible 8k2 photocell on C+D (with I+J for its self-test) would close that gap.
+- DIP 3 turns on a blinking pre-warning before the door moves. Worth trying for remote closing; check what it actually flashes.
 - Don't make HA close the door by itself without warning: if you add an auto-close, flash a light or beep first.
 - Unplug the opener before opening the cover.
