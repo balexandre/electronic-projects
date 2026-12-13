@@ -13,7 +13,7 @@ Unlike the PIR motion sensors (Hue and similar), the **24 GHz mmWave radar sees 
 | First sensor on the desk (breadboard + ESPHome) | ⬜ |
 | Tune the radar in one room (gates, timeout) | ⬜ |
 | Light automation in HA | ⬜ |
-| Printed case + mount | ⬜ |
+| Printed case + mount | 🟡 Designed (v1), to print and test fit |
 | Roll out to more rooms | ⬜ |
 
 ## Per sensor
@@ -24,7 +24,7 @@ Unlike the PIR motion sensors (Hue and similar), the **24 GHz mmWave radar sees 
 | HLK-LD2410C 24 GHz radar | Presence (moving **and** still), distance. Reports over UART, plus a simple OUT pin. |
 | BH1750 (GY-302) | Room brightness in lux, so the light only switches on when the room is actually dark. This replaces "after sunset" rules, which ignore clouds, which way the room faces and how dark it already is in winter afternoons. |
 | USB-C charger 5 V ≥ 0.5 A + cable | Power. The radar draws about 80 mA, so this can't run on a battery for long. |
-| Printed case (PETG or PLA), 4 jumper wires | The radar sees through 1–2 mm of plastic, but **not** through metal or metallic paint. |
+| Printed case (PETG or PLA), hookup wire, USB-C panel socket (2-wire), 4× N52 8×3 mm magnets | The radar sees through 1–2 mm of plastic, but **not** through metal or metallic paint. See [Case](#case). |
 
 About €7 per sensor plus a charger.
 
@@ -47,6 +47,38 @@ ESP32-C3 Super Mini          BH1750 (GY-302)
 ```
 
 Pins to avoid on the C3 Super Mini: GPIO2, GPIO8 and GPIO9 are boot strapping pins (GPIO8 also drives the blue LED and GPIO9 is the BOOT button). Logs go over the native USB port, so GPIO20/21 are free for the radar.
+
+## Case
+
+![Front, on the corner wedge](docs/preview-front.png) ![Inside, seen from the back with the lid off](docs/preview-inside.png) ![Lid, inside](docs/preview-lid-inside.png)
+
+A 44 × 44 × 17 mm box. The source is [enclosure/presence-sensor-case.solidcraft](enclosure/presence-sensor-case.solidcraft) (parametric, SolidCraft); the STEP file is for other CAD tools.
+
+| File | Print | What it is |
+|---|---|---|
+| `usb-fit-test.stl` | flat, **print first** | The USB-C socket cutout in 3 sizes (12.0×6.0, 12.4×6.4, 12.8×6.8 mm; the cut corner marks the small end) |
+| `case.stl` | front face down, no supports | The box. The radar sits in a pocket behind 1.0 mm of plastic |
+| `case-lux.stl` | front face down, no supports | The same with a 3 mm window for the BH1750. Only one sensor needs it |
+| `lid.stl` | flat face down | Snaps in. Keyhole for a screw or the stud, 2 magnet pockets |
+| `wall-plate.stl` | flat | Flat wall: 2 countersunk screws (3–3.5 mm) or tape. Stud + 2 magnets |
+| `corner-wedge.stl` | standing on its open end | Room corner, faces the room at 45°: tape on both walls. Stud + 2 magnets |
+
+Layout, seen from the front: radar top left, ESP top right (USB-C down, its chip antenna at the top, clear of everything), USB-C panel socket in the bottom face under the ESP, and the BH1750 bottom left in a closed compartment so the ESP's LEDs don't light it.
+
+Assembly:
+
+1. Print the fit test and push a socket into each hole. Use the size that clicks in without wobbling; if it isn't the middle one, change `usb_w`/`usb_d` in the CAD file and re-export the case.
+2. Flash ESPHome over the board's own USB-C before it goes into the case; later updates go over Wi-Fi. Don't power it from both USB-C ports at once.
+3. ESP: no header pins, solder the wires to the pads. It lies flat side to the front (components towards the lid) in its pocket.
+4. Radar: the plain antenna side (no components) against the front wall, the header at the bottom with its pins pointing at the lid. Solder the wires low on the pins: there is no room for Dupont plugs. A dab of hot glue on two corners holds each board.
+5. USB-C socket: clip it in from outside, shorten the wires to about 5 cm, red to `5V`, black to `GND`. The radar's VCC and GND go to the same pads.
+6. BH1750 (lux version): no header pins either. Components facing the front, resting on the two ribs, the chip behind the window; the wires leave through the notch in the divider. Before printing, check that the chip on your GY-302 is near the board's centre, where the window is (`LuxWindow` in the CAD).
+7. Magnets: glue them (CA) into the lid pockets and the plate or wedge pockets. Check the polarity first, so lid and plate attract.
+8. Snap the lid in. The notch in the bottom edge is for a small screwdriver to open it.
+
+The case hangs on the stud (keyhole in the lid, slide down 8 mm) and the magnets pull the bottom flat to the plate, so it lifts off for tuning or flashing. It also hangs on a bare screw by the keyhole.
+
+Print it in opaque PETG or PLA. No metal-, carbon- or glitter-filled filament in front of the radar. The magnets sit behind the radar and about 30 mm from the ESP's antenna, so they don't disturb either.
 
 ## Firmware (ESPHome)
 
@@ -108,4 +140,5 @@ Read the illuminance with the light still **off**, otherwise the light it switch
 | Path | What's in it |
 |---|---|
 | `firmware/` | ESPHome configs |
-| `enclosure/` | Case and mount (empty for now) |
+| `enclosure/` | Case, lid, wall plate, corner wedge, USB-C fit test: CAD, STEP and STL |
+| `docs/` | Case previews |
