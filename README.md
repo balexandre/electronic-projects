@@ -11,6 +11,7 @@ All of my DIY electronics projects, one folder each. Most of them are about elec
 | [ebus-adapter](ebus-adapter/) | DIY eBUS stick for the Vaillant aroTHERM plus heat pump: temperatures, energy and COP in Home Assistant, locally | r00tat's eBUS-C6 v2.2 board (ESP32-C6 + opto-isolated front-end) from JLCPCB with a tuned BOM, ESPHome | Simulated, ready to order |
 | [garage-door](garage-door/) | Open, close and see the garage door in Home Assistant: a relay presses the opener's wall-button input, a Zigbee sensor reports open/closed | Shelly Plus 1, Aqara door sensor (ZHA), Valport/SEIP TS 100 opener | Working: open/close from HA, open/closed state, left-open alert |
 | [water-meter-reader](water-meter-reader/) | Water use in Home Assistant from the water meter's own wireless M-Bus radio (Axioma Qalcosonic W1), total m³ for the Energy dashboard and a leak alert | ESP32-C3 Super Mini, CC1101 868 MHz, ESPHome | Planning: ESPHome config done, asking the utility for the AES key |
+| [floor-heating](floor-heating/) | The water floor heating's rooms in Home Assistant (temperature, setpoint, heat/off, thermostat battery) through the Wavin AHC 9000 controller's RS-485 Modbus port | nic6911 ESP32 Modbus Module (ESP32-C3 + RS-485), or DIY C3 + MAX3485; ESPHome `wavinahc9000v4` + HACS integration | Planning: ESPHome config done, choosing hardware |
 
 ## Layout
 
