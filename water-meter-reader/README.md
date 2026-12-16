@@ -26,7 +26,7 @@ Nothing touches the meter or the pipes, and the number is the one the utility bi
 | Part | Why |
 |---|---|
 | ESP32-C3 Super Mini | Wi-Fi + ESPHome. One from the [presence-sensors](../presence-sensors/) batch. |
-| CC1101 module, **868 MHz** version, with antenna (e.g. E07-M1101D-SMA "v2.0" blue board) | The wM-Bus receiver. Many CC1101 boards are the 433 MHz version: same chip, but the antenna and matching are wrong for 868 MHz and the range is poor. |
+| CC1101 module with SMA socket + an **868 MHz** SMA antenna | The wM-Bus receiver. The frequency is set in software (no jumper), but most boards sold are tuned for 433 MHz: their few matching parts and the antenna lose signal at 868 MHz. Next to the meter that's fine: upstream's tested board (Ebyte E07-M1101D-SMA) is a 433 MHz board too. Swap its antenna for an 868 MHz one. |
 | USB-C charger 5 V + cable | Power. Mains, as the radio listens all the time. |
 
 About €10 plus a charger.
@@ -63,7 +63,7 @@ The meter ID in `secrets.yaml` is the serial number on the meter (`SN:`), all 8 
 4. Once the key is in, `Water total` shows the same m³ as the meter's display (3 decimals).
 5. In HA: **Settings → Dashboards → Energy → Water consumption**, add `sensor.water_meter_water_total`.
 
-If frames arrive but no value: check the meter ID, the key, and that the frames come from this meter (the ID appears in the hex data, byte-swapped). If nothing arrives: check 3.3 V, the pins, and that the CC1101 is the 868 MHz version.
+If frames arrive but no value: check the meter ID, the key, and that the frames come from this meter (the ID appears in the hex data, byte-swapped). If nothing arrives: check 3.3 V and the pins, then move it closer to the meter and use an 868 MHz antenna (a 433 MHz board is weaker at 868 MHz).
 
 ## Notes
 

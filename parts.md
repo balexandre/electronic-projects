@@ -35,4 +35,4 @@ Shared stock for all projects: what's bought, what it's for, and what to check w
 | eBUS-C6 v2.2 board, JLCPCB, 5 PCBs / 2–5 assembled | [ebus-adapter](ebus-adapter/) | Files and settings in [ebus-adapter/pcb/](ebus-adapter/pcb/README.md). Plus a 2-pole 5.08 mm screw terminal. |
 | M3 heat-set inserts + screws | ebus-adapter case | The board has M3 holes. |
 | M2 screws | all printed cases | For the ruthex inserts. |
-| CC1101 module, **868 MHz**, with antenna (e.g. E07-M1101D-SMA) | [water-meter-reader](water-meter-reader/) | The 433 MHz version looks the same: check the listing says 868 MHz. 3.3 V only. |
+| CC1101 module with SMA socket (2-pack, 433 MHz-tuned is fine) + 868 MHz SMA antenna | [water-meter-reader](water-meter-reader/) | Frequency is set in software, no jumper. The board's 433 MHz tuning costs range at 868 MHz, which doesn't matter 1–2 m from the meter; the antenna matters more. 3.3 V only. |
