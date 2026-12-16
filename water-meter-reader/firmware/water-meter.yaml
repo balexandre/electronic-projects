@@ -1,0 +1,109 @@
+# Water meter reader: ESP32-C3 Super Mini + CC1101 (868 MHz), receiving the
+# wireless M-Bus telegrams the Axioma Qalcosonic W1 already sends to the utility.
+#
+# Component: https://github.com/SzczepanLeon/esphome-components (wmbus_radio + wmbus_meter)
+# Driver:    q400 (wmbusmeters' driver for Axioma Qalcosonic W1 / Q400)
+#
+# The meter ID and AES key live in secrets.yaml (git-ignored), see secrets.example.yaml.
+#
+# First flash: leave the `wmbus_meter` and `sensor` blocks as they are. If no value
+# arrives, watch the log for "Frame received" lines (on_frame below): no frames at all
+# means radio or wiring; frames but no value means wrong ID, key or mode.
+
+substitutions:
+  name: water-meter
+  friendly_name: Water meter
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  comment: Axioma Qalcosonic W1 over wM-Bus, CC1101 on ESP32-C3 Super Mini
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: ESP32C3
+  framework:
+    type: esp-idf                  # the wmbus components are esp-idf only
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG   # logs over the board's own USB-C
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    encryption: {}                 # reuses the api encryption key
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  output_power: 8.5dB              # the usual fix for the C3 Super Mini's weak antenna
+  ap:
+    password: !secret fallback_ap_password
+
+captive_portal:
+
+external_components:
+  # Upstream has no release tag for the current esp-idf version, so this follows main.
+  # Pin it to a commit (@<sha>) once it works, so an ESPHome update can't break it silently.
+  - source: github://SzczepanLeon/esphome-components@main
+    components: [wmbus_radio, wmbus_common, wmbus_meter]
+
+# --- CC1101 radio ---------------------------------------------------------
+# Same pins as upstream's tested C3 Super Mini example. GDO2 is not used.
+spi:
+  clk_pin: GPIO5    # CC1101 SCK
+  mosi_pin: GPIO6   # CC1101 MOSI (SI)
+  miso_pin: GPIO7   # CC1101 MISO (SO / GDO1)
+
+wmbus_radio:
+  radio_type: CC1101
+  cs_pin: GPIO4     # CC1101 CSN
+  irq_pin: GPIO3    # CC1101 GDO0
+  # frequency: 868.95MHz   # default, right for C1 and T1
+  on_frame:
+    - then:
+        - logger.log:
+            format: "Frame received: RSSI=%ddBm, Mode=%s, Data=%s"
+            args: ['frame->rssi()', 'toString(frame->link_mode())', 'frame->as_hex().c_str()']
+
+# --- The meter ------------------------------------------------------------
+wmbus_meter:
+  - id: water_meter
+    meter_id: !secret water_meter_id    # serial number, written as hex: "0x12345678"
+    type: q400
+    key: !secret water_meter_key        # 32 hex characters, from the water utility
+    # mode: [C1, T1]                    # default listens to both
+
+sensor:
+  - platform: wmbus_meter
+    parent_id: water_meter
+    field: total_m3
+    name: Water total
+    unit_of_measurement: m³
+    device_class: water
+    state_class: total_increasing
+    accuracy_decimals: 3
+  - platform: wmbus_meter
+    parent_id: water_meter
+    field: volume_flow_m3h              # not every W1 firmware sends this; remove if it stays unknown
+    name: Water flow
+    unit_of_measurement: m³/h
+    state_class: measurement
+    accuracy_decimals: 3
+  - platform: wmbus_meter
+    parent_id: water_meter
+    field: rssi_dbm
+    name: Meter signal
+    unit_of_measurement: dBm
+    device_class: signal_strength
+    entity_category: diagnostic
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    update_interval: 60s
+
+button:
+  - platform: restart
+    name: Restart
