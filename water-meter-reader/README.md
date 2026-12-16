@@ -14,12 +14,13 @@ Nothing touches the meter or the pipes, and the number is the one the utility bi
 | Breadboard: flash, check that frames arrive near the meter | ⬜ |
 | Key in `secrets.yaml`, total m³ in HA | ⬜ |
 | HA: Energy dashboard → Water, leak alert (flow that never stops) | ⬜ |
-| Case + mount next to the meter | ⬜ |
+| Case + mount next to the meter | 🟡 Designed (v1), to print and test fit once the CC1101 arrives |
 
 ## Where things are
 
 - [firmware/water-meter.yaml](firmware/water-meter.yaml): ESPHome config (CC1101 + `q400` driver)
 - [firmware/secrets.example.yaml](firmware/secrets.example.yaml): copy to `secrets.yaml`, add Wi-Fi, the meter ID and the key
+- [enclosure/](enclosure/): the case, see [Case](#case)
 
 ## Parts
 
@@ -48,6 +49,31 @@ ESP32-C3 Super Mini          CC1101 (868 MHz)
 These are the pins of upstream's tested C3 Super Mini example. GPIO2, 8 and 9 stay free (strapping pins, LED, BOOT button); logs go over the native USB port.
 
 Place it within a metre or two of the meter, antenna upright and not flat against pipes or metal shelves.
+
+## Case
+
+![Open, from the USB-C end](docs/preview-open-top.png) ![Open, from the antenna end](docs/preview-open-bottom.png) ![Closed](docs/preview-closed.png)
+
+A 22 × 65 × 16 mm box (39 mm wide with the screw ears) that hangs on the wall next to the meter: antenna socket out the top, so the whip stands upright, and USB-C out the bottom. The source is [enclosure/water-meter-case.solidcraft](enclosure/water-meter-case.solidcraft) (parametric, SolidCraft); the STEP file is for other CAD tools. Board sizes come from [boards.md](../boards.md).
+
+| File | Print | What it is |
+|---|---|---|
+| `case.stl` | back face down, no supports | The box. ESP at the bottom, CC1101 on two rails above it |
+| `lid.stl` | **top face down** (flip it in the slicer) | Slides in from the bottom end and clicks shut |
+
+Inside, from the bottom:
+
+- **ESP32-C3** lies flat on the floor, components up, its own USB-C port in the hole in the bottom wall (a 12.4 × 6.4 mm recess outside takes the cable's plug). A rib stops it sliding back.
+- **Wires**: 7 short wires in the 4 mm gap between the boards.
+- **CC1101** sits on two side rails, 7 mm above the floor, components up, with room below for its header pins. Solder the wires to the pins close to the board and cut the pins short. The SMA socket drops into the U-slot in the top wall, and the lid holds it down.
+
+The lid slides in grooves from the USB end. A flexible tongue with a small catch clicks behind the bottom wall; lift the tongue with a fingernail to slide it out. No magnets or screws needed.
+
+Mounting: 2 countersunk ears for 3–3.5 mm screws, or double-sided foam tape on the flat back.
+
+**PLA or PETG:** either works, as it's indoors at room temperature. PETG is the better pick: it copes with a damp cupboard and cold-pipe condensation, and the lid's tongue flexes without cracking. Use a plain colour, not metal- or carbon-filled filament (it's in front of the radio).
+
+**Before printing:** the CC1101 sizes are from the seller's photos. When it arrives, measure the board length and width, the PCB thickness, and how far the SMA thread starts from the board edge (`cc_l`, `cc_w`, `cc_t`, `sma_base`). Change them in [boards.md](../boards.md) and in the CAD file, then re-export.
 
 ## The AES key
 

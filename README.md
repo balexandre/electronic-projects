@@ -27,7 +27,7 @@ Each project folder follows the same pattern:
 
 To add a project, create a folder with a `README.md`, then add a row to the table above.
 
-Shared stock (boards, sensors, connectors) and what each part is for is listed in [parts.md](parts.md).
+Shared stock (boards, sensors, connectors) and what each part is for is listed in [parts.md](parts.md). Board and part sizes for case design (ESP32-C3 Super Mini, CC1101, USB-C socket, radar, magnets) are in [boards.md](boards.md), with the parameter names the CAD files use.
 
 ## Related
 
