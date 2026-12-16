@@ -10,6 +10,7 @@ All of my DIY electronics projects, one folder each. Most of them are about elec
 | [presence-sensors](presence-sensors/) | Room presence (mmWave, sees people sitting still) and light level, to switch lights from Home Assistant | ESP32-C3 Super Mini, LD2410C, BH1750, ESPHome, printed case | Design + ESPHome config + case done, parts ordered |
 | [ebus-adapter](ebus-adapter/) | DIY eBUS stick for the Vaillant aroTHERM plus heat pump: temperatures, energy and COP in Home Assistant, locally | r00tat's eBUS-C6 v2.2 board (ESP32-C6 + opto-isolated front-end) from JLCPCB with a tuned BOM, ESPHome | Simulated, ready to order |
 | [garage-door](garage-door/) | Open, close and see the garage door in Home Assistant: a relay presses the opener's wall-button input, a Zigbee sensor reports open/closed | Shelly Plus 1, Aqara door sensor (ZHA), Valport/SEIP TS 100 opener | Working: open/close from HA, open/closed state, left-open alert |
+| [water-meter-reader](water-meter-reader/) | Water use in Home Assistant from the water meter's own wireless M-Bus radio (Axioma Qalcosonic W1), total m³ for the Energy dashboard and a leak alert | ESP32-C3 Super Mini, CC1101 868 MHz, ESPHome | Planning: ESPHome config done, asking the utility for the AES key |
 
 ## Layout
 
