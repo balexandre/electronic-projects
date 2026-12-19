@@ -107,7 +107,12 @@ for r, row in enumerate(ROWS):
         if kind in ("rcbo", "rcbo3"):
             add(f'<rect x="{x + w / 2 - 6}" y="{top + 140}" width="12" height="8" rx="2" fill="#2e9e4f"/>')
         if m == 1:
-            text(x + w / 2, top + 40, t, 11, weight="bold")
+            a, b = COMBS[r]
+            if kind == "rcbo" and a <= i < b:
+                ph = PHASES[(i - a) % 3]
+                add(f'<rect x="{x + 5}" y="{top + 17}" width="{w - 10}" height="13" rx="3" fill="{C[ph]}"/>')
+                text(x + w / 2, top + 27, ph, 9, weight="bold", fill="#fff")
+            text(x + w / 2, top + 44, t, 11, weight="bold")
             text(x + w / 2 + 4, top + 94, sub, 10, rotate=-90, anchor="start")
         else:
             text(x + w / 2, top + 40, t, 12, weight="bold")
@@ -215,7 +220,10 @@ for ph, name in [("L1", "L1 brown"), ("L2", "L2 black"), ("L3", "L3 grey"), ("N"
 line([(LX, y - 4), (LX + 30, y - 4)], "#666", 2.5, "5 3")
 text(LX + 40, y, "outgoing circuit cable", 11, anchor="start"); y += 18
 add(f'<rect x="{LX}" y="{y - 10}" width="30" height="8" rx="2" fill="#d9a441" stroke="#9a6d1c"/>')
-text(LX + 40, y, "comb busbar (feeds the RCBOs)", 11, anchor="start"); y += 30
+text(LX + 40, y, "comb busbar (feeds the RCBOs)", 11, anchor="start"); y += 18
+add(f'<rect x="{LX}" y="{y - 11}" width="30" height="13" rx="3" fill="{C["L2"]}"/>')
+text(LX + 15, y - 1, "L2", 9, weight="bold", fill="#fff")
+text(LX + 40, y, "phase of the RCBO (comb: L1 → L2 → L3 …)", 11, anchor="start"); y += 30
 text(LX, y, "Flow", 13, anchor="start", weight="bold"); y += 18
 for s in ["supply (below) → main switch",
           "main switch → surge protection",

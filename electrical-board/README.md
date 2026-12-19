@@ -21,6 +21,8 @@ Not electronics, but it lives here so it isn't in a repo of its own.
 | Photo of the current board | ✅ Dec 2026 ([photo](docs/photos/board-before.webp)) |
 | Draft plan and parts list (below) | ✅ Dec 2026 |
 | Map every circuit in the [circuit map](#circuit-map) | ⬜ |
+| Read the main fuse size (A per phase) on the main fuses or the meter | ⬜ |
+| Settle the [phase balance](#phase-balance) from the circuit map | ⬜ |
 | Fix the parts list to one brand, with part numbers | ✅ Schneider Resi9 ([parts list](docs/parts-resi9.md)); quantities after mapping |
 | 2–3 quotes from an autoriseret elinstallatør (ask if they accept my parts) | ⬜ |
 | Installation | ⬜ |
@@ -126,6 +128,28 @@ Brands sold in Denmark: Schneider/LK (Resi9 / Acti9), Hager, ABB, Eaton, Legrand
 **Cheaper alternative:** 3–4 × 4P 40A 30 mA type A RCDs, each in front of 3–5 ordinary breakers, spread over the phases. One fault then turns off several circuits; keep the boiler pump and the fridge/freezer on different RCDs.
 
 **Optional:** AFDD (arc fault detection), not required in Denmark, worth it for bedrooms or old wiring. Never buy type AC RCDs.
+
+## Phase balance
+
+The house has three phases (L1, L2, L3), each behind its own main fuse of the **same size** (typically 3 × 25 A or 3 × 35 A in a Danish home; the size is printed on the main fuses or the meter). Each phase can carry that current **on its own**: they don't pool. If L1 is overloaded, L1's main fuse blows while L2 and L3 sit idle. Balanced phases also keep the current in the neutral low, since equal phase currents cancel there.
+
+How the plan spreads the load:
+
+- **3-phase loads balance themselves.** The stove (R9D54716), the heat pump (C32) and a future EV charger draw from all three phases.
+- **A single-phase RCBO takes its phase from where it sits.** The 3-phase comb busbar cycles **L1 → L2 → L3 → L1 …** module by module, starting at the first module the comb covers. Moving an RCBO along the rail changes its phase; the sketch shows each RCBO's phase.
+- **Spread the big loads first.** Washer, dishwasher, tumble dryer and the kitchen socket circuits (kettle, microwave, coffee machine) go on **different phases**. Lights and other sockets are small or occasional and fill in around them.
+
+With the order in the sketch:
+
+| Phase | Row 1 | Row 2 | Row 3 |
+|---|---|---|---|
+| L1 | Lights, Disp, Living | **Washer** | Sockets |
+| L2 | Lights, Sockets | **Dishwasher** | Sockets |
+| L3 | Kitchen, Sockets | Gas boiler pump | Sockets |
+
+Washer and dishwasher land on different phases. Put the kitchen's socket circuits on **L3**, the phase without either machine. Settle the final order once the circuit map is filled in.
+
+**Check it afterwards.** The smart meter measures the current per phase. Read it through the meter's HAN port, or watch the total with [meter-led-reader](../meter-led-reader/), during the evening peak; if one phase is clearly busier, the installer swaps two RCBOs on the rail.
 
 ## Rough cost (DKK, 2026)
 
