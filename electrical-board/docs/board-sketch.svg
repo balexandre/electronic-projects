@@ -1,40 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 960" width="850" height="960" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect x="0" y="0" width="850" height="960" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 970" width="850" height="970" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="850" height="970" fill="#ffffff"/>
 <rect x="4" y="20" width="512" height="912" rx="10" fill="#f1efe9" stroke="#999" stroke-width="3"/>
 <text x="260.0" y="14" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">Front 260 × 460 mm · 3 rows × 12 modules</text>
 <rect x="30" y="196.0" width="460" height="18" fill="#c9c9c9" stroke="#aaa"/>
 <rect x="30" y="466.0" width="460" height="18" fill="#c9c9c9" stroke="#aaa"/>
 <rect x="30" y="736.0" width="460" height="18" fill="#c9c9c9" stroke="#aaa"/>
-<rect x="45" y="120" width="142" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
-<circle cx="62.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="98.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="134.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="170.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="62.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="98.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="134.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="170.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
-<rect x="54.0" y="220" width="124" height="34" rx="3" fill="#333"/>
-<text x="116.0" y="160" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">Main switch</text>
-<text x="116.0" y="178" font-size="10" text-anchor="middle" font-weight="normal" fill="#444">A9S65463 4P 63A</text>
-<text x="116.0" y="196" font-size="10" text-anchor="middle" font-weight="normal" fill="#444">hovedafbryder</text>
-<rect x="189" y="120" width="178" height="170" rx="4" fill="#fff7e0" stroke="#555" stroke-width="1.5"/>
-<circle cx="206.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="242.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="278.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="314.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="350.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="206.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="242.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="278.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="314.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="350.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
-<rect x="198.0" y="220" width="160" height="34" rx="3" fill="#333"/>
-<text x="278.0" y="160" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">Surge protection</text>
-<text x="278.0" y="178" font-size="10" text-anchor="middle" font-weight="normal" fill="#444">A9L16297 3P+N</text>
-<text x="278.0" y="196" font-size="10" text-anchor="middle" font-weight="normal" fill="#444">type 2, 20 kA</text>
-<rect x="369" y="165" width="106" height="80" fill="#e4e2dc" stroke="#bbb" stroke-dasharray="4 3"/>
-<text x="422.0" y="209.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#999">spare</text>
+<polyline points="62.0,280 62.0,308" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="98.0,280 98.0,308" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="134.0,280 134.0,308" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="170.0,280 170.0,308" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="206.0,280 206.0,308" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="242.0,280 242.0,308" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="278.0,280 278.0,308" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="134.0,550 134.0,578" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="296.0,550 296.0,578" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="386.0,550 386.0,578" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="422.0,550 422.0,578" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="458.0,550 458.0,578" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="62.0,820 62.0,848" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="98.0,820 98.0,848" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<polyline points="134.0,820 134.0,848" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<rect x="45" y="120" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
+<circle cx="53.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="71.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="53.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="71.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<rect x="49.0" y="220" width="26" height="34" rx="3" fill="#333"/>
+<rect x="56.0" y="260" width="12" height="8" rx="2" fill="#2e9e4f"/>
+<text x="62.0" y="160" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B10</text>
+<text x="66.0" y="214" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 66.0 214)">Lights</text>
+<rect x="81" y="120" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
+<circle cx="89.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="107.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="89.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="107.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<rect x="85.0" y="220" width="26" height="34" rx="3" fill="#333"/>
+<rect x="92.0" y="260" width="12" height="8" rx="2" fill="#2e9e4f"/>
+<text x="98.0" y="160" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B10</text>
+<text x="102.0" y="214" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 102.0 214)">Lights</text>
+<rect x="117" y="120" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
+<circle cx="125.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="143.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="125.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="143.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<rect x="121.0" y="220" width="26" height="34" rx="3" fill="#333"/>
+<rect x="128.0" y="260" width="12" height="8" rx="2" fill="#2e9e4f"/>
+<text x="134.0" y="160" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B10</text>
+<text x="138.0" y="214" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 138.0 214)">Kitchen</text>
+<rect x="153" y="120" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
+<circle cx="161.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="179.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="161.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="179.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<rect x="157.0" y="220" width="26" height="34" rx="3" fill="#333"/>
+<rect x="164.0" y="260" width="12" height="8" rx="2" fill="#2e9e4f"/>
+<text x="170.0" y="160" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B10</text>
+<text x="174.0" y="214" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 174.0 214)">Disp</text>
+<rect x="189" y="120" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
+<circle cx="197.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="215.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="197.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="215.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<rect x="193.0" y="220" width="26" height="34" rx="3" fill="#333"/>
+<rect x="200.0" y="260" width="12" height="8" rx="2" fill="#2e9e4f"/>
+<text x="206.0" y="160" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B13</text>
+<text x="210.0" y="214" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 210.0 214)">Sockets</text>
+<rect x="225" y="120" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
+<circle cx="233.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="251.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="233.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="251.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<rect x="229.0" y="220" width="26" height="34" rx="3" fill="#333"/>
+<rect x="236.0" y="260" width="12" height="8" rx="2" fill="#2e9e4f"/>
+<text x="242.0" y="160" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B13</text>
+<text x="246.0" y="214" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 246.0 214)">Sockets</text>
+<rect x="261" y="120" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
+<circle cx="269.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="287.0" cy="130" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="269.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="287.0" cy="280" r="4" fill="#ccc" stroke="#777"/>
+<rect x="265.0" y="220" width="26" height="34" rx="3" fill="#333"/>
+<rect x="272.0" y="260" width="12" height="8" rx="2" fill="#2e9e4f"/>
+<text x="278.0" y="160" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B13</text>
+<text x="282.0" y="214" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 282.0 214)">Living</text>
+<rect x="297" y="165" width="34" height="80" fill="#e4e2dc" stroke="#bbb" stroke-dasharray="4 3"/>
+<text x="318.0" y="205.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#999" transform="rotate(-90 318.0 205.0)">spare</text>
+<rect x="333" y="165" width="34" height="80" fill="#e4e2dc" stroke="#bbb" stroke-dasharray="4 3"/>
+<text x="354.0" y="205.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#999" transform="rotate(-90 354.0 205.0)">spare</text>
+<rect x="369" y="165" width="34" height="80" fill="#e4e2dc" stroke="#bbb" stroke-dasharray="4 3"/>
+<text x="390.0" y="205.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#999" transform="rotate(-90 390.0 205.0)">spare</text>
+<rect x="405" y="165" width="34" height="80" fill="#e4e2dc" stroke="#bbb" stroke-dasharray="4 3"/>
+<text x="426.0" y="205.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#999" transform="rotate(-90 426.0 205.0)">spare</text>
+<rect x="441" y="165" width="34" height="80" fill="#e4e2dc" stroke="#bbb" stroke-dasharray="4 3"/>
+<text x="462.0" y="205.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#999" transform="rotate(-90 462.0 205.0)">spare</text>
 <rect x="45" y="390" width="178" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
 <circle cx="62.0" cy="400" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="98.0" cy="400" r="4" fill="#ccc" stroke="#777"/>
@@ -69,7 +127,7 @@
 <circle cx="395.0" cy="400" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="377.0" cy="550" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="395.0" cy="550" r="4" fill="#ccc" stroke="#777"/>
-<rect x="374.0" y="490" width="24" height="34" rx="3" fill="#333"/>
+<rect x="373.0" y="490" width="26" height="34" rx="3" fill="#333"/>
 <rect x="380.0" y="530" width="12" height="8" rx="2" fill="#2e9e4f"/>
 <text x="386.0" y="430" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B16</text>
 <text x="390.0" y="484" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 390.0 484)">Washer</text>
@@ -78,7 +136,7 @@
 <circle cx="431.0" cy="400" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="413.0" cy="550" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="431.0" cy="550" r="4" fill="#ccc" stroke="#777"/>
-<rect x="410.0" y="490" width="24" height="34" rx="3" fill="#333"/>
+<rect x="409.0" y="490" width="26" height="34" rx="3" fill="#333"/>
 <rect x="416.0" y="530" width="12" height="8" rx="2" fill="#2e9e4f"/>
 <text x="422.0" y="430" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B16</text>
 <text x="426.0" y="484" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 426.0 484)">Dishw.</text>
@@ -87,196 +145,168 @@
 <circle cx="467.0" cy="400" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="449.0" cy="550" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="467.0" cy="550" r="4" fill="#ccc" stroke="#777"/>
-<rect x="446.0" y="490" width="24" height="34" rx="3" fill="#333"/>
+<rect x="445.0" y="490" width="26" height="34" rx="3" fill="#333"/>
 <rect x="452.0" y="530" width="12" height="8" rx="2" fill="#2e9e4f"/>
 <text x="458.0" y="430" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B10</text>
 <text x="462.0" y="484" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 462.0 484)">Gas pump</text>
-<rect x="477" y="435" width="34" height="80" fill="#e4e2dc" stroke="#bbb" stroke-dasharray="4 3"/>
-<text x="494.0" y="479.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#999" transform="rotate(-90 494.0 479.0)">spare</text>
 <rect x="45" y="660" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
 <circle cx="53.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="71.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="53.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="71.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<rect x="50.0" y="760" width="24" height="34" rx="3" fill="#333"/>
+<rect x="49.0" y="760" width="26" height="34" rx="3" fill="#333"/>
 <rect x="56.0" y="800" width="12" height="8" rx="2" fill="#2e9e4f"/>
-<text x="62.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B10</text>
-<text x="66.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 66.0 754)">Lights</text>
+<text x="62.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B13</text>
+<text x="66.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 66.0 754)">Sockets</text>
 <rect x="81" y="660" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
 <circle cx="89.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="107.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="89.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="107.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<rect x="86.0" y="760" width="24" height="34" rx="3" fill="#333"/>
+<rect x="85.0" y="760" width="26" height="34" rx="3" fill="#333"/>
 <rect x="92.0" y="800" width="12" height="8" rx="2" fill="#2e9e4f"/>
-<text x="98.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B10</text>
-<text x="102.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 102.0 754)">Lights</text>
+<text x="98.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B13</text>
+<text x="102.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 102.0 754)">Sockets</text>
 <rect x="117" y="660" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
 <circle cx="125.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="143.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="125.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
 <circle cx="143.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<rect x="122.0" y="760" width="24" height="34" rx="3" fill="#333"/>
+<rect x="121.0" y="760" width="26" height="34" rx="3" fill="#333"/>
 <rect x="128.0" y="800" width="12" height="8" rx="2" fill="#2e9e4f"/>
-<text x="134.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B10</text>
-<text x="138.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 138.0 754)">Kitchen</text>
-<rect x="153" y="660" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
-<circle cx="161.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="179.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="161.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="179.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<rect x="158.0" y="760" width="24" height="34" rx="3" fill="#333"/>
-<rect x="164.0" y="800" width="12" height="8" rx="2" fill="#2e9e4f"/>
-<text x="170.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B10</text>
-<text x="174.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 174.0 754)">Disp</text>
-<rect x="189" y="660" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
-<circle cx="197.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="215.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="197.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="215.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<rect x="194.0" y="760" width="24" height="34" rx="3" fill="#333"/>
-<rect x="200.0" y="800" width="12" height="8" rx="2" fill="#2e9e4f"/>
-<text x="206.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B13</text>
-<text x="210.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 210.0 754)">Sockets</text>
-<rect x="225" y="660" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
-<circle cx="233.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="251.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="233.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="251.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<rect x="230.0" y="760" width="24" height="34" rx="3" fill="#333"/>
-<rect x="236.0" y="800" width="12" height="8" rx="2" fill="#2e9e4f"/>
-<text x="242.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B13</text>
-<text x="246.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 246.0 754)">Sockets</text>
-<rect x="261" y="660" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
-<circle cx="269.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="287.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="269.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="287.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<rect x="266.0" y="760" width="24" height="34" rx="3" fill="#333"/>
-<rect x="272.0" y="800" width="12" height="8" rx="2" fill="#2e9e4f"/>
-<text x="278.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B13</text>
-<text x="282.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 282.0 754)">Sockets</text>
-<rect x="297" y="660" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
-<circle cx="305.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="323.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="305.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="323.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<rect x="302.0" y="760" width="24" height="34" rx="3" fill="#333"/>
-<rect x="308.0" y="800" width="12" height="8" rx="2" fill="#2e9e4f"/>
-<text x="314.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B13</text>
-<text x="318.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 318.0 754)">Living</text>
-<rect x="333" y="660" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
-<circle cx="341.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="359.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="341.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="359.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<rect x="338.0" y="760" width="24" height="34" rx="3" fill="#333"/>
-<rect x="344.0" y="800" width="12" height="8" rx="2" fill="#2e9e4f"/>
-<text x="350.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B13</text>
-<text x="354.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 354.0 754)">Sockets</text>
-<rect x="369" y="660" width="34" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
-<circle cx="377.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="395.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="377.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<circle cx="395.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
-<rect x="374.0" y="760" width="24" height="34" rx="3" fill="#333"/>
-<rect x="380.0" y="800" width="12" height="8" rx="2" fill="#2e9e4f"/>
-<text x="386.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B13</text>
-<text x="390.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 390.0 754)">Sockets</text>
-<rect x="405" y="705" width="34" height="80" fill="#e4e2dc" stroke="#bbb" stroke-dasharray="4 3"/>
-<text x="422.0" y="749.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#999" transform="rotate(-90 422.0 749.0)">spare</text>
-<rect x="441" y="705" width="34" height="80" fill="#e4e2dc" stroke="#bbb" stroke-dasharray="4 3"/>
-<text x="458.0" y="749.0" font-size="10" text-anchor="middle" font-weight="normal" fill="#999" transform="rotate(-90 458.0 749.0)">spare</text>
+<text x="134.0" y="700" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">B13</text>
+<text x="138.0" y="754" font-size="10" text-anchor="start" font-weight="normal" fill="#222" transform="rotate(-90 138.0 754)">Sockets</text>
+<rect x="153" y="660" width="178" height="170" rx="4" fill="#fff7e0" stroke="#555" stroke-width="1.5"/>
+<circle cx="170.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="206.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="242.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="278.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="314.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="170.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="206.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="242.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="278.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="314.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
+<rect x="162.0" y="760" width="160" height="34" rx="3" fill="#333"/>
+<text x="242.0" y="700" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">Surge protection</text>
+<text x="242.0" y="718" font-size="10" text-anchor="middle" font-weight="normal" fill="#444">A9L16297 3P+N</text>
+<text x="242.0" y="736" font-size="10" text-anchor="middle" font-weight="normal" fill="#444">type 2, 20 kA</text>
+<rect x="333" y="660" width="142" height="170" rx="4" fill="#ffffff" stroke="#555" stroke-width="1.5"/>
+<circle cx="350.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="386.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="422.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="458.0" cy="670" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="350.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="386.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="422.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
+<circle cx="458.0" cy="820" r="4" fill="#ccc" stroke="#777"/>
+<rect x="342.0" y="760" width="124" height="34" rx="3" fill="#333"/>
+<text x="404.0" y="700" font-size="12" text-anchor="middle" font-weight="bold" fill="#222">Main switch</text>
+<text x="404.0" y="718" font-size="10" text-anchor="middle" font-weight="normal" fill="#444">A9S65463 4P 63A</text>
+<text x="404.0" y="736" font-size="10" text-anchor="middle" font-weight="normal" fill="#444">hovedafbryder</text>
+<rect x="46" y="106" width="248" height="10" rx="3" fill="#d9a441" stroke="#9a6d1c"/>
+<text x="170.0" y="102" font-size="10" text-anchor="middle" font-weight="normal" fill="#7a5512">comb busbar L1 · L2 · L3 + N</text>
 <rect x="370" y="376" width="104" height="10" rx="3" fill="#d9a441" stroke="#9a6d1c"/>
 <text x="364" y="384" font-size="10" text-anchor="end" font-weight="normal" fill="#7a5512">comb</text>
-<rect x="46" y="646" width="356" height="10" rx="3" fill="#d9a441" stroke="#9a6d1c"/>
-<text x="224.0" y="642" font-size="10" text-anchor="middle" font-weight="normal" fill="#7a5512">comb busbar L1 · L2 · L3 + N</text>
-<polyline points="12,932 12,90 62.0,90 62.0,130" fill="none" stroke="#8B4513" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="20,932 20,96 98.0,96 98.0,130" fill="none" stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="28,932 28,102 134.0,102 134.0,130" fill="none" stroke="#888888" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="36,932 36,108 170.0,108 170.0,130" fill="none" stroke="#1E6FD9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="24" y="948" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">supply in</text>
-<polyline points="62.0,280 62.0,304 206.0,304 206.0,280" fill="none" stroke="#8B4513" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="98.0,280 98.0,310 242.0,310 242.0,280" fill="none" stroke="#222222" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="134.0,280 134.0,316 278.0,316 278.0,280" fill="none" stroke="#888888" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="170.0,280 170.0,322 314.0,322 314.0,280" fill="none" stroke="#1E6FD9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="350.0,280 350.0,330 498,330 498,880" fill="none" stroke="#3A9A3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="62.0,280 62.0,350" fill="none" stroke="#8B4513" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="62.0,350 472,350" fill="none" stroke="#8B4513" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="46" y="646" width="104" height="10" rx="3" fill="#d9a441" stroke="#9a6d1c"/>
+<text x="40" y="654" font-size="10" text-anchor="end" font-weight="normal" fill="#7a5512">comb</text>
+<polyline points="350.0,942 350.0,820" fill="none" stroke="#8B4513" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="386.0,942 386.0,820" fill="none" stroke="#222222" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="422.0,942 422.0,820" fill="none" stroke="#888888" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="458.0,942 458.0,820" fill="none" stroke="#1E6FD9" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="326" y="942" width="156" height="14" rx="3" fill="#ddd" stroke="#999"/>
+<text x="404.0" y="968" font-size="11" text-anchor="end" font-weight="bold" fill="#222">supply in (short, from the distribution box)</text>
+<polyline points="350.0,670 350.0,638" fill="none" stroke="#8B4513" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.0,638 170.0,670" fill="none" stroke="#8B4513" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="146,638 480,638" fill="none" stroke="#8B4513" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="146,638 146,651" fill="none" stroke="#8B4513" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="480,638 480,80" fill="none" stroke="#8B4513" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="62.0,350 480,350" fill="none" stroke="#8B4513" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="62.0,350 62.0,400" fill="none" stroke="#8B4513" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="242.0,350 242.0,400" fill="none" stroke="#8B4513" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="472,350 470,350 470,630 398,630 398,651" fill="none" stroke="#8B4513" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="98.0,280 98.0,355" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="98.0,355 473,355" fill="none" stroke="#222222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="470,350 470,381" fill="none" stroke="#8B4513" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="290,80 480,80" fill="none" stroke="#8B4513" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="290,80 290,111" fill="none" stroke="#8B4513" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="386.0,670 386.0,632" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="206.0,632 206.0,670" fill="none" stroke="#222222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="143,632 486,632" fill="none" stroke="#222222" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="143,632 143,651" fill="none" stroke="#222222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="486,632 486,85" fill="none" stroke="#222222" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="98.0,355 486,355" fill="none" stroke="#222222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="98.0,355 98.0,400" fill="none" stroke="#222222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="278.0,355 278.0,400" fill="none" stroke="#222222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="473,355 476,355 476,634 398,634 398,651" fill="none" stroke="#222222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="134.0,280 134.0,360" fill="none" stroke="#888888" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="134.0,360 474,360" fill="none" stroke="#888888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="467,355 467,381" fill="none" stroke="#222222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="287,85 486,85" fill="none" stroke="#222222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="287,85 287,111" fill="none" stroke="#222222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="422.0,670 422.0,626" fill="none" stroke="#888888" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="242.0,626 242.0,670" fill="none" stroke="#888888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="140,626 492,626" fill="none" stroke="#888888" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="140,626 140,651" fill="none" stroke="#888888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="492,626 492,90" fill="none" stroke="#888888" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="134.0,360 492,360" fill="none" stroke="#888888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="134.0,360 134.0,400" fill="none" stroke="#888888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="314.0,360 314.0,400" fill="none" stroke="#888888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="474,360 482,360 482,638 398,638 398,651" fill="none" stroke="#888888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="170.0,280 170.0,365" fill="none" stroke="#1E6FD9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="170.0,365 475,365" fill="none" stroke="#1E6FD9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="464,360 464,381" fill="none" stroke="#888888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="284,90 492,90" fill="none" stroke="#888888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="284,90 284,111" fill="none" stroke="#888888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="458.0,670 458.0,620" fill="none" stroke="#1E6FD9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="278.0,620 278.0,670" fill="none" stroke="#1E6FD9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="137,620 498,620" fill="none" stroke="#1E6FD9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="137,620 137,651" fill="none" stroke="#1E6FD9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="498,620 498,95" fill="none" stroke="#1E6FD9" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.0,365 498,365" fill="none" stroke="#1E6FD9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="170.0,365 170.0,400" fill="none" stroke="#1E6FD9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="475,365 488,365 488,642 398,642 398,651" fill="none" stroke="#1E6FD9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="374,350 374,381" fill="none" stroke="#9a6d1c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="134.0,550 134.0,576" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
-<polyline points="296.0,550 296.0,576" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
-<polyline points="386.0,550 386.0,576" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
-<polyline points="422.0,550 422.0,576" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
-<polyline points="458.0,550 458.0,576" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
-<polyline points="62.0,820 62.0,902" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="98.0,820 98.0,902" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="134.0,820 134.0,902" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="170.0,820 170.0,902" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="206.0,820 206.0,902" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="242.0,820 242.0,902" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="278.0,820 278.0,902" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="314.0,820 314.0,902" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="350.0,820 350.0,902" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="386.0,820 386.0,902" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="224" y="916" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">outgoing circuit cables (L + N to each RCBO, PE to the bar)</text>
-<text x="134" y="600" font-size="10" text-anchor="start" font-weight="normal" fill="#555">row 2 outgoing cables run down the side gutters</text>
-<rect x="44" y="860" width="216" height="14" rx="3" fill="#3A9A3A"/>
-<text x="152" y="856" font-size="10" text-anchor="middle" font-weight="bold" fill="#3A9A3A">PE (earth) bar</text>
-<rect x="278.0" y="860" width="144" height="14" rx="3" fill="#1E6FD9" opacity="0.85"/>
-<text x="350.0" y="856" font-size="10" text-anchor="middle" font-weight="bold" fill="#1E6FD9">N bar (3-phase loads)</text>
-<polyline points="46,932 46,867 44,867" fill="none" stroke="#3A9A3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="461,365 461,381" fill="none" stroke="#1E6FD9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="281,95 498,95" fill="none" stroke="#1E6FD9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="281,95 281,111" fill="none" stroke="#1E6FD9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="44" y="862" width="148" height="14" rx="3" fill="#3A9A3A"/>
+<text x="118.0" y="890" font-size="10" text-anchor="middle" font-weight="bold" fill="#3A9A3A">PE (earth) bar</text>
+<rect x="202" y="862" width="82" height="14" rx="3" fill="#1E6FD9" opacity="0.85"/>
+<text x="243" y="890" font-size="10" text-anchor="middle" font-weight="bold" fill="#1E6FD9">N bar</text>
+<polyline points="314.0,820 314.0,848 182,848 182,862" fill="none" stroke="#3A9A3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="318,942 318,898 64,898 64,876" fill="none" stroke="#3A9A3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="260" y="342" font-size="10" text-anchor="middle" font-weight="normal" fill="#555">outgoing circuit cables run down the side gutters to the bottom</text>
 <text x="540" y="40" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Planned board (suggestive sketch)</text>
 <text x="540" y="62" font-size="11" text-anchor="start" font-weight="normal" fill="#555">Not a wiring diagram: the installer</text>
 <text x="540" y="78" font-size="11" text-anchor="start" font-weight="normal" fill="#555">(autoriseret elinstallatør) decides the</text>
 <text x="540" y="94" font-size="11" text-anchor="start" font-weight="normal" fill="#555">final layout, cable sizes and phases.</text>
 <text x="540" y="124" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Rows</text>
-<text x="540" y="144" font-size="11" text-anchor="start" font-weight="normal" fill="#222">1  Main switch, surge protection, spare</text>
-<text x="540" y="160" font-size="11" text-anchor="start" font-weight="normal" fill="#222">2  Stove (3P+N RCBO), heat pump C32 (kept),</text>
-<text x="540" y="176" font-size="11" text-anchor="start" font-weight="normal" fill="#222">    washer, dishwasher, gas boiler pump</text>
-<text x="540" y="192" font-size="11" text-anchor="start" font-weight="normal" fill="#222">3  Lights, kitchen, Disp and socket RCBOs</text>
-<text x="540" y="208" font-size="11" text-anchor="start" font-weight="normal" fill="#222">    (1 module each), 2 spare</text>
-<text x="540" y="238" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Wires</text>
-<polyline points="540,252 570,252" fill="none" stroke="#8B4513" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="580" y="256" font-size="11" text-anchor="start" font-weight="normal" fill="#222">L1 brown</text>
-<polyline points="540,270 570,270" fill="none" stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="580" y="274" font-size="11" text-anchor="start" font-weight="normal" fill="#222">L2 black</text>
-<polyline points="540,288 570,288" fill="none" stroke="#888888" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="580" y="292" font-size="11" text-anchor="start" font-weight="normal" fill="#222">L3 grey</text>
-<polyline points="540,306 570,306" fill="none" stroke="#1E6FD9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="580" y="310" font-size="11" text-anchor="start" font-weight="normal" fill="#222">N blue</text>
-<polyline points="540,324 570,324" fill="none" stroke="#3A9A3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="580" y="328" font-size="11" text-anchor="start" font-weight="normal" fill="#222">PE green/yellow</text>
-<polyline points="540,342 570,342" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="580" y="346" font-size="11" text-anchor="start" font-weight="normal" fill="#222">outgoing circuit cable</text>
-<rect x="540" y="354" width="30" height="8" rx="2" fill="#d9a441" stroke="#9a6d1c"/>
-<text x="580" y="364" font-size="11" text-anchor="start" font-weight="normal" fill="#222">comb busbar (feeds the RCBOs)</text>
-<text x="540" y="394" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Flow</text>
-<text x="540" y="412" font-size="11" text-anchor="start" font-weight="normal" fill="#222">supply → main switch → surge protection</text>
-<text x="540" y="428" font-size="11" text-anchor="start" font-weight="normal" fill="#222">main switch → stove RCBO, heat pump C32</text>
-<text x="540" y="444" font-size="11" text-anchor="start" font-weight="normal" fill="#222">main switch → comb busbars → RCBOs</text>
-<text x="540" y="460" font-size="11" text-anchor="start" font-weight="normal" fill="#222">RCBO → its own circuit (L + N),</text>
-<text x="540" y="476" font-size="11" text-anchor="start" font-weight="normal" fill="#222">earth of every circuit → PE bar</text>
-<text x="540" y="506" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Space</text>
-<text x="540" y="524" font-size="11" text-anchor="start" font-weight="normal" fill="#222">~31 of 36 modules used, ~5 spare</text>
-<text x="540" y="540" font-size="11" text-anchor="start" font-weight="normal" fill="#222">13 × R9DX RCBO (18 mm, B curve, type A,</text>
-<text x="540" y="556" font-size="11" text-anchor="start" font-weight="normal" fill="#222">30 mA), the RCBO picks per circuit come</text>
-<text x="540" y="572" font-size="11" text-anchor="start" font-weight="normal" fill="#222">from the circuit map</text>
+<text x="540" y="144" font-size="11" text-anchor="start" font-weight="normal" fill="#222">1  Lights, kitchen, Disp, socket RCBOs</text>
+<text x="540" y="160" font-size="11" text-anchor="start" font-weight="normal" fill="#222">    (1 module each), 5 spare</text>
+<text x="540" y="176" font-size="11" text-anchor="start" font-weight="normal" fill="#222">2  Stove (3P+N RCBO), heat pump C32 (kept),</text>
+<text x="540" y="192" font-size="11" text-anchor="start" font-weight="normal" fill="#222">    washer, dishwasher, gas boiler pump</text>
+<text x="540" y="208" font-size="11" text-anchor="start" font-weight="normal" fill="#222">3  3 socket RCBOs, surge protection,</text>
+<text x="540" y="224" font-size="11" text-anchor="start" font-weight="normal" fill="#222">    main switch (fed from below)</text>
+<text x="540" y="254" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Why the main switch is at the bottom</text>
+<text x="540" y="272" font-size="11" text-anchor="start" font-weight="normal" fill="#222">The supply cables from the sealed</text>
+<text x="540" y="288" font-size="11" text-anchor="start" font-weight="normal" fill="#222">distribution box below are short and only</text>
+<text x="540" y="304" font-size="11" text-anchor="start" font-weight="normal" fill="#222">reach the bottom of the board. Lengthening</text>
+<text x="540" y="320" font-size="11" text-anchor="start" font-weight="normal" fill="#222">them means opening that box.</text>
+<text x="540" y="350" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Wires</text>
+<polyline points="540,364 570,364" fill="none" stroke="#8B4513" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="580" y="368" font-size="11" text-anchor="start" font-weight="normal" fill="#222">L1 brown</text>
+<polyline points="540,382 570,382" fill="none" stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="580" y="386" font-size="11" text-anchor="start" font-weight="normal" fill="#222">L2 black</text>
+<polyline points="540,400 570,400" fill="none" stroke="#888888" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="580" y="404" font-size="11" text-anchor="start" font-weight="normal" fill="#222">L3 grey</text>
+<polyline points="540,418 570,418" fill="none" stroke="#1E6FD9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="580" y="422" font-size="11" text-anchor="start" font-weight="normal" fill="#222">N blue</text>
+<polyline points="540,436 570,436" fill="none" stroke="#3A9A3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="580" y="440" font-size="11" text-anchor="start" font-weight="normal" fill="#222">PE green/yellow</text>
+<polyline points="540,454 570,454" fill="none" stroke="#666" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<text x="580" y="458" font-size="11" text-anchor="start" font-weight="normal" fill="#222">outgoing circuit cable</text>
+<rect x="540" y="466" width="30" height="8" rx="2" fill="#d9a441" stroke="#9a6d1c"/>
+<text x="580" y="476" font-size="11" text-anchor="start" font-weight="normal" fill="#222">comb busbar (feeds the RCBOs)</text>
+<text x="540" y="506" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Flow</text>
+<text x="540" y="524" font-size="11" text-anchor="start" font-weight="normal" fill="#222">supply (below) → main switch</text>
+<text x="540" y="540" font-size="11" text-anchor="start" font-weight="normal" fill="#222">main switch → surge protection</text>
+<text x="540" y="556" font-size="11" text-anchor="start" font-weight="normal" fill="#222">main switch → right gutter → stove RCBO,</text>
+<text x="540" y="572" font-size="11" text-anchor="start" font-weight="normal" fill="#222">    heat pump C32, comb busbars → RCBOs</text>
+<text x="540" y="588" font-size="11" text-anchor="start" font-weight="normal" fill="#222">RCBO → its own circuit (L + N),</text>
+<text x="540" y="604" font-size="11" text-anchor="start" font-weight="normal" fill="#222">earth of every circuit → PE bar</text>
+<text x="540" y="634" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Space</text>
+<text x="540" y="652" font-size="11" text-anchor="start" font-weight="normal" fill="#222">~31 of 36 modules used, 5 spare</text>
+<text x="540" y="668" font-size="11" text-anchor="start" font-weight="normal" fill="#222">13 × R9DX RCBO (18 mm, B curve, type A,</text>
+<text x="540" y="684" font-size="11" text-anchor="start" font-weight="normal" fill="#222">30 mA); which RCBO feeds what comes</text>
+<text x="540" y="700" font-size="11" text-anchor="start" font-weight="normal" fill="#222">from the circuit map</text>
 </svg>
