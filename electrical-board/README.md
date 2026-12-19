@@ -13,10 +13,15 @@ Not electronics, but it lives here so it isn't in a repo of its own.
 | Photo of the current board | ✅ Dec 2026 ([photo](docs/photos/board-before.webp)) |
 | Draft plan and parts list (below) | ✅ Dec 2026 |
 | Map every circuit: switch off one at a time, note what goes dark | ⬜ |
-| Fix the parts list to one brand, with part numbers | ⬜ |
+| Fix the parts list to one brand, with part numbers | ✅ Schneider Resi9 ([parts list](docs/parts-resi9.md)); quantities after mapping |
 | 2–3 quotes from an autoriseret elinstallatør (ask if they accept my parts) | ⬜ |
 | Installation | ⬜ |
 | Get the installer's dokumentation/verifikation | ⬜ |
+
+## Where things are
+
+- [docs/parts-resi9.md](docs/parts-resi9.md): the parts list with Schneider Resi9 references
+- [docs/photos/](docs/photos/): the board before the change
 
 ## The board today
 
@@ -57,9 +62,9 @@ The heat pump circuit (C32) and its attic sub-board stay untouched.
 | Main switch 4P | 4 |
 | SPD 3+1 | 4 |
 | ~13 RCBOs, **compact 1-module** (e.g. Hager ADA, Schneider Acti9 iDPN Vigi 1M) | 13 |
-| Stove 3P+N RCBO | 4 |
+| Stove 3P+N RCBO | 5 |
 | Heat pump C32 4P (kept) | 4 |
-| **Total** | **~29 of ~36** |
+| **Total** | **~30 of ~36** |
 
 Standard 2-module RCBOs would need ~42 modules and **won't fit**, so buy the 1-module kind, or go to a 4-row enclosure if the wall has room below or beside the board.
 
