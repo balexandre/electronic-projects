@@ -122,15 +122,35 @@ for r, row in enumerate(ROWS):
             text(x + w / 2, top + 76, extra, 10, fill="#444")
 
 # comb busbars on the top terminals
+def comb_y(r, k):
+    """y of conductor k (L1, L2, L3, N) in row r's comb busbar."""
+    return ROW_TOP[r] - 34 + k * 6
+
+def comb_feed_x(r, k):
+    """x where the feeder for conductor k drops onto row r's comb (just past its right end)."""
+    a, b = COMBS[r]
+    return pos[(r, b - 1)][0] + pos[(r, b - 1)][1] + 4 + k * 4
+
+# comb busbars: four conductors (L1, L2, L3, N) above the row; each 1P+N RCBO takes
+# its L from one phase conductor (cycling L1 -> L2 -> L3) and its N from the N conductor
 for r, (a, b) in COMBS.items():
     top = ROW_TOP[r]
     xs = pos[(r, a)][0]
     xe = pos[(r, b - 1)][0] + pos[(r, b - 1)][1]
-    add(f'<rect x="{xs + 2}" y="{top - 14}" width="{xe - xs - 4}" height="10" rx="3" fill="#d9a441" stroke="#9a6d1c"/>')
-    if r == 0:
-        text((xs + xe) / 2, top - 18, "comb busbar L1 · L2 · L3 + N", 10, fill="#7a5512")
-    else:
-        text(xs - 4, top - 6, "comb", 10, fill="#7a5512", anchor="end")
+    add(f'<rect x="{xs + 1}" y="{top - 40}" width="{xe - xs - 2}" height="30" rx="4" fill="#f6e7c4" stroke="#d9a441" stroke-width="1.5"/>')
+    for k, ph in enumerate(PHASES):
+        line([(xs + 4, comb_y(r, k)), (comb_feed_x(r, k), comb_y(r, k))], C[ph], 2.5)
+    for i in range(a, b):
+        x, w, _ = pos[(r, i)]
+        ph = PHASES[(i - a) % 3]
+        k = PHASES.index(ph)
+        lx, nx = x + w / 4, x + 3 * w / 4
+        line([(lx, comb_y(r, k)), (lx, top + 10)], C[ph], 3)
+        add(f'<circle cx="{lx}" cy="{comb_y(r, k)}" r="3" fill="{C[ph]}"/>')
+        line([(nx, comb_y(r, 3)), (nx, top + 10)], C["N"], 3)
+        add(f'<circle cx="{nx}" cy="{comb_y(r, 3)}" r="3" fill="{C["N"]}"/>')
+    label = "comb busbar: L1 · L2 · L3 · N" if r == 0 else "comb"
+    text(xs + 2, top - 44, label, 10, fill="#7a5512", anchor="start", weight="bold")
 
 mx, mw, mtop = pos[(2, 4)]   # main switch, bottom row, right
 sx, sw, stop = pos[(2, 3)]   # surge protection, left of it
@@ -142,37 +162,38 @@ for k, ph in enumerate(PHASES):
 add(f'<rect x="{mx - 6}" y="{BOARD_H + 22}" width="{mw + 12}" height="14" rx="3" fill="#ddd" stroke="#999"/>')
 text(mx + mw / 2, BOARD_H + 48, "supply in (short, from the distribution box)", 11, weight="bold", anchor="end")
 
-# main switch top -> SPD top, and -> one feeder line per phase across the gap above row 3
-gap3 = ROW_TOP[2] - 22
-comb3_end = pos[(2, 2)][0] + MOD - 6
+# main switch top -> one feeder per conductor: SPD, row 3 comb, and up the right gutter
 for k, ph in enumerate(PHASES):
     fx = mx + (k + 0.5) * mw / 4
-    yy = gap3 - k * 6
+    yy = ROW_TOP[2] - 50 - k * 6
+    gx = BOARD_W - 24 + k * 4
+    y2 = ROW_TOP[1] - 66 + k * 5
+    y1 = ROW_TOP[0] - 66 + k * 5
     line([(fx, mtop + 10), (fx, yy)], C[ph], 3)
     # SPD tap
     tx = sx + (k + 0.5) * sw / 5
     line([(tx, yy), (tx, stop + 10)], C[ph], 2)
-    # left to the row 3 comb
-    line([(comb3_end - k * 3, yy), (BOARD_W - 40 + k * 6, yy)], C[ph], 2.5)
-    line([(comb3_end - k * 3, yy), (comb3_end - k * 3, ROW_TOP[2] - 9)], C[ph], 2)
+    # row 3 comb (left) and the gutter (right) on the same line
+    c3 = comb_feed_x(2, k)
+    line([(c3, yy), (gx, yy)], C[ph], 2.5)
+    line([(c3, yy), (c3, comb_y(2, k))], C[ph], 2.5)
     # up the right gutter
-    gx = BOARD_W - 40 + k * 6
-    y2 = ROW_TOP[1] - 40 + k * 5
-    y1 = ROW_TOP[0] - 40 + k * 5
     line([(gx, yy), (gx, y1)], C[ph], 2.5)
     # row 2: stove, heat pump, comb
     stx, stw, _ = pos[(1, 0)]
     hx, hw, _ = pos[(1, 1)]
-    c2x = pos[(1, 4)][0] + MOD - 6 - k * 3
-    line([(stx + (k + 0.5) * stw / 5, y2), (gx, y2)], C[ph], 2)
-    line([(stx + (k + 0.5) * stw / 5, y2), (stx + (k + 0.5) * stw / 5, ROW_TOP[1] + 10)], C[ph], 2)
+    sxk = stx + (k + 0.5) * stw / 5
+    line([(sxk, y2), (gx, y2)], C[ph], 2)
+    line([(sxk, y2), (sxk, ROW_TOP[1] + 10)], C[ph], 2)
     if ph != "N":
-        line([(hx + (k + 0.5) * hw / 4, y2), (hx + (k + 0.5) * hw / 4, ROW_TOP[1] + 10)], C[ph], 2)
-    line([(c2x, y2), (c2x, ROW_TOP[1] - 9)], C[ph], 2)
+        hxk = hx + (k + 0.5) * hw / 4
+        line([(hxk, y2), (hxk, ROW_TOP[1] + 10)], C[ph], 2)
+    c2 = comb_feed_x(1, k)
+    line([(c2, y2), (c2, comb_y(1, k))], C[ph], 2.5)
     # row 1 comb, fed at its right end
-    c1x = pos[(0, 6)][0] + MOD - 6 - k * 3
-    line([(c1x, y1), (gx, y1)], C[ph], 2)
-    line([(c1x, y1), (c1x, ROW_TOP[0] - 9)], C[ph], 2)
+    c1 = comb_feed_x(0, k)
+    line([(c1, y1), (gx, y1)], C[ph], 2)
+    line([(c1, y1), (c1, comb_y(0, k))], C[ph], 2.5)
 
 # PE and N bars at the bottom left, below row 3's RCBOs
 by = BOARD_H - 58
@@ -186,7 +207,6 @@ line([(spe_x, stop + DEV_H - 10), (spe_x, by - 14), (X0 + 3 * MOD + 30, by - 14)
 # supply earth -> PE bar
 line([(mx - 14, BOARD_H + 22), (mx - 14, BOARD_H - 22), (X0 + 20, BOARD_H - 22), (X0 + 20, by + 14)], C["PE"], 4)
 
-text(X0 + 6 * MOD, ROW_TOP[0] + DEV_H + 52, "outgoing circuit cables run down the side gutters to the bottom", 10, fill="#555")
 
 # legend
 LX = BOARD_W + 20
@@ -219,8 +239,9 @@ for ph, name in [("L1", "L1 brown"), ("L2", "L2 black"), ("L3", "L3 grey"), ("N"
     text(LX + 40, y, name, 11, anchor="start"); y += 18
 line([(LX, y - 4), (LX + 30, y - 4)], "#666", 2.5, "5 3")
 text(LX + 40, y, "outgoing circuit cable", 11, anchor="start"); y += 18
-add(f'<rect x="{LX}" y="{y - 10}" width="30" height="8" rx="2" fill="#d9a441" stroke="#9a6d1c"/>')
-text(LX + 40, y, "comb busbar (feeds the RCBOs)", 11, anchor="start"); y += 18
+add(f'<rect x="{LX}" y="{y - 14}" width="30" height="16" rx="3" fill="#f6e7c4" stroke="#d9a441"/>')
+text(LX + 40, y, "comb busbar: one copper bar, four conductors", 11, anchor="start"); y += 16
+text(LX + 40, y, "each RCBO: L from one phase, N from N", 11, anchor="start", fill="#555"); y += 18
 add(f'<rect x="{LX}" y="{y - 11}" width="30" height="13" rx="3" fill="{C["L2"]}"/>')
 text(LX + 15, y - 1, "L2", 9, weight="bold", fill="#fff")
 text(LX + 40, y, "phase of the RCBO (comb: L1 → L2 → L3 …)", 11, anchor="start"); y += 30

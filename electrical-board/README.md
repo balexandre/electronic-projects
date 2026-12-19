@@ -136,7 +136,8 @@ The house has three phases (L1, L2, L3), each behind its own main fuse of the **
 How the plan spreads the load:
 
 - **3-phase loads balance themselves.** The stove (R9D54716), the heat pump (C32) and a future EV charger draw from all three phases.
-- **A single-phase RCBO takes its phase from where it sits.** The 3-phase comb busbar cycles **L1 → L2 → L3 → L1 …** module by module, starting at the first module the comb covers. Moving an RCBO along the rail changes its phase; the sketch shows each RCBO's phase.
+- **A single-phase RCBO takes its phase from where it sits.** The 3-phase comb busbar cycles **L1 → L2 → L3 → L1 …** module by module, starting at the first module the comb covers. Moving an RCBO along the rail changes its phase. In the sketch, each comb is drawn as its four conductors, and each RCBO has a coloured link from its phase plus a blue one from N.
+- **Don't group the RCBOs by phase** (all L1 together, then all L2 …). The comb busbar already connects every L1 position to L1, and so on, so grouping changes nothing electrically; it would only need separate single-phase busbars or loose wires. Balance comes from **which circuits** are on each phase, not from where they sit next to each other.
 - **Spread the big loads first.** Washer, dishwasher, tumble dryer and the kitchen socket circuits (kettle, microwave, coffee machine) go on **different phases**. Lights and other sockets are small or occasional and fill in around them.
 
 With the order in the sketch:
