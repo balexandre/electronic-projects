@@ -158,5 +158,3 @@ Washer and dishwasher land on different phases. Put the kitchen's socket circuit
 | SPD | 800–2,000 |
 | Main switch | 300–600 |
 | Enclosure, busbars, accessories | 1,000–2,500 |
-| Labour | 5,000–12,000 |
-| **Total** | **~11,000–23,000** |
