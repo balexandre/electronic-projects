@@ -33,11 +33,19 @@ A U-shaped cradle with a back plate that screws to the beam. The sensor slides i
 - **Air:** the front is open apart from the two 5 mm corner lips, the top and bottom are open, and each side wall has two large windows with pointed tops. The back of the sensor is the only face against plastic.
 - **Cable:** the floor is only two 5 mm ledges at the sides, so the bottom is open 42.8 × 59.8 mm: the USB-C plug fits wherever the port sits, and lifts out with the sensor. The cable leaves downwards between the side walls.
 - **Screws:** two countersunk holes on the centre line, for 4 mm wood screws (4 × 30 or longer): one in the tab above the sensor, one below the ledges. Both are clear of the sensor, so screw the empty holder on first.
-- **Printing:** PETG, upright on its bottom edge, **no supports**. Nothing hangs out flatter than 45°: the side windows have pointed 45° tops instead of flat bridges, and the two screw holes are teardrops (a 45° point at the top) with 90° countersinks. 3 walls or more.
+- **Printing: PETG, not PLA.** Under the roof in summer the air can get past 50 °C, and PLA softens at about 55–60 °C, so a PLA holder would sag. PETG holds its shape to about 70–80 °C. Print it upright on its bottom edge, **no supports**. Nothing hangs out flatter than 45°: the side windows have pointed 45° tops instead of flat bridges, and the two screw holes are teardrops (a 45° point at the top) with 90° countersinks. 3 walls or more.
 
 Parameters to change in the CAD file: `beam_w` (the beam face, 45 mm; the screw tabs are `beam_w - 4`), `clr`, `s_w`/`s_d`/`s_h` (the sensor), `side_h` (side wall height, 55 mm), `scr_d`/`cs_d` (screw hole and countersink). The bodies `SensorDummy`, `PlugDummy` and `PlugDummy2` are only for checking the fit; `FitTest` is a trimmed copy of `Holder` and follows it.
 
 Checks run on v1: no overlap between the holder and a 52 × 59 × 87 mm sensor, 0.4 mm gap on every side; two 12 × 7 mm plug blocks (either way round, near the back and near the front) clear the holder by more than 5 mm; holes 4.5 mm with a 9 mm 90° countersink at Z −9 and +95.4 (sensor from 0 to 87); thinnest wall 1.75 mm, where the countersinks are; no face flatter than 45° in the print direction (the overhang check only finds 0.2 mm² slivers at 48° where each teardrop meets its hole); it rebuilds after changing `beam_w` and `clr`.
+
+## Where to put it
+
+Which way it faces doesn't matter: indoors under a roof there's no sun on it, so north versus south makes no difference. What matters is the height and what's next to it:
+
+- Put it at the height where network gear would go, beside the walkway. Air right under the roof boards is the hottest in the attic, and the insulated floor is the coolest.
+- Keep it clear of anything that makes heat (the switch, chargers, the heat pump's sub-board), unless you want to know how warm it gets next to that thing.
+- Keep it out of any roof window's sunlight and away from draughts at the eaves.
 
 ## Home Assistant (ZHA)
 
