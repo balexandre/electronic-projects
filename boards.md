@@ -61,3 +61,25 @@ Used in: [presence-sensors](presence-sensors/)
 |---|---|---|---|
 | Pocket diameter | 8.3 mm (8.0 magnet + 0.3) | `mag_d` | presence-sensor case |
 | Pocket depth | 3.0 mm or more | — | — |
+
+## IKEA VINDSTYRKA air quality sensor
+
+Used in: [attic-sensor](attic-sensor/)
+
+| Size | Value | Parameter | Source |
+|---|---|---|---|
+| Width | 52 mm | `s_w` | IKEA spec, measure |
+| Depth (front display to back) | 59 mm | `s_d` | IKEA spec, measure |
+| Height | 87 mm | `s_h` | IKEA spec, measure |
+| USB-C plug overmold, cable | about 12 × 7 mm, 4 mm cable | — | typical cable, measure yours |
+| Back holes (4: one in each top corner, one in each bottom lug) | Ø4.5 mm, 20 mm deep | `hole_x`, `hole_zb`, `hole_sp` | depth measured; rest from photos |
+| Hole centres from the side edges | 6.7 mm (38.6 mm apart across the back) | `hole_x` | photos, ±1 mm |
+| Bottom (lug) hole centre above the body's bottom | 8.5 mm | `hole_zb` | photos, ±1 mm |
+| Top hole to bottom hole, same side | 71.6 mm | `hole_sp` | photos, ±1 mm |
+| Round feet (front) | Ø8 mm, centres 10.5 mm from the side, 9 mm from the front | `rf_d`, `rf_x`, `rf_y` | photos, ±1 mm |
+| Long feet (back) | 4 × 16 mm, centred 5.4 mm from the side, ending 3.5 mm from the back | `bf_w`, `bf_l`, `bf_x`, `bf_y` | photos, ±1 mm |
+| Foot height | about 1.5 mm | `foot_h` | estimate |
+| Bottom pocket (USB-C inside, plug from behind) | about 34 mm wide, centred, from 15 mm behind the front to the back | — | photos |
+| Notch between the back lugs | about 28 × 11 mm, centred | — | photos |
+
+USB-C is on the bottom face, in a recess, with two bumper feet and two screw-hole lugs at the bottom edge. **All the vents are on the back**: the whole back is perforated, with a denser cluster in the upper middle and a round grille lower down (the particle sensor's fan). The front (display) and the sides are plain. Keep the back in open air: don't put it against a plate or a wall. The back has four Ø4.5 mm holes, 20 mm deep: one in each top corner and one in each bottom lug. The USB-C port is on the front wall of the bottom pocket, facing back, so the plug goes in from behind and the cable drops down or leaves through the notch between the lugs. Sizes marked "photos" were scaled from photos against the 52 × 59 × 87 mm body; print a fit test before trusting them.
