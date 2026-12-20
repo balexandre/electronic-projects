@@ -15,6 +15,7 @@ All of my DIY electronics projects, one folder each. Most of them are about elec
 | [electrical-board](electrical-board/) | Modernise the 3-phase main board: breakers (RCBOs) instead of screw fuses, 30 mA type A on every circuit, main switch, surge protection. Electrical, not electronics; installed by an autoriseret elinstallatør | RCBOs, SPD, main switch | Planning: draft parts list, mapping circuits next |
 | [electricity-supplier](electricity-supplier/) | Which hourly-price electricity supplier is cheapest for our usage: a year of meter data split into spot, grid & taxes and the supplier's share | None (Home Assistant data) | Compared, deciding |
 | [cameras](cameras/) | Outside cameras from battery to wired, so they record all the time: placement drawn from the house model | UniFi Protect NVR Instant (6 × PoE), 4 × G5 Turret Ultra, 4 TB surveillance drive | Planning: placement done, deciding on the kit |
+| [attic-sensor](attic-sensor/) | Year-round attic temperature and humidity, to see if network gear can live up there; also a Zigbee router towards the garden and garage. Printed holder on a roof truss | IKEA VINDSTYRKA (ZHA), PETG print | Holder designed (v1), to print and test fit |
 
 ## Layout
 

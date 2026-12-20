@@ -61,3 +61,16 @@ Used in: [presence-sensors](presence-sensors/)
 |---|---|---|---|
 | Pocket diameter | 8.3 mm (8.0 magnet + 0.3) | `mag_d` | presence-sensor case |
 | Pocket depth | 3.0 mm or more | — | — |
+
+## IKEA VINDSTYRKA air quality sensor
+
+Used in: [attic-sensor](attic-sensor/)
+
+| Size | Value | Parameter | Source |
+|---|---|---|---|
+| Width | 52 mm | `s_w` | IKEA spec, measure |
+| Depth (front display to back) | 59 mm | `s_d` | IKEA spec, measure |
+| Height | 87 mm | `s_h` | IKEA spec, measure |
+| USB-C plug overmold, cable | about 12 × 7 mm, 4 mm cable | — | typical cable, measure yours |
+
+USB-C is on the bottom face, in a recess, with two bumper feet and two screw-hole lugs at the bottom edge. The sides and front are perforated for airflow: don't cover them.
