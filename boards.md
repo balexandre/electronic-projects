@@ -73,4 +73,4 @@ Used in: [attic-sensor](attic-sensor/)
 | Height | 87 mm | `s_h` | IKEA spec, measure |
 | USB-C plug overmold, cable | about 12 × 7 mm, 4 mm cable | — | typical cable, measure yours |
 
-USB-C is on the bottom face, in a recess, with two bumper feet and two screw-hole lugs at the bottom edge. The sides and front are perforated for airflow: don't cover them.
+USB-C is on the bottom face, in a recess, with two bumper feet and two screw-hole lugs at the bottom edge. **All the vents are on the back**: the whole back is perforated, with a denser cluster in the upper middle and a round grille lower down (the particle sensor's fan). The front (display) and the sides are plain. Keep the back in open air: don't put it against a plate or a wall. The back also has a hole in each top corner.
