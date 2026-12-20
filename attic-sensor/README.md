@@ -25,7 +25,7 @@ The holder is printed and screwed to the 95 mm face of a roof truss member, besi
 The holder only touches the sensor's **left side**; nothing on its right. A plate screws to the beam and sits against the sensor's left side (the sides have no vents). The holder has four parts:
 
 - **Arm:** a narrow arm behind the left edge carries two pegs that go 12 mm into the sensor's own back holes (the top-left corner hole and the bottom-left lug hole, both 20 mm deep).
-- **Shelf:** a 4 mm shelf under the left edge has a dimple for the left round foot and a pocket for the left long foot. When the sensor is pushed fully onto the pegs, both feet drop 0.8 mm into them: that is the click, and it stops the sensor sliding off the pegs.
+- **Shelf:** a 4 mm shelf under the left edge has a dimple for the left round foot and a pocket for the left long foot. It is 18 mm wide only at the front, around the round foot; behind it, it narrows (at 45°) to 8 mm (`rim_w`), just under the solid rim beside the sensor's hollow bottom pocket, so it never sits under the USB-C pocket. When the sensor is pushed fully onto the pegs, both feet drop 0.8 mm into them: that is the click, and it stops the sensor sliding off the pegs.
 - **Cap:** a 3 mm cap over the left edge of the top stops it tipping. It has no dimples and no bumps.
 - **Open sides:** the front, the right side, most of the top and most of the vented back (there is a 3 mm air gap behind it) stay open.
 
@@ -35,18 +35,18 @@ The source is [enclosure/vindstyrka-left-holder.solidcraft](enclosure/vindstyrka
 
 | File | Print | What it is |
 |---|---|---|
-| `left-fit-test.stl` | on the arm's back face, **print first** (about 11 cm³) | The bottom 24 mm: plate, arm, the bottom peg, the shelf with the front-foot dimple and the back-foot pocket. Push the sensor's bottom-left corner onto it to check the peg, the click and that the plug passes |
-| `left-holder.stl` | on the arm's back face, pegs pointing up, no supports | The holder, about 31 cm³ |
+| `left-fit-test.stl` | on the arm's back face, **print first** (about 9 cm³) | The bottom 24 mm: plate, arm, the bottom peg, the shelf with the front-foot dimple and the back-foot pocket. Push the sensor's bottom-left corner onto it to check the peg, the click and that the plug passes |
+| `left-holder.stl` | on the arm's back face, pegs pointing up, no supports | The holder, about 30 cm³ |
 | `vindstyrka-left-holder.step` | — | The holder for other CAD tools |
 
 - **Size:** 22.4 mm wide (out from the beam) × 66 mm (along the beam) × 95.9 mm tall. The plate is 66 mm along the beam, so it fits the 95 mm face of a 45 × 95 mm truss member with room to spare.
 - **Pegs:** Ø3.5 mm with a 0.6 mm chamfered tip, 12 mm long (`pin_d`, `pin_e`), on Ø8 mm standoffs that keep the back 3 mm from the arm (`gap_b`). The Ø4.5 holes leave 1 mm of play, which the click needs: the sensor lifts 0.8 mm while its feet ride over the shelf. Keep `pin_d` at or below 4.5 − `dim_d` − 0.2 mm, or the pegs bind while the sensor is lifted.
-- **Click:** a 0.8 mm deep dimple (`dim_d`) with 45° sides for the left round foot, and a 45°-sided pocket for the left long foot. If it is too stiff or too loose, change `dim_d`. Too shallow and it slides off; too deep and it binds on the pegs.
-- **Cable:** the shelf covers only the left 18 mm (`sh_w`) of the bottom, so the USB-C pocket, the plug and the cable are free; the cable drops straight down. The arm stops before the notch between the back lugs.
+- **Click:** a 0.8 mm deep dimple (`dim_d`) with 45° sides for the left round foot, and a pocket for the left long foot with 45° front and back slopes that runs out through the shelf's narrow edge (closing it would leave a 0.6 mm sliver). The pegs hold the sensor sideways. If it is too stiff or too loose, change `dim_d`. Too shallow and it slides off; too deep and it binds on the pegs.
+- **Cable:** behind the round foot the shelf covers only the left 8 mm of the bottom, outside the USB-C pocket (which starts about 9 mm in), so the plug and the cable are free; the cable drops straight down. The arm stops before the notch between the back lugs.
 - **Screws:** two countersunk Ø4.5 mm holes in the plate's middle, for 4 mm wood screws, 61 mm apart. Screw the empty holder on first. The holes are reached from the sensor's side.
-- **Printing: PETG**, lying on the arm's back face, so the pegs point straight up and print round. The plate, shelf and cap are then vertical walls. The plate has 8 diamond windows (all edges at 45°, to save plastic), and the screw holes have 45° teardrop tops. 3 walls or more.
+- **Printing: PETG**, lying on the arm's back face, so the pegs point straight up and print round. The plate, shelf and cap are then vertical walls. The plate has 8 diamond windows (all edges at 45°, to save plastic), and the screw holes have 45° teardrop tops. 3 walls or more. Checked face by face: the 16 window edges that face the bed, the teardrops, the countersinks, the dimple, the pocket and the shelf's narrowing slope are all exactly 45°, and nothing is flatter.
 
-Parameters to change in the CAD file: `clr` (0.4 mm, plate to sensor and top play), `pin_d`, `pin_e`, `gap_b` (air gap behind the back), `dim_d` (click depth), `sh_w` / `cap_w` (how far the shelf and cap reach under and over the sensor), the hole sizes `hole_x` / `hole_zb` / `hole_sp`, and the feet `rf_*` / `bf_*`. `SensorDummy`, `FootFront` and `FootBack` are only for checking. `FitTest` is the holder cut to its bottom 24 mm and follows it.
+Parameters to change in the CAD file: `clr` (0.4 mm, plate to sensor and top play), `pin_d`, `pin_e`, `gap_b` (air gap behind the back), `dim_d` (click depth), `sh_w` / `rim_w` / `cap_w` (how far the shelf reaches under the sensor at the front and further back, and how far the cap reaches over it), the hole sizes `hole_x` / `hole_zb` / `hole_sp`, and the feet `rf_*` / `bf_*`. `SensorDummy`, `FootFront` and `FootBack` are only for checking. `FitTest` is the holder cut to its bottom 24 mm and follows it.
 
 Checks run on the left-side peg holder:
 
@@ -55,7 +55,7 @@ Checks run on the left-side peg holder:
 | Holder vs a 52 × 59 × 87 mm sensor with its feet in the dimple and pocket | no overlap. The plate is 0.4 mm from the left side, the cap 1.2 mm above the top and the arm 3 mm behind the back. The standoffs touch the back (the stop). Each peg has 0.35 mm of radial play in its hole |
 | Sliding in (sensor lifted 0.8 mm onto the shelf) | no overlap: the pegs still fit the holes, and the cap is 0.4 mm above the top |
 | Thinnest wall | 2.56 mm, at the countersinks; nothing under 1.5 mm |
-| Overhangs at 45°, printed on the arm's back face | no faces flagged (the 4 screw bore parts the check can't measure end in the 45° teardrops) |
+| Overhangs at 45°, printed on the arm's back face | no faces flagged. At a 44° limit, 27 faces show up, all at exactly 45°: the 16 window edges, the teardrops, the countersinks, the dimple, the pocket and the shelf slope |
 | Rebuild | `gap_b` 5, `cap_w` 15, `sh_w` 20 and `clr` 0.6 rebuild with no errors and no overlap, then set back |
 
 ## Alternative: side-mount cradle
