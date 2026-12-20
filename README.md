@@ -14,6 +14,7 @@ All of my DIY electronics projects, one folder each. Most of them are about elec
 | [floor-heating](floor-heating/) | The water floor heating's rooms in Home Assistant (temperature, setpoint, heat/off, thermostat battery) through the Wavin AHC 9000 controller's RS-485 Modbus port | nic6911 ESP32 Modbus Module (ESP32-C3 + RS-485), or DIY C3 + MAX3485; ESPHome `wavinahc9000v4` + HACS integration | Planning: ESPHome config done, choosing hardware |
 | [electrical-board](electrical-board/) | Modernise the 3-phase main board: breakers (RCBOs) instead of screw fuses, 30 mA type A on every circuit, main switch, surge protection. Electrical, not electronics; installed by an autoriseret elinstallatør | RCBOs, SPD, main switch | Planning: draft parts list, mapping circuits next |
 | [electricity-supplier](electricity-supplier/) | Which hourly-price electricity supplier is cheapest for our usage: a year of meter data split into spot, grid & taxes and the supplier's share | None (Home Assistant data) | Compared, deciding |
+| [cameras](cameras/) | Outside cameras from battery to wired, so they record all the time: placement drawn from the house model | UniFi Protect NVR Instant (6 × PoE), 4 × G5 Turret Ultra, 4 TB surveillance drive | Planning: placement done, deciding on the kit |
 
 ## Layout
 
