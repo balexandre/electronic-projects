@@ -11,7 +11,6 @@ The holder is printed and screwed to the 95 mm face of a roof truss member, besi
 | Step | State |
 |---|---|
 | Idea, choose the sensor (VINDSTYRKA, already owned) | ✅ Done, Dec 2026 |
-| Back-mount holder (v1) | ❌ Retired, Dec 2026: it put the vented back against the beam |
 | Side-mount holder for the 95 mm face of a 45 × 95 mm truss beam | 🟡 Designed, back left open, to print and test fit |
 | Print the fit test, check the sensor drops in and the plug passes | ⬜ |
 | Print the holder, screw it to the beam, USB power up there | ⬜ |
@@ -55,10 +54,6 @@ Checks run on the side-mount holder:
 
 The right wall is held by the bars under the sensor and the lips, not by a back wall, so it flexes a little when the holder is empty; with the sensor in, it is firm. If it feels too loose, make the bars under the sensor taller in the CAD file.
 
-## Retired: back-mount holder (v1)
-
-The first holder screwed the sensor's **back** to the 45 mm face of the beam. That is the face with all the vents, so it would have choked the particle sensor's fan and measured warmed, trapped air. Don't print it. Its files are kept in [enclosure/v1-back-mount/](enclosure/v1-back-mount/) (CAD, STEP, `holder.stl`, `fit-test.stl`) and its previews in [docs/v1-back-mount/](docs/v1-back-mount/), only as a reference for the ledge-and-lip style.
-
 ## Where to put it
 
 Which way it faces doesn't matter: indoors under a roof there's no sun on it, so north versus south makes no difference. What matters is the height and what's next to it:
@@ -88,5 +83,4 @@ The VINDSTYRKA is an indoor device. Check the operating temperature in IKEA's ma
 | Path | What's in it |
 |---|---|
 | `enclosure/` | The holder and its fit test: `vindstyrka-side-holder.solidcraft` (CAD), `.step`, `side-holder.stl`, `side-fit-test.stl` |
-| `enclosure/v1-back-mount/` | The retired back-mount holder (don't print: it covers the vents) |
-| `docs/` | Holder previews (`side-preview*.png`); `docs/v1-back-mount/` has the retired holder's |
+| `docs/` | Holder previews (`side-preview*.png`) |
