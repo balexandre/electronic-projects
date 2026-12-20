@@ -4,20 +4,61 @@ An IKEA VINDSTYRKA in the attic, so Home Assistant has temperature and humidity 
 
 The VINDSTYRKA runs on USB power, so in ZHA it is a **Zigbee router**, not a sleepy end device. That also strengthens the Zigbee mesh in the attic and out towards the garden and the garage.
 
-The holder is printed and screwed to the 95 mm face of a roof truss member, beside the walkway, so nothing sticks out into the walkway or towards the roof. The sensor's **vents are all on its back** (two denser clusters: a small one in the upper middle and a round grille lower down), so the holder holds it by its left side and leaves the back in open air.
+The holder is printed and screwed to the 95 mm face of a roof truss member, beside the walkway, so nothing sticks out into the walkway or towards the roof. The sensor's **vents are all on its back** (two denser clusters: a small one in the upper middle and a round grille lower down), so the holder holds it by its left side and leaves the back in open air. There are two designs: the **left-side peg holder** (the one to print first: little plastic, the sensor almost as free as on a desk) and the older **side-mount cradle**.
 
 ## Status
 
 | Step | State |
 |---|---|
 | Idea, choose the sensor (VINDSTYRKA, already owned) | ✅ Done, Dec 2026 |
-| Side-mount holder for the 95 mm face of a 45 × 95 mm truss beam | 🟡 Designed, back left open, to print and test fit |
-| Print the fit test, check the sensor drops in and the plug passes | ⬜ |
+| Left-side peg holder: pegs in the sensor's own back holes, feet click into the shelf | 🟡 Designed from photo measurements, to print and test fit |
+| Side-mount cradle (alternative) | 🟡 Designed, back left open, to print and test fit |
+| Print `left-fit-test.stl`, check the pegs, the click and the plug | ⬜ |
 | Print the holder, screw it to the beam, USB power up there | ⬜ |
 | Pair in ZHA, area Attic | ⬜ |
 | A summer of data: max temperature vs the gear's ratings | ⬜ |
 
-## Holder (side mount)
+## Holder (left-side peg holder)
+
+![Left-side peg holder: plate, pegs on the back arm, shelf with the foot dimple](docs/left-preview.png) ![With the sensor (grey box)](docs/left-preview-with-sensor.png)
+
+The holder only touches the sensor's **left side**; nothing on its right. A plate screws to the beam and sits against the sensor's left side (the sides have no vents). The holder has four parts:
+
+- **Arm:** a narrow arm behind the left edge carries two pegs that go 12 mm into the sensor's own back holes (the top-left corner hole and the bottom-left lug hole, both 20 mm deep).
+- **Shelf:** a 4 mm shelf under the left edge has a dimple for the left round foot and a pocket for the left long foot. When the sensor is pushed fully onto the pegs, both feet drop 0.8 mm into them: that is the click, and it stops the sensor sliding off the pegs.
+- **Cap:** a 3 mm cap over the left edge of the top stops it tipping. It has no dimples and no bumps.
+- **Open sides:** the front, the right side, most of the top and most of the vented back (there is a 3 mm air gap behind it) stay open.
+
+To put the sensor in, slide it in from the front along the shelf, back first, onto the pegs, until the feet click down. To take it out, lift the front a little so the feet leave the dimples, and pull it forward off the pegs.
+
+The source is [enclosure/vindstyrka-left-holder.solidcraft](enclosure/vindstyrka-left-holder.solidcraft) (parametric, SolidCraft). The hole, foot and pocket positions in [boards.md](../boards.md) were **scaled from photos** (±1 mm), so print the fit test first.
+
+| File | Print | What it is |
+|---|---|---|
+| `left-fit-test.stl` | on the arm's back face, **print first** (about 11 cm³) | The bottom 24 mm: plate, arm, the bottom peg, the shelf with the front-foot dimple and the back-foot pocket. Push the sensor's bottom-left corner onto it to check the peg, the click and that the plug passes |
+| `left-holder.stl` | on the arm's back face, pegs pointing up, no supports | The holder, about 31 cm³ |
+| `vindstyrka-left-holder.step` | — | The holder for other CAD tools |
+
+- **Size:** 22.4 mm wide (out from the beam) × 66 mm (along the beam) × 95.9 mm tall. The plate is 66 mm along the beam, so it fits the 95 mm face of a 45 × 95 mm truss member with room to spare.
+- **Pegs:** Ø3.5 mm with a 0.6 mm chamfered tip, 12 mm long (`pin_d`, `pin_e`), on Ø8 mm standoffs that keep the back 3 mm from the arm (`gap_b`). The Ø4.5 holes leave 1 mm of play, which the click needs: the sensor lifts 0.8 mm while its feet ride over the shelf. Keep `pin_d` at or below 4.5 − `dim_d` − 0.2 mm, or the pegs bind while the sensor is lifted.
+- **Click:** a 0.8 mm deep dimple (`dim_d`) with 45° sides for the left round foot, and a 45°-sided pocket for the left long foot. If it is too stiff or too loose, change `dim_d`. Too shallow and it slides off; too deep and it binds on the pegs.
+- **Cable:** the shelf covers only the left 18 mm (`sh_w`) of the bottom, so the USB-C pocket, the plug and the cable are free; the cable drops straight down. The arm stops before the notch between the back lugs.
+- **Screws:** two countersunk Ø4.5 mm holes in the plate's middle, for 4 mm wood screws, 61 mm apart. Screw the empty holder on first. The holes are reached from the sensor's side.
+- **Printing: PETG**, lying on the arm's back face, so the pegs point straight up and print round. The plate, shelf and cap are then vertical walls. The plate has 8 diamond windows (all edges at 45°, to save plastic), and the screw holes have 45° teardrop tops. 3 walls or more.
+
+Parameters to change in the CAD file: `clr` (0.4 mm, plate to sensor and top play), `pin_d`, `pin_e`, `gap_b` (air gap behind the back), `dim_d` (click depth), `sh_w` / `cap_w` (how far the shelf and cap reach under and over the sensor), the hole sizes `hole_x` / `hole_zb` / `hole_sp`, and the feet `rf_*` / `bf_*`. `SensorDummy`, `FootFront` and `FootBack` are only for checking. `FitTest` is the holder cut to its bottom 24 mm and follows it.
+
+Checks run on the left-side peg holder:
+
+| Check | Result |
+|---|---|
+| Holder vs a 52 × 59 × 87 mm sensor with its feet in the dimple and pocket | no overlap. The plate is 0.4 mm from the left side, the cap 1.2 mm above the top and the arm 3 mm behind the back. The standoffs touch the back (the stop). Each peg has 0.35 mm of radial play in its hole |
+| Sliding in (sensor lifted 0.8 mm onto the shelf) | no overlap: the pegs still fit the holes, and the cap is 0.4 mm above the top |
+| Thinnest wall | 2.56 mm, at the countersinks; nothing under 1.5 mm |
+| Overhangs at 45°, printed on the arm's back face | no faces flagged (the 4 screw bore parts the check can't measure end in the 45° teardrops) |
+| Rebuild | `gap_b` 5, `cap_w` 15, `sh_w` 20 and `clr` 0.6 rebuild with no errors and no overlap, then set back |
+
+## Alternative: side-mount cradle
 
 ![Side-mount holder, plate on the left](docs/side-preview.png) ![With the sensor (grey box)](docs/side-preview-with-sensor.png)
 
@@ -82,5 +123,5 @@ The VINDSTYRKA is an indoor device. Check the operating temperature in IKEA's ma
 
 | Path | What's in it |
 |---|---|
-| `enclosure/` | The holder and its fit test: `vindstyrka-side-holder.solidcraft` (CAD), `.step`, `side-holder.stl`, `side-fit-test.stl` |
-| `docs/` | Holder previews (`side-preview*.png`) |
+| `enclosure/` | Left-side peg holder: `vindstyrka-left-holder.solidcraft` (CAD), `.step`, `left-holder.stl`, `left-fit-test.stl`. Side-mount cradle: `vindstyrka-side-holder.solidcraft`, `.step`, `side-holder.stl`, `side-fit-test.stl` |
+| `docs/` | Previews (`left-preview*.png`, `side-preview*.png`) |
