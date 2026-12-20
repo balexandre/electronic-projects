@@ -25,7 +25,7 @@ The holder is printed and screwed to the 95 mm face of a roof truss member, besi
 The holder only touches the sensor's **left side**; nothing on its right. A plate screws to the beam and sits against the sensor's left side (the sides have no vents). The holder has four parts:
 
 - **Arm:** a narrow arm behind the left edge carries two pegs that go 12 mm into the sensor's own back holes (the top-left corner hole and the bottom-left lug hole, both 20 mm deep).
-- **Shelf:** a 4 mm shelf under the left edge has a dimple for the left round foot and a pocket for the left long foot. It is 18 mm wide only at the front, around the round foot; behind it, it narrows (at 45°) to 8 mm (`rim_w`), just under the solid rim beside the sensor's hollow bottom pocket, so it never sits under the USB-C pocket. When the sensor is pushed fully onto the pegs, both feet drop 0.8 mm into them: that is the click, and it stops the sensor sliding off the pegs.
+- **Shelf:** a 4 mm shelf under the left edge has a dimple for the left round foot and a pocket for the left long foot. It is 18 mm wide only at the front, around the round foot; behind it, it narrows (at 45°) to 8 mm (`rim_w`), just under the solid rim beside the sensor's hollow bottom pocket, so it never sits under the USB-C pocket. At the back it widens again at 45° to the arm's full width, so the arm's bottom corner is closed. When the sensor is pushed fully onto the pegs, both feet drop 0.8 mm into them: that is the click, and it stops the sensor sliding off the pegs.
 - **Cap:** a 3 mm cap over the left edge of the top stops it tipping. It has no dimples and no bumps.
 - **Open sides:** the front, the right side, most of the top and most of the vented back (there is a 3 mm air gap behind it) stay open.
 
