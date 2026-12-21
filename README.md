@@ -17,6 +17,10 @@ All of my DIY electronics projects, one folder each. Most of them are about elec
 | [cameras](cameras/) | Outside cameras from battery to wired, so they record all the time: placement drawn from the house model | UniFi Protect NVR Instant (6 × PoE), 4 × G5 Turret Ultra, 4 TB surveillance drive | Planning: placement done, deciding on the kit |
 | [attic-sensor](attic-sensor/) | Year-round attic temperature and humidity, to see if network gear can live up there; also a Zigbee router towards the garden and garage. Printed holder on a roof truss that holds the sensor by its left side on pegs in its own holes, vented back left open | IKEA VINDSTYRKA (ZHA), PETG print | Holder designed, to print and test fit |
 
+## Learn
+
+[learn/](learn/) is a small web page to look things up: which ESP32 to use when, 24 sensors with wiring and ESPHome config, a tool that checks which sensors fit together, pinouts and size drawings, case parts, and ideas for the house, garage and garden. Open `learn/index.html` in a browser; it needs no build step.
+
 ## Layout
 
 Each project folder follows the same pattern:

@@ -7,7 +7,7 @@ Shared stock for all projects: what's bought, what it's for, and what to check w
 | Item | Qty | For | Notes |
 |---|---|---|---|
 | frient Electricity Meter Interface 2 LED (EMIZB-141) | 1 | [meter-led-reader](meter-led-reader/) | Replaces the DIY build. Put 2× lithium AA (Energizer L91) in it, not alkaline. |
-| Waveshare ESP32-C6 dev board (ESP32-C6-WROOM-1-N8), 2-pack | as ordered | spare / Zigbee experiments; [ebus-adapter](ebus-adapter/) only for the perfboard alternative | Has Wi-Fi 6 and a Zigbee/Thread radio, and a PCB antenna. A USB-powered C6 can act as a Zigbee router. |
+| Waveshare ESP32-C6 dev board (ESP32-C6-WROOM-1-N8), 2-pack | as ordered | spare / Zigbee experiments; [ebus-adapter](ebus-adapter/) only for the perfboard alternative | Has Wi-Fi 6 and a Zigbee/Thread radio, and a PCB antenna. A USB-powered C6 can act as a Zigbee router, but ESPHome warns against that with Wi-Fi on, and reports the H2 as more reliable for Zigbee. |
 | ESP32-C3 Super Mini | 6 | [presence-sensors](presence-sensors/) (one per room), 1 for [water-meter-reader](water-meter-reader/) | Wi-Fi/BLE only, no Zigbee. Many batches have a weak antenna: set `output_power: 8.5dB` in ESPHome if Wi-Fi drops. |
 | MX1.25 2-pin plug + socket, 150 mm wires | 20 sets | [kitchen-display](kitchen-display/) battery, spares | Solder by the `+` on the board, not by wire colour. |
 | LiPo 103450 "3000 mAh", PCM, 1.25 mm plug | 2 | kitchen-display (alternative cells) | Probably about 2000 mAh in practice. Check the plug polarity before connecting. |
@@ -16,6 +16,7 @@ Shared stock for all projects: what's bought, what it's for, and what to check w
 | ruthex M2 heat-set inserts RX-M2x4 | 70 | all printed cases | Needs M2 screws (not on the order). |
 | BH1750 (GY-302) light sensor | 6 | presence-sensors (one per room), kitchen-display | I2C, 0x23 or 0x5C. Kitchen display and presence sensors share the 6, so buy more if both need them. |
 | LD2410C 24 GHz presence sensor | as ordered | presence-sensors (one per room), kitchen-display (on the dock) | Needs 5 V and draws about 80 mA, so mains/USB only. **Buy more:** one per room. |
+| AS5600 magnetic encoder board | as ordered | spare: knob, wind vane, gate angle (see [learn](learn/)) | I2C, fixed address 0x36, so one per board. Needs a diametric magnet. |
 
 ## Already had
 
