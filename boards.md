@@ -61,7 +61,7 @@ Used in: [presence-sensors](presence-sensors/)
 | Height with the header pins | 11 mm | `rad_z` | seller drawing |
 | Header | 5 pins, 2.54 mm, along the **22 mm** side, on the component side | — | seller drawing |
 
-Pin order: TX, RX, OUT, GND, VCC. The presence-sensor case v1 has the header drawn along the 16 mm side, so check it against a real board before printing.
+Pin order: TX, RX, OUT, GND, VCC. In the presence-sensor case the header side goes next to the ESP.
 
 ## GY-302 (BH1750) light sensor
 
@@ -74,7 +74,7 @@ Used in: [presence-sensors](presence-sensors/)
 | Mounting holes | Ø about 3.2 mm, 9 mm apart, 2.5 mm from the end | `lux_hole_d`, `lux_hole_sp` | seller drawing, scaled, ±0.5 mm |
 | Pins | 5, 2.54 mm pitch, at the other end | — | standard |
 
-The chip is about 2.2 mm off the board's centre, towards the holes. The `LuxWindow` in the presence-sensor case v1 assumes the centre: check before printing `case-lux.stl`.
+The chip is about 2.2 mm off the board's centre, towards the holes. The `LuxWindow` in the presence-sensor case (v1.1) follows `lux_chip_y`.
 
 ## AS5600 magnetic encoder board
 

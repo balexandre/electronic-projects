@@ -13,7 +13,7 @@ Unlike the PIR motion sensors (Hue and similar), the **24 GHz mmWave radar sees 
 | First sensor on the desk (breadboard + ESPHome) | ⬜ |
 | Tune the radar in one room (gates, timeout) | ⬜ |
 | Light automation in HA | ⬜ |
-| Printed case + mount | 🟡 Designed (v1), to print and test fit |
+| Printed case + mount | 🟡 Designed (v1.1), to print and test fit |
 | Roll out to more rooms | ⬜ |
 
 ## Per sensor
@@ -70,9 +70,9 @@ Assembly:
 1. Print the fit test and push a socket into each hole. Use the size that clicks in without wobbling; if it isn't the middle one, change `usb_w`/`usb_d` in the CAD file and re-export the case.
 2. Flash ESPHome over the board's own USB-C before it goes into the case; later updates go over Wi-Fi. Don't power it from both USB-C ports at once.
 3. ESP: no header pins, solder the wires to the pads. It lies flat side to the front (components towards the lid) in its pocket.
-4. Radar: the plain antenna side (no components) against the front wall, the header at the bottom with its pins pointing at the lid. Solder the wires low on the pins: there is no room for Dupont plugs. A dab of hot glue on two corners holds each board.
+4. Radar: the plain antenna side (no components) against the front wall, the header (it runs along the long side) next to the ESP, with its pins pointing at the lid. Solder the wires low on the pins: there is no room for Dupont plugs. A dab of hot glue on two corners holds each board.
 5. USB-C socket: clip it in from outside, shorten the wires to about 5 cm, red to `5V`, black to `GND`. The radar's VCC and GND go to the same pads.
-6. BH1750 (lux version): no header pins either. Components facing the front, resting on the two ribs, the chip behind the window; the wires leave through the notch in the divider. Before printing, check that the chip on your GY-302 is near the board's centre, where the window is (`LuxWindow` in the CAD).
+6. BH1750 (lux version): no header pins either. Components facing the front, resting on the two ribs, the end with the two holes against the centre divider and the wire end against the stop on the outer wall. That puts the chip behind the window. Keep the solder flat on the component side, it sits close to a rib. The wires leave through the notch in the divider. The chip position is scaled from the seller's drawing (±0.5 mm): measure yours, and if it isn't 7.1 mm from the hole end, change `lux_chip_y` in the CAD and re-export.
 7. Magnets: glue them (CA) into the lid pockets and the plate or wedge pockets. Check the polarity first, so lid and plate attract.
 8. Snap the lid in. The notch in the bottom edge is for a small screwdriver to open it.
 
@@ -143,4 +143,4 @@ Read the illuminance with the light still **off**, otherwise the light it switch
 | `enclosure/` | Case, lid, wall plate, corner wedge, USB-C fit test: CAD, STEP and STL |
 | `docs/` | Case previews |
 
-Before printing: the sellers' drawings show two differences from case v1 (see [boards.md](../boards.md)). The radar's header runs along its long side, and the BH1750's chip sits about 2.2 mm off centre.
+Case v1.1 moved the light window over the BH1750's chip and added a stop that holds that board in place. Don't print `case-lux.stl` from v1: its window is about 3 mm off.
