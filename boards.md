@@ -15,9 +15,11 @@ Used in: [presence-sensors](presence-sensors/), [water-meter-reader](water-meter
 | PCB thickness | 1.0 mm | `esp_t` | estimate, measure |
 | Pin row spacing (centre to centre) | 15.24 mm (600 mil) | — | seller drawing |
 | Pin pitch | 2.54 mm, 8 pins per side | — | standard |
-| USB-C receptacle | about 9.0 × 3.3 mm, on the top side, sticks out about 0.5 mm past the board edge | `usbr_w`, `usbr_h` | typical, measure |
+| USB-C receptacle | about 9.0 × 3.3 mm, on the top side | `usbr_w`, `usbr_h` | typical, measure |
+| USB-C sticks out past the board edge | 1.4–1.9 mm (was listed as 0.5 mm) | `usbr_out` | seller drawing, scaled; measure |
+| First pin row to the USB-C edge | 1.6 mm | — | seller drawing, scaled |
 
-Top side, USB-C up: left column 5V, G, 3.3, 4, 3, 2, 1, 0; right column 5, 6, 7, 8, 9, 10, 20, 21. The chip antenna is on the end opposite the USB-C: keep it clear of metal and wires. BOOT and RST buttons are next to the USB-C, and the blue LED is on GPIO8.
+Top side (components), USB-C up: left column 5, 6, 7, 8, 9, 10, 20, 21; right column 5V, G, 3.3, 4, 3, 2, 1, 0. Seen from the underside the columns swap (this file had them swapped until Dec 2026). The chip antenna is on the end opposite the USB-C: keep it clear of metal and wires. BOOT and RST buttons are next to the USB-C, and the blue LED is on GPIO8.
 
 ## CC1101 module with SMA socket (blue board, 2×4 header)
 
@@ -41,6 +43,9 @@ Used in: [presence-sensors](presence-sensors/)
 
 | Size | Value | Parameter | Source |
 |---|---|---|---|
+| Front plate | 15.5 × 9 mm | `usb_fl_w`, `usb_fl_h` | seller drawing |
+| Total depth, front plate included | 11 mm | `usb_z` | seller drawing |
+| Wires | 105 mm, red +5 V, black GND | — | seller drawing |
 | Panel cutout | 12.4 × 6.4 mm (the middle size of the presence-sensor fit test) | `usb_w`, `usb_d` | fit test, to confirm |
 
 The same 12.4 × 6.4 mm recess fits the plug end of a normal USB-C cable, so the water-meter case uses it as the recess around the ESP's own port.
@@ -52,6 +57,35 @@ Used in: [presence-sensors](presence-sensors/)
 | Size | Value | Parameter | Source |
 |---|---|---|---|
 | Board | 16 × 22 mm | `rad_w`, `rad_h` | datasheet |
+| PCB thickness | 1 mm | `rad_t` | seller drawing |
+| Height with the header pins | 11 mm | `rad_z` | seller drawing |
+| Header | 5 pins, 2.54 mm, along the **22 mm** side, on the component side | — | seller drawing |
+
+Pin order: TX, RX, OUT, GND, VCC. The presence-sensor case v1 has the header drawn along the 16 mm side, so check it against a real board before printing.
+
+## GY-302 (BH1750) light sensor
+
+Used in: [presence-sensors](presence-sensors/)
+
+| Size | Value | Parameter | Source |
+|---|---|---|---|
+| Board | 13.9 × 18.5 mm | `lux_w`, `lux_h` | seller drawing |
+| Light chip centre | centred across, 7.1 mm from the hole end | `lux_chip_y` | seller drawing, scaled, ±0.5 mm |
+| Mounting holes | Ø about 3.2 mm, 9 mm apart, 2.5 mm from the end | `lux_hole_d`, `lux_hole_sp` | seller drawing, scaled, ±0.5 mm |
+| Pins | 5, 2.54 mm pitch, at the other end | — | standard |
+
+The chip is about 2.2 mm off the board's centre, towards the holes. The `LuxWindow` in the presence-sensor case v1 assumes the centre: check before printing `case-lux.stl`.
+
+## AS5600 magnetic encoder board
+
+| Size | Value | Parameter | Source |
+|---|---|---|---|
+| Board | 23 × 23 mm | `mag_enc_w` | seller drawing |
+| Mounting hole spacing | 17 × 17 mm (3 mm from the edges) | `mag_enc_sp` | seller drawing |
+| Mounting hole diameter | about 3.5–4 mm | `mag_enc_d` | seller drawing, scaled; measure |
+| Chip | in the board's centre | — | seller drawing |
+
+One side has DIR, SCL, SDA, GPO; the opposite side VCC, OUT, GND. The magnet must be diametrically magnetised: the N52 discs below don't work.
 
 ## N52 magnet 8 × 3 mm
 

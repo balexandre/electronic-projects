@@ -142,3 +142,5 @@ Read the illuminance with the light still **off**, otherwise the light it switch
 | `firmware/` | ESPHome configs |
 | `enclosure/` | Case, lid, wall plate, corner wedge, USB-C fit test: CAD, STEP and STL |
 | `docs/` | Case previews |
+
+Before printing: the sellers' drawings show two differences from case v1 (see [boards.md](../boards.md)). The radar's header runs along its long side, and the BH1750's chip sits about 2.2 mm off centre.
