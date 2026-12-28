@@ -30,6 +30,10 @@ About €7 per sensor plus a charger.
 
 ## Wiring
 
+![Both sensors on one ESP32-C3, sharing the G pin](docs/wiring.svg)
+
+The same wires, one sensor at a time:
+
 ![Step 1: the five radar wires](docs/wiring-radar.svg)
 
 ![Step 2: the four light sensor wires](docs/wiring-light.svg)
@@ -45,7 +49,7 @@ Do it with the USB cable unplugged, and tick off one wire at a time:
 | 5 green | `20` | radar `TX` | Radar talks to the ESP. `TX` always goes to the other side's receiving pin |
 | 6 orange | `3.3` | BH1750 `VCC` | Light sensor power. 3.3 V, **not** 5V |
 | 7 black | `G` | BH1750 `GND` | Ground, the same ESP pin as wire 2 |
-| 8 blue | `7` | BH1750 `SCL` | I²C clock |
+| 8 teal | `7` | BH1750 `SCL` | I²C clock |
 | 9 purple | `6` | BH1750 `SDA` | I²C data |
 
 BH1750 `ADDR` stays empty (address 0x23). ESP pin `3` means GPIO3 and is not the `3.3` power pin. If you look at the ESP from underneath to solder, its left and right pin rows swap.

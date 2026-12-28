@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws wiring-radar.svg and wiring-light.svg. Pins must match ../firmware/presence-sensor.yaml."""
+"""Draws wiring.svg (both sensors), wiring-radar.svg and wiring-light.svg. Pins must match ../firmware/presence-sensor.yaml."""
 from pathlib import Path
 
 W, H = 900, 600
@@ -9,7 +9,7 @@ EX, EY, EW, EH = 190, 100, 210, 370                       # ESP board
 PY = lambda i: EY + 34 + i * 43                           # pin row -> y
 LX, RX = EX + 16, EX + EW - 16
 SX, SW, SP = 640, 200, 62                                 # sensor board, pin spacing
-RED, ORG, BLK, YEL, GRN, BLU, PUR = '#d62828', '#e8710a', '#222222', '#c99700', '#1b8a3a', '#1769d1', '#8e3bbd'
+RED, ORG, BLK, YEL, GRN, BLU, PUR, TEAL = '#d62828', '#e8710a', '#222222', '#c99700', '#1b8a3a', '#1769d1', '#8e3bbd', '#0a8f8f'
 o = []
 
 
@@ -91,7 +91,70 @@ draw('wiring-radar.svg', 'Step 1: the radar, 5 wires', 'LD2410C', 'radar', ['VCC
       'go by the names printed on your board, not by their position in this picture.'],
      {'21': (140, 492, 560), '20': (115, 518, 585)})
 draw('wiring-light.svg', 'Step 2: the light sensor, 4 wires', 'BH1750', 'GY-302, light', ['VCC', 'GND', 'SCL', 'SDA', 'ADDR'],
-     [(6, '3.3', 'VCC', ORG), (7, 'G', 'GND', BLK), (8, '7', 'SCL', BLU), (9, '6', 'SDA', PUR)],
+     [(6, '3.3', 'VCC', ORG), (7, 'G', 'GND', BLK), (8, '7', 'SCL', TEAL), (9, '6', 'SDA', PUR)],
      ['ESP seen from above: chip side up, USB-C at the top. VCC goes to 3.3 here, not to 5V.',
       'The ESP has only one G pin, so both black wires (2 and 7) join there.'],
      {'7': (140, 492, 560), '6': (115, 518, 585)}, ghost='wire 2, to the radar’s GND')
+
+
+def draw_all(file):
+    """Both sensors on one ESP: light sensor on the left, radar on the right, one shared G pin."""
+    o.clear()
+    w, h, ex, ey = 1150, 700, 450, 190
+    py = lambda i: ey + 34 + i * 43
+    lx, rx = ex + 16, ex + EW - 16
+    li, ra = 214, 936                                     # pad x of the light sensor and the radar
+    title = 'Both sensors on one ESP32-C3'
+    o.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="{title}">')
+    rect(0, 0, w, h, '#ffffff', 14)
+    text(30, 42, title, 24, weight=700)
+    rect(ex, ey, EW, EH, '#1d2733', 8)
+    rect(ex + 65, ey - 16, 80, 62, '#b9c0c8', 7)
+    text(ex + 105, ey + 21, 'USB-C', 15, '#1c2430', 'middle', 700)
+    text(ex + 105, ey + 195, 'ESP32-C3', 16, '#dfe6ee', 'middle', 700)
+    text(ex + 105, ey + 215, 'Super Mini', 14, '#dfe6ee', 'middle')
+    rect(ex + 70, ey + EH - 28, 70, 18, '#e9d9a8', 3)
+    text(ex + 105, ey + EH - 14, 'antenna', 12, '#1c2430', 'middle')
+    light = {'VCC': 181, 'GND': 224, 'SDA': 267, 'SCL': 310, 'ADDR': 353}
+    radar = {'VCC': 224, 'GND': 267, 'OUT': 310, 'RX': 353, 'TX': 396}
+    rect(40, 147, 190, 240, '#174a8c', 8)
+    text(54, 262, 'BH1750', 19, '#ffffff', weight=700)
+    text(54, 283, 'light sensor', 14, '#cfe0f7')
+    rect(920, 190, 190, 240, '#174a8c', 8)
+    text(1098, 306, 'LD2410C', 19, '#ffffff', 'end', 700)
+    text(1098, 327, 'radar', 14, '#cfe0f7', 'end')
+    # wires, the ones on top last
+    wire(f'M{rx} {py(2)}H775V100H300V{light["VCC"]}H{li}', ORG)
+    wire(f'M735 {py(1)}V130H335V{light["GND"]}H{li}', BLK)
+    wire(f'M{rx} {py(0)}H{ra}', RED)
+    wire(f'M{rx} {py(1)}H{ra}', BLK)
+    o.append(f'<circle cx="735" cy="{py(1)}" r="8" fill="{BLK}"/>')
+    wire(f'M{rx} {py(4)}H808V{radar["OUT"]}H{ra}', YEL)
+    wire(f'M{lx} {py(7)}H395V585H835V{radar["RX"]}H{ra}', BLU)
+    wire(f'M{lx} {py(6)}H370V611H860V{radar["TX"]}H{ra}', GRN)
+    wire(f'M{lx} {py(1)}H{li}', PUR)
+    wire(f'M{lx} {py(2)}H{li}', TEAL)
+    for x, y, n, c in [(692, py(0), 1, RED), (892, 224, 1, RED), (692, py(1), '2+7', BLK), (892, 267, 2, BLK), (692, py(4), 3, YEL), (892, 310, 3, YEL),
+                       (424, py(7), 4, BLU), (892, 353, 4, BLU), (424, py(6), 5, GRN), (892, 396, 5, GRN), (692, py(2), 6, ORG), (258, 181, 6, ORG),
+                       (258, 224, 7, BLK), (424, py(2), 8, TEAL), (258, 310, 8, TEAL), (424, py(1), 9, PUR), (258, 267, 9, PUR)]:
+        if n == '2+7':
+            rect(x - 21, y - 13, 42, 26, c, 13, 'stroke="#fff" stroke-width="2"')
+            text(x, y + 5.5, n, 15, '#fff', 'middle', 700)
+        else:
+            badge(x, y, n, c)
+    used_l = {'6': PUR, '7': TEAL, '20': GRN, '21': BLU}
+    used_r = {'5V': RED, 'G': BLK, '3.3': ORG, '3': YEL}
+    for i, p in enumerate(L): pin(lx, py(i), p, used_l.get(p), 'l')
+    for i, p in enumerate(R): pin(rx, py(i), p, used_r.get(p), 'r')
+    for (p, y), c in zip(light.items(), [ORG, BLK, PUR, TEAL, None]): pin(li, y, p, c, 'r')
+    text(143, 359, '(leave empty)', 13, '#8fb0dc', 'end')
+    for (p, y), c in zip(radar.items(), [RED, BLK, YEL, BLU, GRN]): pin(ra, y, p, c, 'l')
+    text(795, 118, 'The black dot is a join: GND from', 15, '#4a5665')
+    text(795, 138, 'both sensors ends on the one G pin.', 15, '#4a5665')
+    text(30, 654, 'ESP seen from above: chip side up, USB-C at the top. Wires that cross without a black dot do not touch.', 15, '#4a5665')
+    text(30, 676, 'Sensor pins are drawn in wiring order: go by the names printed on your boards.', 15, '#4a5665')
+    o.append('</svg>')
+    (Path(__file__).parent / file).write_text('\n'.join(o) + '\n')
+
+
+draw_all('wiring.svg')
