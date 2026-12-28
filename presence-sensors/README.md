@@ -10,7 +10,7 @@ Unlike the PIR motion sensors (Hue and similar), the **24 GHz mmWave radar sees 
 |---|---|
 | Idea and design | ✅ Done, Dec 2026 |
 | Parts | ✅ On hand for the first sensors: ESP32-C3 Super Mini, BH1750 and LD2410C. Buy more LD2410C (one per room). |
-| First sensor on the desk (breadboard + ESPHome) | ⬜ |
+| First sensor on the desk (breadboard + ESPHome) | ✅ Radar and light sensor reading in HA, Dec 2026 |
 | Tune the radar in one room (gates, timeout) | ⬜ |
 | Light automation in HA | ⬜ |
 | Printed case + mount | 🟡 Designed (v1.1), to print and test fit |
