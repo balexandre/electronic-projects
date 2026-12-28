@@ -50,7 +50,25 @@ Do it with the USB cable unplugged, and tick off one wire at a time:
 
 BH1750 `ADDR` stays empty (address 0x23). ESP pin `3` means GPIO3 and is not the `3.3` power pin. If you look at the ESP from underneath to solder, its left and right pin rows swap.
 
-The pictures come from `docs/gen_wiring.py`: change the pins there and in the firmware together.
+The same wiring as text:
+
+```
+ESP32-C3 Super Mini          LD2410C (5-pin, 2.54 mm)
+  5V   ───────────────────── VCC   (needs 5 V, from USB)
+  GND  ───────────────────── GND
+  GPIO20 (RX) ◄───────────── TX
+  GPIO21 (TX) ─────────────► RX
+  GPIO3  ◄────────────────── OUT   (high = presence)
+
+ESP32-C3 Super Mini          BH1750 (GY-302)
+  3V3  ───────────────────── VCC
+  GND  ───────────────────── GND
+  GPIO6 ──────────────────── SDA
+  GPIO7 ──────────────────── SCL
+                             ADDR not connected (address 0x23)
+```
+
+The pictures come from `docs/gen_wiring.py`: change the pins there, in the text above and in the firmware together.
 
 Pins to avoid on the C3 Super Mini: GPIO2, GPIO8 and GPIO9 are boot strapping pins (GPIO8 also drives the blue LED and GPIO9 is the BOOT button). Logs go over the native USB port, so GPIO20/21 are free for the radar.
 
