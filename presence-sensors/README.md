@@ -9,7 +9,7 @@ Unlike the PIR motion sensors (Hue and similar), the **24 GHz mmWave radar sees 
 | Step | State |
 |---|---|
 | Idea and design | ✅ Done, Dec 2026 |
-| Parts | 🟡 6× ESP32-C3 Super Mini, 6× BH1750 and LD2410C ordered. Buy more LD2410C (one per room). |
+| Parts | ✅ On hand for the first sensors: ESP32-C3 Super Mini, BH1750 and LD2410C. Buy more LD2410C (one per room). |
 | First sensor on the desk (breadboard + ESPHome) | ⬜ |
 | Tune the radar in one room (gates, timeout) | ⬜ |
 | Light automation in HA | ⬜ |
@@ -30,21 +30,27 @@ About €7 per sensor plus a charger.
 
 ## Wiring
 
-```
-ESP32-C3 Super Mini          LD2410C (5-pin, 2.54 mm)
-  5V   ───────────────────── VCC   (needs 5 V, from USB)
-  GND  ───────────────────── GND
-  GPIO20 (RX) ◄───────────── TX
-  GPIO21 (TX) ─────────────► RX
-  GPIO3  ◄────────────────── OUT   (high = presence)
+![Step 1: the five radar wires](docs/wiring-radar.svg)
 
-ESP32-C3 Super Mini          BH1750 (GY-302)
-  3V3  ───────────────────── VCC
-  GND  ───────────────────── GND
-  GPIO6 ──────────────────── SDA
-  GPIO7 ──────────────────── SCL
-                             ADDR not connected (address 0x23)
-```
+![Step 2: the four light sensor wires](docs/wiring-light.svg)
+
+Do it with the USB cable unplugged, and tick off one wire at a time:
+
+| Wire | ESP pin | goes to | What it does |
+|---|---|---|---|
+| 1 red | `5V` | radar `VCC` | Radar power. Needs 5 V, not 3.3 |
+| 2 black | `G` | radar `GND` | Ground |
+| 3 yellow | `3` | radar `OUT` | High = someone is there. A backup signal: the sensor works without it |
+| 4 blue | `21` | radar `RX` | ESP talks to the radar |
+| 5 green | `20` | radar `TX` | Radar talks to the ESP. `TX` always goes to the other side's receiving pin |
+| 6 orange | `3.3` | BH1750 `VCC` | Light sensor power. 3.3 V, **not** 5V |
+| 7 black | `G` | BH1750 `GND` | Ground, the same ESP pin as wire 2 |
+| 8 blue | `7` | BH1750 `SCL` | I²C clock |
+| 9 purple | `6` | BH1750 `SDA` | I²C data |
+
+BH1750 `ADDR` stays empty (address 0x23). ESP pin `3` means GPIO3 and is not the `3.3` power pin. If you look at the ESP from underneath to solder, its left and right pin rows swap.
+
+The pictures come from `docs/gen_wiring.py`: change the pins there and in the firmware together.
 
 Pins to avoid on the C3 Super Mini: GPIO2, GPIO8 and GPIO9 are boot strapping pins (GPIO8 also drives the blue LED and GPIO9 is the BOOT button). Logs go over the native USB port, so GPIO20/21 are free for the radar.
 
@@ -141,6 +147,6 @@ Read the illuminance with the light still **off**, otherwise the light it switch
 |---|---|
 | `firmware/` | ESPHome configs |
 | `enclosure/` | Case, lid, wall plate, corner wedge, USB-C fit test: CAD, STEP and STL |
-| `docs/` | Case previews |
+| `docs/` | Wiring pictures (and the script that draws them), case previews |
 
 Case v1.1 moved the light window over the BH1750's chip and added a stop that holds that board in place. Don't print `case-lux.stl` from v1: its window is about 3 mm off.
