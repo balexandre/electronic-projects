@@ -86,6 +86,7 @@ sensor:
 number:
   - platform: ld2410
     timeout:
+      id: radar_timeout
       name: Radar timeout
     max_move_distance_gate:
       name: Max move distance gate
@@ -102,8 +103,21 @@ switch:
 button:
   - platform: ld2410
     restart:
+      id: radar_restart
       name: Restart radar
     factory_reset:
       name: Factory reset radar
   - platform: restart
     name: Restart
+
+# After a power cut the ESP starts faster than the radar, so its first questions get no answer
+# and the radar's settings stay "unknown". Restarting the radar makes the ESP read them again.
+interval:
+  - interval: 15s
+    startup_delay: 5s
+    then:
+      - if:
+          condition:
+            lambda: return !id(radar_timeout).has_state();
+          then:
+            - button.press: radar_restart
