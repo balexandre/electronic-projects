@@ -1,0 +1,147 @@
+# eBUS Adapter Stick C6 (ebusd.eu / Elecrow PIA24032P) running ESPHome.
+# Heat pump: Vaillant aroTHERM plus + sensoCOMFORT VRC 720/2.
+# Read-only on purpose: it shows values but has no controls that change the heating.
+# Secrets: copy secrets.example.yaml to secrets.yaml (wifi_ssid, wifi_password, ebus_api_key,
+# fallback_ap_password). Needs ESPHome 2026.10 or newer. Guide: ../README.md
+
+esphome:
+  name: ebus-stick
+  friendly_name: Heat pump
+  comment: eBUS Adapter Stick C6
+
+esp32:
+  board: esp32-c6-devkitm-1      # ESP32-C6 with 4 MB flash
+  variant: esp32c6
+  framework:
+    type: esp-idf
+    advanced:
+      flash_chip: generic
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/CommunityFirmware/esphome-ebus
+      ref: 05f3c9617dd7267bcb0e83d292aa50e46b3e964c                # fixed version (1 Dec 2026), so it can't change by itself
+    components: [ebus, vaillant_vrc720, vaillant_energy, vaillant_heatpump]
+
+logger:
+
+api:
+  encryption:
+    key: !secret ebus_api_key
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:                              # own Wi-Fi "ebus-stick" if it can't join yours
+    password: !secret fallback_ap_password
+
+captive_portal:
+
+# The eBUS chip is fixed to these pins inside the Stick.
+# DON'T remove "inverted: true": without it the Stick blocks the whole bus.
+uart:
+  - id: ebus_uart
+    tx_pin:
+      number: GPIO15
+      inverted: true
+    rx_pin:
+      number: GPIO14
+      inverted: true
+    baud_rate: 2400
+    data_bits: 8
+    parity: NONE
+    stop_bits: 1
+
+ebus:
+  id: ebus_hub
+  uart_id: ebus_uart
+  address: 0x31                    # the Stick's own address on the bus
+  # STEP 1: true = only listen. Few values appear, that is normal.
+  # STEP 2: when the log shows traffic, change to false so it can ask for values.
+  listen_only: true
+  status_led: ebus_led             # blue = only listening, green = traffic, red = silent bus
+
+light:
+  - platform: esp32_rmt_led_strip
+    id: ebus_led
+    internal: true
+    pin: GPIO23
+    num_leds: 1
+    chipset: WS2812
+    channel_colors: GRB
+
+vaillant_vrc720:                   # the controller on the wall
+  id: vrc720
+  ebus_id: ebus_hub
+  address: 0x15
+  update_interval: 30s
+
+vaillant_heatpump:                 # the outdoor unit
+  id: heatpump
+  ebus_id: ebus_hub
+
+vaillant_energy:                   # energy counters kept by the controller
+  id: energy
+  ebus_id: ebus_hub
+  address: 0x15
+
+sensor:
+  # From the controller
+  - platform: vaillant_vrc720
+    register: outdoor_temperature
+  - platform: vaillant_vrc720
+    register: water_pressure
+  - platform: vaillant_vrc720
+    register: dhw_temperature
+    name: Hot water temperature
+  - platform: vaillant_vrc720
+    register: zone_room_temperature
+    zone: 0
+    name: Room temperature
+
+  # From the heat pump
+  - platform: vaillant_heatpump
+    b51a_register: current_consumed_power
+    name: Power used
+  - platform: vaillant_heatpump
+    b51a_register: current_yield_power
+    name: Heat produced
+  - platform: vaillant_heatpump
+    register: flow_temperature
+  - platform: vaillant_heatpump
+    register: return_temperature
+  - platform: vaillant_heatpump
+    register: compressor_speed
+  - platform: vaillant_heatpump
+    b51a_register: compressor_starts
+
+  # kWh counters for the Energy dashboard
+  - platform: vaillant_energy
+    statistics: {source: electrical, usage: heating, period: total}
+    name: Electricity heating
+  - platform: vaillant_energy
+    statistics: {source: electrical, usage: dhw, period: total}
+    name: Electricity hot water
+  - platform: vaillant_energy
+    statistics: {source: environmental, usage: sum, period: total}
+    name: Energy from the air
+
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    update_interval: 60s
+
+# Keep at least one entry in each of the two lists below: the heat pump part of the
+# firmware doesn't build without them.
+binary_sensor:
+  - platform: vaillant_vrc720
+    register: maintenance_active
+  - platform: vaillant_vrc720
+    register: outdoor_temperature_sensor_ok
+
+text_sensor:
+  - platform: vaillant_vrc720
+    register: clock_time

@@ -1,8 +1,10 @@
 # Ordering the board (JLCPCB)
 
+> Not the current plan: the ready-made Stick C6 was ordered instead, see [../README.md](../README.md).
+
 The board is r00tat's **eBUS-C6 v2.2** from [r00tat/homeassistant-vaillant-ebus](https://github.com/r00tat/homeassistant-vaillant-ebus/tree/5ecbac44e57415bf01627582eb8aec317aed041f/hardware/v2). It has the eBUS front-end, an ESP32-C6-WROOM-1-N8 module, USB-C, RESET/BOOT buttons, RX/TX/status LEDs and test pads, all on one 32 × 80.8 mm board. JLCPCB solders all of it.
 
-The layout is used as is. Only the parts list changes: three resistor values, from the [simulation](../README.md#simulation).
+The layout is used as is. Only the parts list changes: three resistor values, from the [simulation](../diy-board.md#simulation).
 
 | Ref | r00tat v2.2 | Here | LCSC | Why |
 |---|---|---|---|---|
