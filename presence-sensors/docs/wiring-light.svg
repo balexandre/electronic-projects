@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Step 2: the light sensor, 4 wires">
+<rect x="0" y="0" width="900" height="600" rx="14" fill="#ffffff" />
+<text x="30" y="42" font-size="24" fill="#1c2430" text-anchor="start" font-weight="700">Step 2: the light sensor, 4 wires</text>
+<rect x="190" y="100" width="210" height="370" rx="8" fill="#1d2733" />
+<rect x="255" y="84" width="80" height="62" rx="7" fill="#b9c0c8" />
+<text x="295" y="121" font-size="15" fill="#1c2430" text-anchor="middle" font-weight="700">USB-C</text>
+<text x="295" y="275" font-size="16" fill="#dfe6ee" text-anchor="middle" font-weight="700">ESP32-C3</text>
+<text x="295" y="295" font-size="14" fill="#dfe6ee" text-anchor="middle" font-weight="400">Super Mini</text>
+<rect x="260" y="442" width="70" height="18" rx="3" fill="#e9d9a8" />
+<text x="295" y="456" font-size="12" fill="#1c2430" text-anchor="middle" font-weight="400">antenna</text>
+<rect x="640" y="100" width="200" height="316" rx="8" fill="#174a8c" />
+<text x="828" y="254.0" font-size="19" fill="#ffffff" text-anchor="end" font-weight="700">BH1750</text>
+<text x="828" y="275.0" font-size="14" fill="#cfe0f7" text-anchor="end" font-weight="400">GY-302, light</text>
+<path d="M384 177L438 86" stroke="#222222" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round"/>
+<text x="448" y="84" font-size="14" fill="#4a5665" text-anchor="start" font-weight="400">wire 2, to the radar’s GND</text>
+<path d="M384 220H490V134H656" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/>
+<path d="M384 220H490V134H656" fill="none" stroke="#e8710a" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="432" cy="220" r="13" fill="#e8710a" stroke="#fff" stroke-width="2"/>
+<text x="432" y="225.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">6</text>
+<circle cx="612" cy="134" r="13" fill="#e8710a" stroke="#fff" stroke-width="2"/>
+<text x="612" y="139.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">6</text>
+<path d="M384 177H530V196H656" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/>
+<path d="M384 177H530V196H656" fill="none" stroke="#222222" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="432" cy="177" r="13" fill="#222222" stroke="#fff" stroke-width="2"/>
+<text x="432" y="182.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">7</text>
+<circle cx="612" cy="196" r="13" fill="#222222" stroke="#fff" stroke-width="2"/>
+<text x="612" y="201.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">7</text>
+<path d="M206 220H140V492H560V258H656" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/>
+<path d="M206 220H140V492H560V258H656" fill="none" stroke="#0a8f8f" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="164" cy="220" r="13" fill="#0a8f8f" stroke="#fff" stroke-width="2"/>
+<text x="164" y="225.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">8</text>
+<circle cx="612" cy="258" r="13" fill="#0a8f8f" stroke="#fff" stroke-width="2"/>
+<text x="612" y="263.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">8</text>
+<path d="M206 177H115V518H585V320H656" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/>
+<path d="M206 177H115V518H585V320H656" fill="none" stroke="#8e3bbd" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="164" cy="177" r="13" fill="#8e3bbd" stroke="#fff" stroke-width="2"/>
+<text x="164" y="182.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">9</text>
+<circle cx="612" cy="320" r="13" fill="#8e3bbd" stroke="#fff" stroke-width="2"/>
+<text x="612" y="325.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">9</text>
+<circle cx="206" cy="134" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="223" y="140" font-size="15" fill="#8b97a6" text-anchor="start" font-weight="400">5</text>
+<circle cx="206" cy="177" r="9" fill="#8e3bbd" stroke="#fff" stroke-width="2.5"/>
+<text x="223" y="183" font-size="18" fill="#ffffff" text-anchor="start" font-weight="700">6</text>
+<circle cx="206" cy="220" r="9" fill="#0a8f8f" stroke="#fff" stroke-width="2.5"/>
+<text x="223" y="226" font-size="18" fill="#ffffff" text-anchor="start" font-weight="700">7</text>
+<circle cx="206" cy="263" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="223" y="269" font-size="15" fill="#8b97a6" text-anchor="start" font-weight="400">8</text>
+<circle cx="206" cy="306" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="223" y="312" font-size="15" fill="#8b97a6" text-anchor="start" font-weight="400">9</text>
+<circle cx="206" cy="349" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="223" y="355" font-size="15" fill="#8b97a6" text-anchor="start" font-weight="400">10</text>
+<circle cx="206" cy="392" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="223" y="398" font-size="15" fill="#8b97a6" text-anchor="start" font-weight="400">20</text>
+<circle cx="206" cy="435" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="223" y="441" font-size="15" fill="#8b97a6" text-anchor="start" font-weight="400">21</text>
+<circle cx="384" cy="134" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="367" y="140" font-size="15" fill="#8b97a6" text-anchor="end" font-weight="400">5V</text>
+<circle cx="384" cy="177" r="9" fill="#222222" stroke="#fff" stroke-width="2.5"/>
+<text x="367" y="183" font-size="18" fill="#ffffff" text-anchor="end" font-weight="700">G</text>
+<circle cx="384" cy="220" r="9" fill="#e8710a" stroke="#fff" stroke-width="2.5"/>
+<text x="367" y="226" font-size="18" fill="#ffffff" text-anchor="end" font-weight="700">3.3</text>
+<circle cx="384" cy="263" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="367" y="269" font-size="15" fill="#8b97a6" text-anchor="end" font-weight="400">4</text>
+<circle cx="384" cy="306" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="367" y="312" font-size="15" fill="#8b97a6" text-anchor="end" font-weight="400">3</text>
+<circle cx="384" cy="349" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="367" y="355" font-size="15" fill="#8b97a6" text-anchor="end" font-weight="400">2</text>
+<circle cx="384" cy="392" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="367" y="398" font-size="15" fill="#8b97a6" text-anchor="end" font-weight="400">1</text>
+<circle cx="384" cy="435" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="367" y="441" font-size="15" fill="#8b97a6" text-anchor="end" font-weight="400">0</text>
+<circle cx="656" cy="134" r="9" fill="#e8710a" stroke="#fff" stroke-width="2.5"/>
+<text x="673" y="140" font-size="18" fill="#ffffff" text-anchor="start" font-weight="700">VCC</text>
+<circle cx="656" cy="196" r="9" fill="#222222" stroke="#fff" stroke-width="2.5"/>
+<text x="673" y="202" font-size="18" fill="#ffffff" text-anchor="start" font-weight="700">GND</text>
+<circle cx="656" cy="258" r="9" fill="#0a8f8f" stroke="#fff" stroke-width="2.5"/>
+<text x="673" y="264" font-size="18" fill="#ffffff" text-anchor="start" font-weight="700">SCL</text>
+<circle cx="656" cy="320" r="9" fill="#8e3bbd" stroke="#fff" stroke-width="2.5"/>
+<text x="673" y="326" font-size="18" fill="#ffffff" text-anchor="start" font-weight="700">SDA</text>
+<circle cx="656" cy="382" r="9" fill="#56616f" stroke="#fff" stroke-width="0"/>
+<text x="673" y="388" font-size="15" fill="#8b97a6" text-anchor="start" font-weight="400">ADDR</text>
+<text x="726" y="388" font-size="13" fill="#8fb0dc" text-anchor="start" font-weight="400">(leave empty)</text>
+<text x="30" y="562" font-size="15" fill="#4a5665" text-anchor="start" font-weight="400">ESP seen from above: chip side up, USB-C at the top. VCC goes to 3.3 here, not to 5V.</text>
+<text x="30" y="584" font-size="15" fill="#4a5665" text-anchor="start" font-weight="400">The ESP has only one G pin, so both black wires (2 and 7) join there.</text>
+</svg>
